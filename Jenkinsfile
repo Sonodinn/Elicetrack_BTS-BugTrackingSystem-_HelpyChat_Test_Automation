@@ -26,8 +26,7 @@ pipeline {
                 echo "테스트 실행 중..."
                 sh '''
                     . $VENV_DIR/bin/activate
-
-                    sudo rm /usr/local/bin/chromedriver || true
+                    
                     pytest tests/test_sample.py --maxfail=3 --disable-warnings -v --junitxml=test_results.xml
                 '''
             }
