@@ -25,7 +25,7 @@ pipeline {
             steps {
                 echo "테스트 실행 중..."
                 sh '''
-                    source $VENV_DIR/bin/activate
+                    . $VENV_DIR/bin/activate
                     pytest tests/test_sample.py --maxfail=3 --disable-warnings -v --junitxml=results.xml
                 '''
             }
