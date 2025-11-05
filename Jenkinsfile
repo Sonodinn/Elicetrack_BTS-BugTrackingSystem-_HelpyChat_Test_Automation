@@ -8,12 +8,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                echo "코드 가져오는 중..."
-                git branch: 'main', url: 'https://kdt-gitlab.elice.io/qa_track/class_02/qa-project1/team_1/bts_team1.git'
-            }
-        }
 
         stage('Set up Python Environment') {
             steps {
