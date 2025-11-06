@@ -7,6 +7,14 @@ import time
 
 # TC-054: 세션 생성
 class TestNewChat:
+
+  def open_search(self, driver):
+      WebDriverWait(driver, 15).until(
+          EC.element_to_be_clickable((By.XPATH, "//span[text()='검색']/ancestor::li"))
+      ).click()
+      return WebDriverWait(driver, 10).until(
+          EC.presence_of_element_located((By.CSS_SELECTOR, "input[placeholder='대화 검색...']"))
+      )
   
   def open_new_chat(self, driver):
         new_chat_btn = WebDriverWait(driver, 15).until(
