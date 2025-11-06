@@ -26,15 +26,22 @@ plusButton.click()
 
 time.sleep(5) 
 
-plus_menu = driver.find_elements(By.XPATH, "/html/body/div[3]/div[3]/ul")
+newImageBtn = driver.find_element(By.XPATH, "/html/body/div[3]/div[3]/ul/div[2]")
+newImageBtn.click()
+chatInput = driver.find_element(By.CSS_SELECTOR, 'input[placeholder="메시지를 입력하세요..."]')
+chatInput.send_keys("하코다테 여행 추천 코스 알려주고 5박 6일 일정 짜줘")
+chatSend = driver.find_element(By.ID, "chat-submit")
+chatSend.click()
+
+# plus_menu = driver.find_elements(By.XPATH, "/html/body/div[3]/div[3]/ul")
 
 # print(type(plus_menu))
 # for i in range(len(plus_menu)):
     # print(f"인덱스:{i}")
-plusMenu = ""
-for plusMenu in plus_menu:
-    print(type(plusMenu))
-    print(plusMenu.text)
+# plusMenu = ""
+# for plusMenu in plus_menu:
+#     print(type(plusMenu))
+#     print(plusMenu.text)
 
 # target_text = "이미지 생성"
 
