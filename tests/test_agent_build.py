@@ -77,4 +77,4 @@ save_btn.click()
 
 time.sleep(2)
 
-print("에이전트 생성 완료")
+print("✅에이전트 생성 완료")
