@@ -1,77 +1,42 @@
-from selenium import webdriver
+import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-import pytest
-import time
 
 
-@pytest.fixture(scope="session")
-def driver():
-    options = webdriver.ChromeOptions()
-    options.add_experimental_option("detach", True)  # 창 자동 닫힘 방지
-    driver = webdriver.Chrome(options=options)
+class TestHistorySearch:
 
-    driver.get("https://qaproject.elice.io/ai-helpy-chat")
+    def open_search(self, driver):
+        WebDriverWait(driver, 15).until(
+            EC.element_to_be_clickable((By.XPATH, "//span[text()='검색']/ancestor::li"))
+        ).click()
+        return WebDriverWait(driver, 10).until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "input[placeholder='대화 검색...']"))
+        )
 
-    email_input = WebDriverWait(driver, 15).until(
-        EC.presence_of_element_located((By.ID, ":r0:"))
-    )
-    email_input.send_keys("team1@elice.com")
+    # TC-063: 키워드 검색
+    def test_keyword_search(self, browser):
+        search_box = self.open_search(browser)
+        search_box.send_keys("풍경")
+        time.sleep(2)
+        results = browser.find_elements(By.CSS_SELECTOR, "[cmdk-item]")
+        assert len(results) > 0, "키워드 검색 결과가 안 뜸"
+        search_box.send_keys(u'\ue00c')
 
-    pw_input = driver.find_element(By.NAME, "password")
-    pw_input.send_keys("team1elice!@")
+    # TC-064: 공백 검색
+    def test_blank_search(self, browser):
+        search_box = self.open_search(browser)
+        search_box.send_keys(" ")
+        time.sleep(2)
+        results = browser.find_elements(By.CSS_SELECTOR, "[cmdk-item]")
+        assert len(results) >= 0, "세션 전체가 안 뜸"
+        search_box.send_keys(u'\ue00c')
 
-    login_btn = driver.find_element(By.ID, ":r3:")
-    login_btn.click()
-
-    WebDriverWait(driver, 30).until(EC.url_contains("ai-helpy-chat"))
-    time.sleep(3)
-
-    yield driver
-    driver.quit()
-
-
-# 검색창 열기 공통 함수
-def open_search(driver):
-    WebDriverWait(driver, 15).until(
-        EC.element_to_be_clickable((By.XPATH, "//span[text()='검색']/ancestor::li"))
-    ).click()
-
-    search_box = WebDriverWait(driver, 10).until(
-        EC.presence_of_element_located((By.CSS_SELECTOR, "input[placeholder='대화 검색...']"))
-    )
-    return search_box
-
-
-# TC-063: 키워드 검색
-def test_keyword_search(driver):
-    search_box = open_search(driver)
-    search_box.send_keys("풍경")
-    time.sleep(2)
-    results = driver.find_elements(By.CSS_SELECTOR, "[cmdk-item]")
-    assert len(results) > 0, "키워드 검색 결과가 안 뜸"
-    search_box.send_keys(u'\ue00c')  # ESC
-    time.sleep(1)
-
-
-# TC-064: 공백 검색
-def test_blank_search(driver):
-    search_box = open_search(driver)
-    search_box.send_keys(" ")
-    time.sleep(2)
-    results = driver.find_elements(By.CSS_SELECTOR, "[cmdk-item]")
-    assert len(results) >= 0, "공백 입력 시 세션 전체가 안 뜸"
-    search_box.send_keys(u'\ue00c')
-    time.sleep(1)
-
-
-# TC-065: 없는 키워드 검색
-def test_no_keyword_search(driver):
-    search_box = open_search(driver)
-    search_box.send_keys("zz99")
-    time.sleep(2)
-    msg = driver.find_element(By.CSS_SELECTOR, "[cmdk-list]").text
-    assert "대화 내역이 없습니다" in msg or msg.strip() == "", "‘대화 내역이 없습니다’가 안 뜸"
-    search_box.send_keys(u'\ue00c')
-    time.sleep(1)
+    # TC-065: 없는 키워드 검색
+    def test_no_keyword_search(self, browser):
+        search_box = self.open_search(browser)
+        search_box.send_keys("zz99")
+        time.sleep(2)
+        msg = browser.find_element(By.CSS_SELECTOR, "[cmdk-list]").text
+        assert "대화 내역이 없습니다" in msg or msg.strip() == "", "‘대화 내역이 없습니다’가 안 뜸"
+        search_box.send_keys(u'\ue00c')
