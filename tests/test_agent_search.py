@@ -37,4 +37,18 @@ time.sleep(5)
 
 print("✅ 검색 결과가 없습니다.")
 
+search_box.send_keys(Keys.BACK_SPACE)
+search_box.send_keys(Keys.BACK_SPACE)
+
+time.sleep(3)
+
+print("🗑️ 입력 내용 지움")
+
+search_box.send_keys("가사")
+
+time.sleep(5)
+
+print("✅ [가사로 노래찾기] 에이전트를 찾았습니다.")
+
+
 driver.quit() # 웹드라이버 종료
