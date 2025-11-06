@@ -1,39 +1,34 @@
 FROM jenkins/jenkins:lts
-#Docker 허브의 Jenkins lts 이미지를 불러옴
+# #Docker 허브의 Jenkins lts 이미지를 불러옴
 USER root
 
-### 필수 패키지를 설치합니다.
+### 필수 패키지 설치
 RUN apt-get update && apt-get install -y \
     ## 설치할 소프트웨어 목록 최신화, 설치
     python3 python3-pip python3-venv \
     ## Python3 를 설치하고 python 라이브러리, 가상환경을 만듭니다.
     git \
     ## Gitlab 소스 코드를 받아오기 위해 Git을 설치합니다.
-    curl wget unzip gnupg2 ca-certificates \
+    curl wget unzip gnupg2 && \
     ## 웹에서 파일을 다운로드 하기 위해 패키지를 가져옵니다.
-    fonts-liberation libu2f-udev xvfb \
-    ## 셀레니움,Chrome Driver 사용시 충돌 방지
-    && apt-get clean && rm -rf /var/lib/apt/lists/*
-    ## 설치가 끝나고 사용하지 않는 설치파일 삭제합니다.
+    apt-get clean
+     ## 설치가 끝나고 사용하지 않는 설치파일 삭제합니다.
 
-RUN \
-    ## Chrome 다운로드
-    wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && \
-    ## ChromeDriver 다운로드
-    apt-get install -y -f ./google-chrome-stable_current_amd64.deb && \
-    ## Chrome 원본 바로가기 만듭니다.
-    ln -s /usr/bin/google-chrome-stable /usr/bin/google-chrome || true && \
-    ## 설치 파일들을 삭제합니다.
+### Chrome 브라우저 설치
+RUN wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb && \
+    ## 최신 stable 버전으로 받아옴
+    apt-get install -y ./google-chrome-stable_current_amd64.deb && \
+    ## 필요 의존성 알아서 받아옴
     rm google-chrome-stable_current_amd64.deb
+    ## 설치 파일 삭제합니다.
 
-### Jenkins 플러그인을 설치합니다.
+### 필요 젠킨스 플러그인 설치
 RUN jenkins-plugin-cli --plugins \
-    "git" \
-    "workflow-aggregator" \
-    "credentials-binding" \
-    "junit"
-
-### 파이썬 환경 세팅입니다.
+    git \
+    gitlab-plugin \
+    workflow-aggregator \
+    credentials-binding \
+    junit 
 
 USER jenkins
 

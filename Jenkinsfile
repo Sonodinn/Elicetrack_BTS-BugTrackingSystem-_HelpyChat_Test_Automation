@@ -2,7 +2,6 @@ pipeline {
     agent any
 
     environment {
-        PYTHONUNBUFFERED = '1'
         VENV_DIR = '.venv'
     }
 
