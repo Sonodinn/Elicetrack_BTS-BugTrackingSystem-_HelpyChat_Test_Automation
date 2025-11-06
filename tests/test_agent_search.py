@@ -9,17 +9,17 @@ import time
 
 driver = webdriver.Chrome() # 웹드라이버 실행
 
-driver.get("https://qatrack.elice.io/ai-helpy-chat")
+driver.get("https://qaproject.elice.io/ai-helpy-chat")
 
 time.sleep(2)
 
 email = driver.find_element(By.ID, ":r0:")
-email.send_keys("house2975@naver.com")
+email.send_keys("team1@elice.com")
 
 time.sleep(2) 
 
 pw = driver.find_element(By.NAME, "password")
-pw.send_keys("hipocri3165!")
+pw.send_keys("team1elice!@")
 driver.find_element(By.ID, ":r3:").click()
 
 
@@ -30,7 +30,7 @@ findagentButton.click()
 
 time.sleep(5) 
 
-search_box = driver.find_element(By.CSS_SELECTOR, 'input[placeholder="AI 에이전트 검색"]')
+search_box = driver.find_element(By.CSS_SELECTOR, "input.MuiInputBase-input")
 search_box.send_keys("나나")
 
 time.sleep(5)
