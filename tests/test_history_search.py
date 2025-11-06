@@ -47,7 +47,7 @@ def open_search(driver):
 # TC-063: 키워드 검색
 def test_keyword_search(driver):
     search_box = open_search(driver)
-    search_box.send_keys("회의")
+    search_box.send_keys("풍경")
     time.sleep(2)
     results = driver.find_elements(By.CSS_SELECTOR, "[cmdk-item]")
     assert len(results) > 0, "키워드 검색 결과가 안 뜸"
