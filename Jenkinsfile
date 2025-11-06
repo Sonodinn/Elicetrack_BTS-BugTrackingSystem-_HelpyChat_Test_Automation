@@ -6,7 +6,13 @@ pipeline {
     }
 
     stages {
-
+        stage('Checkout') {
+            steps {
+        echo '코드 가져오는 중...'
+        git url: 'https://kdt-gitlab.elice.io/qa_track/class_02/qa-project1/team_1/bts_team1.git', 
+            credentialsId: '332ea6af-197d-464a-be8f-3385c224d2b6'
+    }
+}
 
         stage('Set up Python Environment') {
             steps {
