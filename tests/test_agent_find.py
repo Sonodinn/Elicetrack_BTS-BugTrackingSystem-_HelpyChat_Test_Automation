@@ -28,7 +28,7 @@ print("✅ [에이전트 탐색] 버튼 출력 확인")
 print("✅ 우측 상단 [내 에이전트], [+만들기] 버튼 출력 확인")
 print("✅ 화면 중앙 [목적에 맞는 맞춤형 AI 에이전트와 대화하며 생산성을 높여보세요.] 텍스트 출력")
 
-findagentButton = driver.find_element(By.XPATH, "//span[text()='에이전트 탐색']")
+findagentButton = driver.find_element(By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
 findagentButton.click()
 
 print("✅ 에이전트 탐색 버튼 클릭 성공!")
