@@ -12,15 +12,15 @@ def driver():
     options.add_experimental_option("detach", True)  # 창 자동 닫힘 방지
     driver = webdriver.Chrome(options=options)
 
-    driver.get("https://qatrack.elice.io/ai-helpy-chat")
+    driver.get("https://qaproject.elice.io/ai-helpy-chat")
 
     email_input = WebDriverWait(driver, 15).until(
         EC.presence_of_element_located((By.ID, ":r0:"))
     )
-    email_input.send_keys("newdn@naver.com")
+    email_input.send_keys("team1@elice.com")
 
     pw_input = driver.find_element(By.NAME, "password")
-    pw_input.send_keys("q12we34r!")
+    pw_input.send_keys("team1elice!@")
 
     login_btn = driver.find_element(By.ID, ":r3:")
     login_btn.click()
