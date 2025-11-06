@@ -9,37 +9,35 @@ from src.pages.login_page import login_Page
 # 테스트페이지: https://qatrack.elice.io/ai-helpy-chat
 
 
-# TC_001
-def test_credit_check(browser):
-    login_page = login_Page(browser)
-    email_locator = login_Page(browser).email_Input  
-    browser.get("https://qatrack.elice.io/ai-helpy-chat")
-    time.sleep(3)
 
-    WebDriverWait(browser, 10).until(
-        EC.visibility_of_element_located(email_locator)
-    )
+class Test_account_funtions:
+    # TC_001
+    def test_credit_check(self, browser):
+        login_page = login_Page(browser)
+        login_page.login()
+        time.sleep(3)
 
-    login_page.login("srgr25@naver.com", "qa11223344@")
-    credit_button = WebDriverWait(browser, 10).until(
-        EC.presence_of_element_located((By.CSS_SELECTOR, "a[href*='/billing/payments/credit']"))
-    )
-    assert credit_button, "❌테스트 실패"
-    print("✅테스트 성공!")
+        credit_button = WebDriverWait(browser, 10).until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "a[href*='/billing/payments/credit']"))
+        )
+        time.sleep(3)
+        assert credit_button, "❌테스트 실패"
+        print("✅테스트 성공!")
 
-# TC_002
-def test_profile_check(browser):
-    login_page = login_Page(browser)
-    email_locator = login_Page(browser).email_Input
-    browser.get("https://qatrack.elice.io/ai-helpy-chat")
-    time.sleep(3)
+    # TC_002
+    def test_profile_check(self, browser):
+        login_page = login_Page(browser)
+        login_page.login()
+        time.sleep(3)
 
-    WebDriverWait(browser, 10).until(
-        EC.visibility_of_element_located(email_locator)
-    )
-    login_page.login("srgr25@naver.com", "qa11223344@")
-    credit_button = WebDriverWait(browser, 10).until(
-        EC.presence_of_element_located((By.CSS_SELECTOR, "[class*='MuiAvatar']"))
-    )
-    assert credit_button, "❌테스트 실패"
-    print("✅테스트 성공!")
+        credit_button = WebDriverWait(browser, 10).until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "[class*='MuiAvatar']"))
+        )
+        time.sleep(3)
+        assert credit_button, "❌테스트 실패"
+        print("✅테스트 성공!")
+
+# class는 잘안하긴함
+# Xpath 사용해라
+# 요소 찾기 전 시간 넉넉히 주기
+# 
