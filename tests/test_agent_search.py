@@ -25,12 +25,12 @@ driver.find_element(By.ID, ":r3:").click()
 
 time.sleep(5) 
 
-findagentButton = driver.find_element(By.XPATH, "//span[text()='에이전트 탐색']")
+findagentButton = driver.find_element(By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
 findagentButton.click()
 
 time.sleep(5) 
 
-search_box = driver.find_element(By.XPATH, "/html/body/div[1]/div[1]/div[1]/div/main/div/div/div/div/div/div[2]/div/div[2]/div/div[1]/div/div/div/div/input")
+search_box = driver.find_element(By.CSS_SELECTOR, 'input[placeholder="AI 에이전트 검색"]')
 search_box.send_keys("나나")
 
 time.sleep(5)
@@ -52,3 +52,4 @@ print("✅ [가사로 노래찾기] 에이전트를 찾았습니다.")
 
 
 driver.quit() # 웹드라이버 종료
+
