@@ -9,8 +9,8 @@ pipeline {
         stage('Checkout') {
             steps {
         echo '코드 가져오는 중...'
-        git branch: 'KYJ',
-            url: 'https://kdt-gitlab.elice.io/qa_track/class_02/qa-project1/team_1/bts_team1.git', 
+        git url: 'https://kdt-gitlab.elice.io/qa_track/class_02/qa-project1/team_1/bts_team1.git', 
+            branch: env.BRANCH_NAME,
             credentialsId: '332ea6af-197d-464a-be8f-3385c224d2b6'
     }
 }
@@ -22,7 +22,7 @@ pipeline {
                     python3 -m venv $VENV_DIR
                     . $VENV_DIR/bin/activate
                     pip install --upgrade pip
-                    pip install -r requirements.txt || true
+                    pip install -r requirements.txt
                 '''
             }
         }
