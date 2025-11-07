@@ -5,7 +5,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
-from src.pages.login_page import Login_Page
+from src.pages.login_page import LoginPage
 # 테스트페이지: https://qatrack.elice.io/ai-helpy-chat
 
 
@@ -13,7 +13,7 @@ from src.pages.login_page import Login_Page
 class Test_Account_Functions:
     # TC_001
     def test_credit_check(self, browser):
-        login_page = Login_Page(browser)
+        login_page = LoginPage(browser)
         login_page.login()
         credit_button = WebDriverWait(browser, 10).until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "a[href*='/billing/payments/credit']"))
@@ -23,7 +23,7 @@ class Test_Account_Functions:
 
     # TC_002
     def test_profile_check(self, browser):
-        login_page = Login_Page(browser)
+        login_page = LoginPage(browser)
         login_page.login()
         check_profile = WebDriverWait(browser, 10).until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "[class*='MuiAvatar']"))
