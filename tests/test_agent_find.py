@@ -9,7 +9,7 @@ from selenium.common.exceptions import StaleElementReferenceException, TimeoutEx
 from src.pages.login_page import LoginPage
 
 class TestagentFind:
-    # TC_105: 에이전트 버튼 탐색
+    # TC_108: 에이전트 버튼 탐색
     def test_agent_find(self, driver): 
 
         wait = WebDriverWait(driver, 15)
