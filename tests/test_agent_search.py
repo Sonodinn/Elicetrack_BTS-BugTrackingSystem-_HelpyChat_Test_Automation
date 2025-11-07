@@ -10,7 +10,7 @@ from selenium.common.exceptions import StaleElementReferenceException
 from src.pages.login_page import LoginPage
 
 class Testagentsearch:
-    # TC_106: 에이전트 검색 기능 테스트
+    # TC_109: 에이전트 검색 기능 테스트
     def test_agent_search(self, driver): 
 
         wait = WebDriverWait(driver, 15)
