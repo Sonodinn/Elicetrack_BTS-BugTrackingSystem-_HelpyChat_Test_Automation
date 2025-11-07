@@ -1,3 +1,4 @@
+import time
 import pytest
 from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
@@ -20,4 +21,5 @@ def browser():  # fixture
     )
 
     yield driver
+    time.sleep(5)
     driver.quit()

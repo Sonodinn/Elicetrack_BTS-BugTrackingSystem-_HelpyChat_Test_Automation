@@ -21,16 +21,16 @@ class TestHistorySearch:
                 time.sleep(1)
         return None
 
-    # TC-055: 키워드 검색
+    # TC-055: 히스토리 검색 - 키워드 검색
     def test_keyword_search(self, browser):
         box = self.open_search(browser)
-        box.send_keys("풍경")
+        box.send_keys("test")
         time.sleep(2)
         assert browser.find_elements(By.CSS_SELECTOR, "[cmdk-item]"), "키워드 검색 결과 없음"
         box.send_keys(Keys.ESCAPE)
 
 
-    # TC-056: 공백 검색
+    # TC-056: 채팅 히스토리 - 히스토리 검색 - 공백 검색
     def test_blank_search(self, browser):
         box = self.open_search(browser)
         box.send_keys(" ")
@@ -38,7 +38,7 @@ class TestHistorySearch:
         assert browser.find_elements(By.CSS_SELECTOR, "[cmdk-item]"), "세션 전체 표시 안 됨"
         box.send_keys(Keys.ESCAPE)
 
-    # TC-057: 없는 키워드 검색
+    # TC-057: 채팅 히스토리 - 히스토리 검색 - 없는 키워드 검색
     def test_no_keyword_search(self, browser):
         box = self.open_search(browser)
         box.send_keys("zz99")
