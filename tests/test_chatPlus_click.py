@@ -4,7 +4,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys 
 from selenium.webdriver.support.ui import Select
-import pytest
+# import pytest
 import time
 
 driver = webdriver.Chrome() # 웹드라이버 실행
