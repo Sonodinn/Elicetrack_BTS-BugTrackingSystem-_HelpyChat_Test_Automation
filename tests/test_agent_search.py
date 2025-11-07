@@ -7,7 +7,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 # 🚨 StaleElementReferenceException 처리를 위해 임포트합니다.
 from selenium.common.exceptions import StaleElementReferenceException 
-
+from src.pages.login_page import LoginPage
 
 class Testagentsearch:
     # TC_106: 에이전트 검색 기능 테스트
