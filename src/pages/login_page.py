@@ -1,7 +1,7 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-
+from src.pages.main_page import MainPage
 class LoginPage:
     admin_email = "team1@elice.com"
     admin_pw = "team1elice!@"
@@ -32,6 +32,7 @@ class LoginPage:
         # 패스워드 입력폼이 나올때까지 기다렸다가, 관리자 패스워드 입력
         self.wait.until(EC.element_to_be_clickable(self.loginbtn)).click()
         # 로그인 버튼 클릭
+        return MainPage(self.driver)
 
     
 # 파이썬 클래스명 권장 - Pascal 케이스. 안에 들어가는 함수,변수명 snake
