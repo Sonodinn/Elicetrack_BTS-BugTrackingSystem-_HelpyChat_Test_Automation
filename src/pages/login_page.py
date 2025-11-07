@@ -2,7 +2,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
-class Login_Page:
+class LoginPage:
     admin_email = "team1@elice.com"
     admin_pw = "team1elice!@"
     personal_id = "srgr25@naver.com"

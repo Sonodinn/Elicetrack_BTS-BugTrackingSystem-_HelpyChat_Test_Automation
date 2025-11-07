@@ -1,5 +1,6 @@
 import pytest
 from selenium import webdriver
+from src.pages.login_page import LoginPage
 
 @pytest.fixture(scope="function")
 def browser():
@@ -11,3 +12,15 @@ def browser():
     yield driver
 
     driver.quit()
+
+@pytest.fixture(scope="function")
+def driver(browser):
+    login_page = LoginPage(browser)
+    
+    # 2. 로그인 수행
+    login_page.login()
+    
+    # 3. 로그인 완료된 WebDriver 인스턴스를 테스트 함수에 전달
+    yield browser
+    
+    
