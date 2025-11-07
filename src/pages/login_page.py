@@ -8,7 +8,7 @@ class LoginPage:
     personal_id = "srgr25@naver.com"
     personal_pw = "qa11223344@"
     
-    def __init__(self, driver, url='https://qaproject.elice.io/ai-helpy-chatt'):
+    def __init__(self, driver, url='https://qaproject.elice.io/ai-helpy-chat'):
         self.driver = driver
         self.wait = WebDriverWait(driver, 10)
         self.email_Input = (By.NAME, "loginId")
