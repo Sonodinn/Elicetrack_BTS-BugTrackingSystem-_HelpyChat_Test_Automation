@@ -22,4 +22,4 @@ def driver(browser):
     login_page.login()
     # 3. 로그인 완료된 WebDriver 인스턴스를 테스트 함수에 전달
     yield browser
-    time.sleep(10)
+    time.sleep(1)

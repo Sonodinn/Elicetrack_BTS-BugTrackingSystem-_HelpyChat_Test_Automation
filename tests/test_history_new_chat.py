@@ -11,7 +11,7 @@ from selenium.common.exceptions import StaleElementReferenceException
 class TestNewChat:
 
     def open_new_chat(self, driver):
-        """[새 대화] 클릭 후 입력창 대기"""
+        # [새 대화] 클릭 후 입력창 대기
         for _ in range(3):
             try:
                 btn = WebDriverWait(driver, 15).until(
