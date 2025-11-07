@@ -1,6 +1,7 @@
 import pytest
 from selenium import webdriver
 from src.pages.login_page import LoginPage
+import time
 
 @pytest.fixture(scope="function")
 def browser():
@@ -10,6 +11,8 @@ def browser():
     driver.implicitly_wait(5)
 
     yield driver
+
+    time.sleep(5)
 
     driver.quit()
 
