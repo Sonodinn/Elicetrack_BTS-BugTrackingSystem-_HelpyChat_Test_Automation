@@ -17,10 +17,8 @@ def browser():
 def driver(browser):
     login_page = LoginPage(browser)
     
-    # 2. 로그인 수행
     login_page.login()
     
-    # 3. 로그인 완료된 WebDriver 인스턴스를 테스트 함수에 전달
     yield browser
     
     
