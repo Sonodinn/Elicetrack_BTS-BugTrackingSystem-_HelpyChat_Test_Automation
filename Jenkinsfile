@@ -9,11 +9,15 @@ pipeline {
         stage('Checkout') {
             steps {
                 echo '코드 가져오는 중...'
-                git url: 'https://kdt-gitlab.elice.io/qa_track/class_02/qa-project1/team_1/bts_team1.git', 
-                    branch: env.BRANCH_NAME,
-                    credentialsId: '332ea6af-197d-464a-be8f-3385c224d2b6'
-            } 
-        } 
+                script {
+                    def branchToCheckout = env.BRANCH_NAME ?: 'SWJ' 
+                    
+                    git url: 'https://kdt-gitlab.elice.io/qa_track/class_02/qa-project1/team_1/bts_team1.git', 
+                        branch: branchToCheckout,
+                        credentialsId: '332ea6af-197d-464a-be8f-3385c224d2b6' 
+                }
+            }
+        } // stage('Checkout') 닫기
 
         stage('Set up Python Environment') {
             steps {
@@ -43,14 +47,15 @@ pipeline {
             }
         }
 
-    }
+    } // stages 닫기
 
     post {
         success {
-            echo "✅ 테스트성공"
+            echo "✅ 테스트 성공."
         }
         failure {
-            echo "❌ 테스트실패."
+            echo "❌ 테스트 실패."
         }
     }
-}
+
+} // pipeline 닫기
