@@ -1,30 +1,31 @@
-import json
+# test/conftest.py
 import pytest
 from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver.common.by import By
+import time
 
-CHAT_URL = "https://qatrack.elice.io/ai-helpy-chat"
-
-@pytest.fixture(scope="session")
+@pytest.fixture
 def driver():
-    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
-    driver.get(CHAT_URL)
-    driver.implicitly_wait(5)
+    options = webdriver.ChromeOptions()
+    options.add_experimental_option("detach", True)
+    options.add_argument("--start-maximized")
 
-    # ---- 자동 로그인 쿠키 적용 ----
-    try:
-        with open("cookies.json", "r") as f:
-            cookies = json.load(f)
-            for cookie in cookies:
-                driver.add_cookie(cookie)
-        driver.refresh()
-        print("✅ 자동 로그인 적용 완료")
-    except:
-        print("⚠ 쿠키 없음 → save_cookies.py 먼저 실행 필요")
+    driver = webdriver.Chrome(options=options)
+    driver.get("https://qaproject.elice.io/ai-helpy-chat")
+    time.sleep(2)
+
+    # ✅ 이메일 입력
+    email_input = driver.find_element(By.CSS_SELECTOR, "input[type='email']")
+    email_input.send_keys("julietcliff1@naver.com")
+
+    # ✅ 비밀번호 입력
+    pw_input = driver.find_element(By.CSS_SELECTOR, "input[type='password']")
+    pw_input.send_keys("dlwndud123!")
+
+    # ✅ 로그인 버튼
+    login_btn = driver.find_element(By.CSS_SELECTOR, "button[type='submit']")
+    login_btn.click()
+
+    time.sleep(5)  # 로그인 완료 대기
 
     yield driver
-
-    # 브라우저 종료는 테스트 끝난 후 한 번만
-    input("\n⏸ 테스트 모두 종료됨. 브라우저 유지 중... 닫으려면 Enter\n")
-    driver.quit()
