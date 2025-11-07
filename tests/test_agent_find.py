@@ -6,7 +6,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
-from src.pages.login_page import LoginPage # 사용자 모듈 임포트 유지
+from src.pages.login_page import LoginPage
 
 class TestagentFind:
     # TC_105: 에이전트 검색
