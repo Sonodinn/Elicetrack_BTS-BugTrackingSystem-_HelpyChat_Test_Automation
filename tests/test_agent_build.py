@@ -9,7 +9,7 @@ from selenium.common.exceptions import StaleElementReferenceException, TimeoutEx
 from src.pages.login_page import LoginPage # 사용자 모듈 임포트 유지
 
 class TestagentBuild:
-    # TC_107: 에이전트 생성 기능 테스트
+    # TC_110: 에이전트 생성 기능 테스트
     def test_agent_build(self, driver): 
 
         WAIT_TIMEOUT = 15
