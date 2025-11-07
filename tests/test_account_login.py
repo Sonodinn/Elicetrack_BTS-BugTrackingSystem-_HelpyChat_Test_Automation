@@ -5,35 +5,29 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
-from src.pages.login_page import login_Page
+from src.pages.login_page import Login_Page
 # 테스트페이지: https://qatrack.elice.io/ai-helpy-chat
 
 
 
-class Test_account_funtions:
+class Test_Account_Functions:
     # TC_001
     def test_credit_check(self, browser):
-        login_page = login_Page(browser)
+        login_page = Login_Page(browser)
         login_page.login()
-        time.sleep(3)
-
         credit_button = WebDriverWait(browser, 10).until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "a[href*='/billing/payments/credit']"))
         )
-        time.sleep(3)
         assert credit_button, "❌테스트 실패"
         print("✅테스트 성공!")
 
     # TC_002
     def test_profile_check(self, browser):
-        login_page = login_Page(browser)
+        login_page = Login_Page(browser)
         login_page.login()
-        time.sleep(3)
-
         credit_button = WebDriverWait(browser, 10).until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "[class*='MuiAvatar']"))
         )
-        time.sleep(3)
         assert credit_button, "❌테스트 실패"
         print("✅테스트 성공!")
 

@@ -2,7 +2,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
-class login_Page:
+class Login_Page:
     admin_email = "team1@elice.com"
     admin_pw = "team1elice!@"
     personal_id = "srgr25@naver.com"
@@ -25,7 +25,7 @@ class login_Page:
     
     def login(self):
         self.navigate_to_login()
-        
+
         self.wait.until(EC.presence_of_element_located(self.email_Input)).send_keys(self.personal_id)
         # 이메일 입력폼이 나올때까지 기다렸다가, 관리자 아이디 입력
         self.wait.until(EC.presence_of_element_located(self.password_Input)).send_keys(self.personal_pw)
