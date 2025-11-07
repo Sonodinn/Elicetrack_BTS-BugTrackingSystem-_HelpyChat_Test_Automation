@@ -18,6 +18,6 @@ class TestagentFind:
         )
         findagentButton.click()
 
-        time.sleep(5)
+        assert findagentButton, "버튼을 찾지 못함"
 
         print("✅ 에이전트 탐색 버튼 클릭 성공!")
