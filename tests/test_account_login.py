@@ -25,10 +25,10 @@ class Test_Account_Functions:
     def test_profile_check(self, browser):
         login_page = Login_Page(browser)
         login_page.login()
-        credit_button = WebDriverWait(browser, 10).until(
+        check_profile = WebDriverWait(browser, 10).until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "[class*='MuiAvatar']"))
         )
-        assert credit_button, "❌테스트 실패"
+        assert check_profile, "❌테스트 실패"
         print("✅테스트 성공!")
 
 # class는 잘안하긴함
