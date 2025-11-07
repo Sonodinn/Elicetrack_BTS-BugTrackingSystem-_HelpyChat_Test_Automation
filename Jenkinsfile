@@ -6,7 +6,14 @@ pipeline {
     }
 
     stages {
-
+        stage('Checkout') {
+            steps {
+        echo '코드 가져오는 중...'
+        git url: 'https://kdt-gitlab.elice.io/qa_track/class_02/qa-project1/team_1/bts_team1.git', 
+            branch: ['SWJ', 'LHJ', 'LJY', 'KYJ', 'HTG', 'main'], 'master'
+            
+    }
+}
 
         stage('Set up Python Environment') {
             steps {
@@ -15,7 +22,7 @@ pipeline {
                     python3 -m venv $VENV_DIR
                     . $VENV_DIR/bin/activate
                     pip install --upgrade pip
-                    pip install -r requirements.txt || true
+                    pip install -r requirements.txt
                 '''
             }
         }
