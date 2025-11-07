@@ -10,7 +10,7 @@ pipeline {
             steps {
         echo '코드 가져오는 중...'
         git url: 'https://kdt-gitlab.elice.io/qa_track/class_02/qa-project1/team_1/bts_team1.git', 
-            branch: 'SWJ', 'LHJ', 'LJY', 'KYJ', 'HTG', 'main', 'master'
+            branch: ['SWJ', 'LHJ', 'LJY', 'KYJ', 'HTG', 'main'], 'master'
             
     }
 }
