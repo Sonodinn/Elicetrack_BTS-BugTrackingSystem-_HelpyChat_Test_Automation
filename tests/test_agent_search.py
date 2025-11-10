@@ -5,17 +5,16 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
-# 🚨 StaleElementReferenceException 처리를 위해 임포트합니다.
 from selenium.common.exceptions import StaleElementReferenceException 
 from src.pages.login_page import LoginPage
+from src.pages.main_page import MainPage
 
 class Testagentsearch:
     # TC_109: 에이전트 검색 기능 테스트
-    def test_agent_search(self, driver): 
+    def test_agent_search(self, driver_browser): 
 
-        wait = WebDriverWait(driver, 15)
+        wait = WebDriverWait(driver_browser, 15)
         
-        # 에이전트 탐색 버튼 클릭
         print("➡️ 에이전트 탐색 버튼 클릭 시도...")
         
         MAX_RETRIES = 3
@@ -98,7 +97,7 @@ class Testagentsearch:
                 EC.visibility_of_element_located(RESULT_ITEM_LOCATOR)
             )
             
-            result_list = driver.find_elements(*RESULT_ITEM_LOCATOR)
+            result_list = driver_browser.find_elements(*RESULT_ITEM_LOCATOR)
             
             assert len(result_list) > 0, "❌ 테스트 실패: 검색어 입력 후 검색 결과 아이템을 찾지 못했습니다."
             
