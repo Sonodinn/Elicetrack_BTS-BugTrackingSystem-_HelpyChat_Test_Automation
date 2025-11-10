@@ -10,7 +10,7 @@ from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
 
 class TestagentInquiry:
-    # TC_114: 에이전트 조회 기능 테스트
+    # TC_115: 에이전트 조회 기능 테스트
     def test_agent_build(self, driver_browser): 
 
         WAIT_TIMEOUT = 15
@@ -126,5 +126,5 @@ class TestagentInquiry:
             raise e
             
         print("🎉 모든 테스트 단계 성공적으로 완료.")
-        
+
         time.sleep(5)        
