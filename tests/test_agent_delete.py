@@ -75,11 +75,10 @@ class Testagentdelete:
         except TimeoutException:
             assert False, "❌ 테스트 실패: 삭제 확인 모달의 '취소' 버튼을 찾지 못함"
             
-        # 6. 모달이 사라졌는지 확인 (취소 성공 확인)
         wait.until(EC.invisibility_of_element_located(CANCEL_BUTTON_LOCATOR))
         print("✅ 테스트 성공: 삭제 모달이 사라져 취소가 성공적으로 완료")
         
-        time.sleep(1) # 시각적 확인을 위한 잠시 대기
+        time.sleep(1)
 
     #TC-119 : 에이전트 삭제 완료 테스트
 
