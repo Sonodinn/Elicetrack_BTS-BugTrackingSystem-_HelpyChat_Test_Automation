@@ -16,7 +16,7 @@ class TestagentModify:
 
         wait = WebDriverWait(driver_browser, 15)
         
-        print("➡️ 에이전트 탐색 버튼 클릭 시도...")
+        print("➡️ 에이전트 탐색 버튼 클릭 시도")
         
         MAX_RETRIES = 3
         LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
@@ -27,12 +27,12 @@ class TestagentModify:
                     EC.element_to_be_clickable(LOCATOR)
                 )
                 findagentButton.click()
-                print(f"✅ 에이전트 탐색 버튼 클릭 성공 (시도: {attempt + 1})")
+                print("✅ 에이전트 탐색 버튼 클릭 성공")
                 break
                 
             except StaleElementReferenceException:
                 if attempt < MAX_RETRIES - 1:
-                    print(f"⚠️ StaleElementReferenceException 발생. 재시도... ({attempt + 1}/{MAX_RETRIES})")
+                    print("⚠️ StaleElementReferenceException 발생")
                     time.sleep(1)
                     continue
                 else:
@@ -77,11 +77,10 @@ class TestagentModify:
             make_btn.click()
             print("✅ '만들기' 버튼 클릭 완료")
         except TimeoutException:
-            assert False, "❌ 테스트 실패"
-
+            assert False, "❌ 테스트 실패: '만들기' 버튼을 못찾음"
         
         print("➡️ 최종 '저장/게시' 버튼 클릭 시도...")
-        
+
         SAVE_BTN_LOCATOR = (By.CSS_SELECTOR, 'button[form="publish-setting-form"]')
         
         try:
@@ -89,4 +88,4 @@ class TestagentModify:
             save_btn.click()
             print("✅ 최종 '저장/게시' 버튼 클릭 완료")
         except TimeoutException:
-            assert False, "❌ 테스트 실패"
+            assert False, "❌ 테스트 실패: '저장/개시' 버튼을 못찾음"
