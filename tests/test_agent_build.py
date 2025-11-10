@@ -50,7 +50,7 @@ class TestagentBuild:
             buildButton.click()
             print("✅ 만들기 버튼 클릭 완료")
         except TimeoutException as e:
-            assert False, f"❌ 테스트 실패: 만들기 버튼({BUILD_LOCATOR})을 {WAIT_TIMEOUT}초 내에 찾지 못했습니다."
+            assert False, "❌ 테스트 실패: 만들기 버튼을 찾지 못함"
 
 
         # 3-1. 이름 (name) 입력
@@ -87,7 +87,7 @@ class TestagentBuild:
             make_btn.click()
             print("✅ '만들기' 버튼 클릭 완료")
         except TimeoutException:
-            assert False, f"❌ 테스트 실패: 만들기 버튼({MAKE_BTN_LOCATOR})을 {WAIT_TIMEOUT}초 내에 찾지 못했습니다."
+            assert False, "❌ 테스트 실패: 만들기 버튼을 찾지 못함"
 
         # --- 5. 최종 저장/게시 버튼 클릭 ---
         # 만들기 버튼 클릭 후 페이지가 바뀌거나, 팝업이 뜰 수 있으므로 다음 요소 대기
@@ -100,7 +100,7 @@ class TestagentBuild:
             save_btn.click()
             print("✅ 최종 '저장/게시' 버튼 클릭 완료")
         except TimeoutException:
-            assert False, f"❌ 테스트 실패: 최종 저장 버튼({SAVE_BTN_LOCATOR})을 {WAIT_TIMEOUT}초 내에 찾지 못했습니다."
+            assert False, "❌ 테스트 실패: 최종 저장 버튼을 찾지 못함"
 
         # --- 6. 에이전트 생성 확인 (선택 사항: 성공 메시지 또는 URL 이동) ---
         # 성공 메시지 또는 에이전트 목록 페이지로 이동하는지 확인하는 로직을 추가할 수 있습니다.
