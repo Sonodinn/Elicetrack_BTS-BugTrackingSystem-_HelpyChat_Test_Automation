@@ -61,7 +61,7 @@ class Testagentsearch:
         
         # 검색 결과 없음 검증 (CSS 선택자 기반)
         NO_RESULT_LOCATOR = (By.CSS_SELECTOR, "h6.MuiTypography-subtitle1") 
-        EXPECTED_NO_RESULT_TEXT = "No search results found." 
+        EXPECTED_NO_RESULT_TEXT = "검색 결과가 없습니다." 
         
         try:
             no_result_element = wait.until(
