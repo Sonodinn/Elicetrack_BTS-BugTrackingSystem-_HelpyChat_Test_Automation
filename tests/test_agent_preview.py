@@ -16,7 +16,7 @@ class TestagentPreview:
         WAIT_TIMEOUT = 15
         wait = WebDriverWait(driver_browser, WAIT_TIMEOUT)
         
-        print("➡️ 에이전트 탐색 버튼 클릭 시도...")
+        print("➡️ 에이전트 탐색 버튼 클릭 시도")
         
         MAX_RETRIES = 3
         EXPLORE_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
@@ -25,11 +25,11 @@ class TestagentPreview:
             try:
                 exploreButton = wait.until(EC.element_to_be_clickable(EXPLORE_LOCATOR))
                 exploreButton.click()
-                print(f"✅ 에이전트 탐색 버튼 클릭 성공 (시도: {attempt + 1})")
+                print("✅ 에이전트 탐색 버튼 클릭 성공")
                 break
             except StaleElementReferenceException:
                 if attempt < MAX_RETRIES - 1:
-                    print(f"⚠️ StaleElementReferenceException 발생. 재시도... ({attempt + 1}/{MAX_RETRIES})")
+                    print("⚠️ StaleElementReferenceException 발생")
                     time.sleep(1)
                     continue
                 else:
@@ -42,14 +42,14 @@ class TestagentPreview:
         print("✅ 에이전트 탐색 페이지 이동 완료")
 
         
-        print("➡️ 만들기 버튼 클릭 시도...")
+        print("➡️ 만들기 버튼 클릭 시도")
         BUILD_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent/builder"]')
         try:
             buildButton = wait.until(EC.element_to_be_clickable(BUILD_LOCATOR))
             buildButton.click()
             print("✅ 만들기 버튼 클릭 완료")
         except TimeoutException as e:
-            assert False, f"❌ 테스트 실패: 만들기 버튼({BUILD_LOCATOR})을 {WAIT_TIMEOUT}초 내에 찾지 못했습니다."
+            assert False, "❌ 테스트 실패: 만들기 버튼을 찾지 못함"
 
         NAME_LOCATOR = (By.NAME, "name")
         username_field = wait.until(EC.presence_of_element_located(NAME_LOCATOR))
@@ -60,17 +60,17 @@ class TestagentPreview:
         try:
             wait.until(
                 EC.text_to_be_present_in_element(PREVIEW_TEXT_LOCATOR, EXPECTED_TEXT),
-                message="❌ 미리보기에 반영되지 않았습니다."
+                message="❌ 테스트 실패: 미리보기에 반영되지 않음"
             )
             
             preview_element = driver_browser.find_element(*PREVIEW_TEXT_LOCATOR)
 
             assert preview_element.text == EXPECTED_TEXT, \
-                "❌ 미리보기에 반영되지 않았습니다."
+                "❌ 테스트 실패: 미리보기에 반영되지 않음"
             
-            print("✅ 한글 입력 반영 성공!")
+            print("✅ 테스트 성공: 미리보기에 반영됨")
             
         except TimeoutException as e:
-            assert False, "❌ 미리보기에 반영되지 않았습니다."
+            assert False, "❌ 테스트 실패: 미리보기에 반영되지 않음"
 
         time.sleep(5)       
