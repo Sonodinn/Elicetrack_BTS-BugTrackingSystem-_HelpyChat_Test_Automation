@@ -10,7 +10,7 @@ from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
 
 class TestagentMessage:
-    # TC_113: 에이전트 오류 메세지 테스트
+    # TC_114: 에이전트 오류 메세지 테스트
     def test_agent_build(self, driver_browser): 
 
         WAIT_TIMEOUT = 15
