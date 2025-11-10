@@ -12,7 +12,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 
 class Testagentdelete:
     # TC_118: 에이전트 삭제 기능 테스트
-    def test_agent_modify(self, driver_browser): 
+    def test_agent_delete(self, driver_browser): 
 
         wait = WebDriverWait(driver_browser, 15)
         
