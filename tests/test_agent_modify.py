@@ -61,3 +61,32 @@ class TestagentModify:
         edit_button = wait.until(EC.element_to_be_clickable(EDIT_BUTTON_LOCATOR))
         wait.until(EC.element_to_be_clickable(edit_button))
         edit_button.click()
+
+    #TC-117 : 에이전트 수정 후 업데이트 확인
+
+        NAME_LOCATOR = (By.NAME, "name")
+        username_field = wait.until(EC.presence_of_element_located(NAME_LOCATOR))
+        username_field.send_keys(Keys.CONTROL+"a")
+        username_field.send_keys(Keys.DELETE)
+        username_field.send_keys("노래찾기")
+
+        UPDATE_BTN_LOCATOR = (By.CSS_SELECTOR, "button.MuiButton-containedPrimary")
+        
+        try:
+            make_btn = wait.until(EC.element_to_be_clickable(UPDATE_BTN_LOCATOR))
+            make_btn.click()
+            print("✅ '만들기' 버튼 클릭 완료")
+        except TimeoutException:
+            assert False, "❌ 테스트 실패"
+
+        
+        print("➡️ 최종 '저장/게시' 버튼 클릭 시도...")
+        
+        SAVE_BTN_LOCATOR = (By.CSS_SELECTOR, 'button[form="publish-setting-form"]')
+        
+        try:
+            save_btn = wait.until(EC.element_to_be_clickable(SAVE_BTN_LOCATOR))
+            save_btn.click()
+            print("✅ 최종 '저장/게시' 버튼 클릭 완료")
+        except TimeoutException:
+            assert False, "❌ 테스트 실패"
