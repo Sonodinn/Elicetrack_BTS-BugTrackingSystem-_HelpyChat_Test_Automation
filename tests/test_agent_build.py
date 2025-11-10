@@ -10,7 +10,7 @@ from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
 
 class TestagentBuild:
-    # TC_110: 에이전트 생성 기능 테스트
+    # TC_111: 에이전트 생성 기능 테스트
     def test_agent_build(self, driver_browser): 
 
         WAIT_TIMEOUT = 15
