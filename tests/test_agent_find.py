@@ -15,7 +15,7 @@ class TestagentFind:
 
         wait = WebDriverWait(driver_browser, 15)
         
-        print("➡️ 에이전트 탐색 버튼 클릭 시도...")
+        print("➡️ 에이전트 탐색 버튼 클릭 시도")
         
         MAX_RETRIES = 3
         LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
@@ -26,20 +26,18 @@ class TestagentFind:
                     EC.element_to_be_clickable(LOCATOR)
                 )
                 findagentButton.click()
-                print(f"✅ 에이전트 탐색 버튼 클릭 성공 (시도: {attempt + 1})")
+                print("✅ 테스트 성공: 에이전트 탐색 버튼 클릭 성공")
                 break
                 
             except StaleElementReferenceException:
                 if attempt < MAX_RETRIES - 1:
-                    print(f"⚠️ StaleElementReferenceException 발생. 재시도... ({attempt + 1}/{MAX_RETRIES})")
+                    print(f"⚠️ StaleElementReferenceException 발생")
                     time.sleep(1)
                     continue
                 else:
                     raise
             except Exception as e:
-                # TimeoutException 등 다른 예외가 발생하면 바로 종료
                 raise e 
             
-        # 페이지 이동 대기
         wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
 
