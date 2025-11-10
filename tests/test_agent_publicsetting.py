@@ -17,7 +17,7 @@ class TestagentPublicsetting:
         wait = WebDriverWait(driver_browser, WAIT_TIMEOUT)
         
         # --- 1. 에이전트 탐색 페이지로 이동 (Stale Element 재시도) ---
-        print("➡️ 에이전트 탐색 버튼 클릭 시도...")
+        print("➡️ 에이전트 탐색 버튼 클릭 시도")
         
         MAX_RETRIES = 3
         EXPLORE_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
@@ -26,11 +26,11 @@ class TestagentPublicsetting:
             try:
                 exploreButton = wait.until(EC.element_to_be_clickable(EXPLORE_LOCATOR))
                 exploreButton.click()
-                print(f"✅ 에이전트 탐색 버튼 클릭 성공 (시도: {attempt + 1})")
+                print("✅ 에이전트 탐색 버튼 클릭 성공")
                 break
             except StaleElementReferenceException:
                 if attempt < MAX_RETRIES - 1:
-                    print(f"⚠️ StaleElementReferenceException 발생. 재시도... ({attempt + 1}/{MAX_RETRIES})")
+                    print("⚠️ StaleElementReferenceException 발생")
                     time.sleep(1)
                     continue
                 else:
@@ -43,21 +43,21 @@ class TestagentPublicsetting:
         print("✅ 에이전트 탐색 페이지 이동 완료")
 
         # --- 2. 만들기 (Build) 버튼 클릭 ---
-        print("➡️ 만들기 버튼 클릭 시도...")
+        print("➡️ 만들기 버튼 클릭 시도")
         BUILD_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent/builder"]')
         try:
             buildButton = wait.until(EC.element_to_be_clickable(BUILD_LOCATOR))
             buildButton.click()
             print("✅ 만들기 버튼 클릭 완료")
         except TimeoutException as e:
-            assert False, f"❌ 테스트 실패: 만들기 버튼({BUILD_LOCATOR})을 {WAIT_TIMEOUT}초 내에 찾지 못했습니다."
+            assert False, f"❌ 테스트 실패: 만들기 버튼을 찾지 못함"
 
 
         # 3-1. 이름 (name) 입력
         NAME_LOCATOR = (By.NAME, "name")
         username_field = wait.until(EC.presence_of_element_located(NAME_LOCATOR))
         username_field.send_keys("가사로 노래찾기")
-        print("✅ 이름 입력 완료: '가사로 노래찾기'")
+        print("✅ 이름 입력 완료")
 
         # 3-2. 설명 (description) 입력
         DESCRIPTION_LOCATOR = (By.CSS_SELECTOR, 'input[name="description"]')
@@ -69,7 +69,7 @@ class TestagentPublicsetting:
         SYSTEM_PROMPT_LOCATOR = (By.CSS_SELECTOR, 'textarea[name="systemPrompt"]')
         systemPrompt_field = wait.until(EC.presence_of_element_located(SYSTEM_PROMPT_LOCATOR))
         systemPrompt_field.send_keys("가사를 입력하면 제목-가수이름을 출력, 정확하지 않은 가사여도 90% 비슷한 노래 가사를 찾아서 출력함")
-        print("✅ 규칙(System Prompt) 입력 완료")
+        print("✅ 규칙 입력 완료")
         
         # 3-4. 시작 대화 (conversationStarters.0.value) 입력
         CONVERSATION_LOCATOR = (By.CSS_SELECTOR, 'input[name="conversationStarters.0.value"]')
@@ -79,7 +79,7 @@ class TestagentPublicsetting:
         
         
         # --- 4. 에이전트 만들기 버튼 클릭 (저장/게시 전) ---
-        print("➡️ 에이전트 '만들기' 버튼 클릭 시도...")
+        print("➡️ 에이전트 '만들기' 버튼 클릭 시도")
         MAKE_BTN_LOCATOR = (By.CSS_SELECTOR, "button.MuiButton-containedPrimary")
         
         try:
