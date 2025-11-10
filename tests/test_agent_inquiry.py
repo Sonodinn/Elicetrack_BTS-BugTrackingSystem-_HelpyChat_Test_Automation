@@ -11,7 +11,7 @@ from src.pages.main_page import MainPage
 
 class TestagentInquiry:
     # TC_115: 에이전트 조회 기능 테스트
-    def test_agent_build(self, driver_browser): 
+    def test_agent_inquiry(self, driver_browser): 
 
         WAIT_TIMEOUT = 15
         wait = WebDriverWait(driver_browser, WAIT_TIMEOUT)
