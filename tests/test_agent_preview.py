@@ -6,16 +6,16 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
-from src.pages.login_page import LoginPage # 사용자 모듈 임포트 유지
+from src.pages.login_page import LoginPage 
+from src.pages.main_page import MainPage
 
 class TestagentPreview:
     # TC_111: 에이전트 미리보기 기능 테스트
-    def test_agent_preview(self, driver): 
+    def test_agent_preview(self, driver_browser): 
 
         WAIT_TIMEOUT = 15
-        wait = WebDriverWait(driver, WAIT_TIMEOUT)
+        wait = WebDriverWait(driver_browser, WAIT_TIMEOUT)
         
-        # --- 1. 에이전트 탐색 페이지로 이동 (Stale Element 재시도) ---
         print("➡️ 에이전트 탐색 버튼 클릭 시도...")
         
         MAX_RETRIES = 3
@@ -37,11 +37,11 @@ class TestagentPreview:
             except Exception as e:
                 raise e 
             
-        # 페이지 이동 대기
+        
         wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
         print("✅ 에이전트 탐색 페이지 이동 완료")
 
-        # --- 2. 만들기 (Build) 버튼 클릭 ---
+        
         print("➡️ 만들기 버튼 클릭 시도...")
         BUILD_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent/builder"]')
         try:
@@ -58,13 +58,12 @@ class TestagentPreview:
         PREVIEW_TEXT_LOCATOR = (By.CSS_SELECTOR, 'h6.MuiTypography-h6')
         EXPECTED_TEXT = "여행가이드 봇"
         try:
-            # 미리보기 요소에 텍스트가 반영될 때까지 대기
             wait.until(
                 EC.text_to_be_present_in_element(PREVIEW_TEXT_LOCATOR, EXPECTED_TEXT),
                 message="❌ 미리보기에 반영되지 않았습니다."
             )
             
-            preview_element = driver.find_element(*PREVIEW_TEXT_LOCATOR)
+            preview_element = driver_browser.find_element(*PREVIEW_TEXT_LOCATOR)
 
             assert preview_element.text == EXPECTED_TEXT, \
                 "❌ 미리보기에 반영되지 않았습니다."
