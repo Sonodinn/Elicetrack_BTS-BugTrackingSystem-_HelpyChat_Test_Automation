@@ -7,12 +7,13 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
 from src.pages.login_page import LoginPage
+from src.pages.main_page import MainPage
 
 class TestagentFind:
     # TC_108: 에이전트 버튼 탐색
-    def test_agent_find(self, driver): 
+    def test_agent_find(self, driver_browser): 
 
-        wait = WebDriverWait(driver, 15)
+        wait = WebDriverWait(driver_browser, 15)
         
         print("➡️ 에이전트 탐색 버튼 클릭 시도...")
         
