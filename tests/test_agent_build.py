@@ -6,14 +6,15 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
-from src.pages.login_page import LoginPage # 사용자 모듈 임포트 유지
+from src.pages.login_page import LoginPage
+from src.pages.main_page import MainPage
 
 class TestagentBuild:
     # TC_110: 에이전트 생성 기능 테스트
-    def test_agent_build(self, driver): 
+    def test_agent_build(self, driver_browser): 
 
         WAIT_TIMEOUT = 15
-        wait = WebDriverWait(driver, WAIT_TIMEOUT)
+        wait = WebDriverWait(driver_browser, WAIT_TIMEOUT)
         
         # --- 1. 에이전트 탐색 페이지로 이동 (Stale Element 재시도) ---
         print("➡️ 에이전트 탐색 버튼 클릭 시도...")
