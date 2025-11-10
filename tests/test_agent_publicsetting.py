@@ -11,7 +11,7 @@ from src.pages.main_page import MainPage
 
 class TestagentPublicsetting:
     # TC_113: 에이전트 공개설정 기능 테스트
-    def test_agent_build(self, driver_browser): 
+    def test_agent_publicsetting(self, driver_browser): 
 
         WAIT_TIMEOUT = 15
         wait = WebDriverWait(driver_browser, WAIT_TIMEOUT)
