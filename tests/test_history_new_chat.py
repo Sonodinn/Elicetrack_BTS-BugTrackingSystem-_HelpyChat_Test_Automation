@@ -8,7 +8,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 from selenium.common.exceptions import StaleElementReferenceException
 
 
-class TestNewChat:
+class TestHistoryNewChat:
 
     def open_new_chat(self, driver_browser):
         """[새 대화] 아이콘 클릭 후 입력창 표시"""
