@@ -15,39 +15,32 @@ class Testagentsearch:
 
         wait = WebDriverWait(driver_browser, 15)
         
-        print("➡️ 에이전트 탐색 버튼 클릭 시도...")
+        print("➡️ 에이전트 탐색 버튼 클릭 시도")
         
         MAX_RETRIES = 3
         LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
         
         for attempt in range(MAX_RETRIES):
             try:
-                # 1-1. 버튼 찾기 (클릭 가능할 때까지 기다림)
                 findagentButton = wait.until(
                     EC.element_to_be_clickable(LOCATOR)
                 )
                 
-                # 1-2. 클릭 시도
                 findagentButton.click()
                 print(f"✅ 에이전트 탐색 버튼 클릭 성공 (시도: {attempt + 1})")
-                
-                # 클릭 성공했으므로 루프 탈출
+
                 break
                 
             except StaleElementReferenceException:
-                # Stale 오류 발생 시, 재시도 (마지막 시도 제외)
                 if attempt < MAX_RETRIES - 1:
                     print("⚠️ StaleElementReferenceException 발생")
-                    time.sleep(1) # 짧은 대기 후 재시도
+                    time.sleep(1)
                     continue
                 else:
-                    # 최종 시도에서도 실패하면 예외 발생
-                    raise # StaleElementReferenceException 발생
+                    raise 
             
-        # 페이지 이동 대기
         wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
 
-        #  검색 상자 찾기
         print("🔍 검색 상자 찾기...")
         SEARCH_INPUT_SELECTOR = "input.MuiInputBase-input"
         search_box = wait.until(
@@ -56,7 +49,7 @@ class Testagentsearch:
 
         # 검색 상자에 텍스트 입력
         search_box.send_keys("나나")
-        print("    > '나나' 입력 완료")
+        print("'나나' 입력 완료")
         time.sleep(1) 
         
         # 검색 결과 없음 검증 (CSS 선택자 기반)
@@ -69,13 +62,13 @@ class Testagentsearch:
             )
             
             assert EXPECTED_NO_RESULT_TEXT in no_result_element.text.strip(), \
-                   f"❌ 테스트 실패: 예상된 '{EXPECTED_NO_RESULT_TEXT}' 대신 '{no_result_element.text.strip()}'가 표시됨"
+                   "❌ 테스트 실패: 텍스트 출력이 안됨"
             
-            print("✅ '나나' 검색 후 '결과 없음' 메시지 확인 성공!")
+            print("✅ 테스트 성공: '나나' 검색 후 '결과 없음' 메시지 확인")
             
         except Exception as e:
-            print(f"❌ 시나리오 1 FAIL: 검색 결과 없음 메시지 요소를 찾지 못함 (오류: {e.__class__.__name__})")
-            assert False, "❌ 테스트 실패: 15초 내에 검색 결과 없음 요소를 찾지 못함" 
+            print("❌ 테스트 실패: 검색 결과 없음 메시지 요소를 찾지 못함")
+            assert False, "❌ 테스트 실패: 검색 결과 없음 요소를 찾지 못함" 
 
         # 입력 내용 지우기(clear()를 안 쓴 이유 : 웹 환경에 따라 대기시간이 너무 증가하기 때문에)
         search_box.send_keys(Keys.CONTROL + "a")
@@ -99,10 +92,10 @@ class Testagentsearch:
             
             result_list = driver_browser.find_elements(*RESULT_ITEM_LOCATOR)
             
-            assert len(result_list) > 0, "❌ 테스트 실패: 검색어 입력 후 검색 결과 아이템을 찾지 못했습니다."
+            assert len(result_list) > 0, "❌ 테스트 실패: 검색어 입력 후 검색 결과 아이템을 찾지 못함"
             
-            print(f"✅ 시나리오 2 PASS: '{SEARCH_TERM_SUCCESS}' 검색 후 {len(result_list)}개의 결과 확인 성공!")
+            print("✅ 테스트 성공: 결과 확인 성공!")
             
         except Exception as e:
-            print(f"❌ 시나리오 2 FAIL: 검색 결과 목록 요소를 찾지 못함 (오류: {e.__class__.__name__})")
-            assert False, "❌ 테스트 실패: 검색 결과 목록을 15초 내에 찾지 못함"
+            print("❌ 테스트 실패: 검색 결과 목록 요소를 찾지 못함")
+            assert False, "❌ 테스트 실패: 검색 결과 목록을 찾지 못함"
