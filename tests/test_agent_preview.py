@@ -10,7 +10,7 @@ from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
 
 class TestagentPreview:
-    # TC_111: 에이전트 미리보기 기능 테스트
+    # TC_112: 에이전트 미리보기 기능 테스트
     def test_agent_preview(self, driver_browser): 
 
         WAIT_TIMEOUT = 15
