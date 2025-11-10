@@ -10,7 +10,7 @@ from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
 
 class Testagentsearch:
-    # TC_109: 에이전트 검색 기능 테스트
+    # TC_110: 에이전트 검색 기능 테스트
     def test_agent_search(self, driver_browser): 
 
         wait = WebDriverWait(driver_browser, 15)
