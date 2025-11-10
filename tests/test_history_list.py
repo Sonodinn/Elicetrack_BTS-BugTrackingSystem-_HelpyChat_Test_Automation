@@ -3,21 +3,22 @@ import pytest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.keys import Keys
 
 
 class TestChatMenu:
 
-    def _open_first_menu(self, driver):
-        # [...] 메뉴 열기
-        wait = WebDriverWait(driver, 15)
+    def _open_first_menu(self, driver_browser):
+        """히스토리 목록의 첫 번째 세션 메뉴 열기"""
+        wait = WebDriverWait(driver_browser, 15)
         first_item = wait.until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a"))
         )
         first_title = first_item.find_element(By.TAG_NAME, "p").text.strip()
         first_href = first_item.get_attribute("href").strip()
 
-        # [...] 강제 노출
-        driver.execute_script("""
+        # 메뉴 버튼 강제 노출
+        driver_browser.execute_script("""
             const btn = arguments[0].querySelector('.menu-button button');
             if (btn) {
                 btn.style.opacity = '1';
@@ -27,74 +28,82 @@ class TestChatMenu:
         """, first_item)
         time.sleep(1)
 
-        # [...] 클릭
+        # 메뉴 버튼 클릭
         menu_button = first_item.find_element(By.CSS_SELECTOR, ".menu-button button")
-        driver.execute_script("arguments[0].click();", menu_button)
+        driver_browser.execute_script("arguments[0].click();", menu_button)
         time.sleep(1)
         return first_title, first_href
 
     # TC-059: 채팅 히스토리 - 대화 목록 - 세션 삭제
-    def test_delete_chat(self, driver):
-        wait = WebDriverWait(driver, 15)
-        title, href = self._open_first_menu(driver)
+    def test_delete_chat(self, driver_browser):
+        wait = WebDriverWait(driver_browser, 15)
+        title, href = self._open_first_menu(driver_browser)
 
-        # [Delete] 클릭
-        delete_menu = wait.until(EC.element_to_be_clickable((By.XPATH, "//p[text()='Delete']")))
-        delete_menu.click()
+        # 아이콘 기반으로 [삭제] 메뉴 클릭
+        delete_icon = wait.until(
+            EC.element_to_be_clickable((By.CSS_SELECTOR, "svg[data-icon='trash']"))
+        )
+        driver_browser.execute_script("arguments[0].closest('li').click();", delete_icon)
 
-        confirm_delete = wait.until(EC.element_to_be_clickable((By.XPATH, "//button[text()='Delete']")))
+        # 다이얼로그 내 [삭제] 버튼 클릭 (빨간색 버튼 기준)
+        confirm_delete = wait.until(
+            EC.element_to_be_clickable((By.CSS_SELECTOR, ".MuiDialogActions-root button.MuiButton-containedError"))
+        )
         confirm_delete.click()
 
-        # 삭제 여부 확인
-        def chat_deleted(drv):
+        # 삭제 성공 여부 확인
+        def chat_deleted(driver_browser):
             try:
-                hrefs = [i.get_attribute("href").strip() for i in drv.find_elements(
-                    By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")]
+                hrefs = [
+                    i.get_attribute("href").strip()
+                    for i in driver_browser.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
+                ]
                 return href not in hrefs
             except Exception:
                 return False
 
-        WebDriverWait(driver, 15).until(chat_deleted)
-        hrefs_after = [
-            i.get_attribute("href").strip()
-            for i in driver.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
-        ]
-        assert href not in hrefs_after, f"'{title}' 세션이 삭제되지 않음({href})"
+        WebDriverWait(driver_browser, 15).until(chat_deleted)
         print(f"'{title}' 세션 삭제됨({href})")
 
     # TC-060: 채팅 히스토리 - 대화 목록 - 세션 이름 변경
-    def test_rename_chat(self, driver):
-        wait = WebDriverWait(driver, 15)
-        title, href = self._open_first_menu(driver)
+    def test_rename_chat(self, driver_browser):
+        wait = WebDriverWait(driver_browser, 15)
+        title, href = self._open_first_menu(driver_browser)
 
-        # [Rename] 클릭
-        rename_menu = wait.until(EC.element_to_be_clickable((By.XPATH, "//span[text()='Rename']")))
-        rename_menu.click()
+        # 아이콘 기반으로 [이름 변경] 클릭
+        rename_icon = wait.until(
+            EC.element_to_be_clickable((By.CSS_SELECTOR, "svg[data-icon='pen']"))
+        )
+        driver_browser.execute_script("arguments[0].closest('li').click();", rename_icon)
 
         # 입력창 대기
         input_box = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "input[type='text']")))
 
         # 이름 변경
         new_name = f"{title}_renamed"
-        input_box.clear()
+
+        # 기존 텍스트 완전 삭제 (React/Vue 대응)
+        input_box.send_keys(Keys.CONTROL, "a")
+        input_box.send_keys(Keys.BACKSPACE)
+
+        # 새 이름 입력 및 제출
         input_box.send_keys(new_name)
         time.sleep(1)
         input_box.submit()
 
         # 변경 반영 확인
-        def renamed(drv):
+        def renamed(driver_browser):
             try:
-                titles = [i.text.strip() for i in drv.find_elements(
-                    By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a p") if i.text.strip()]
+                titles = [
+                    i.text.strip()
+                    for i in driver_browser.find_elements(
+                        By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a p"
+                    )
+                    if i.text.strip()
+                ]
                 return new_name in titles
             except Exception:
                 return False
 
-        WebDriverWait(driver, 15).until(renamed)
-        titles_after = [
-            i.text.strip()
-            for i in driver.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a p")
-            if i.text.strip()
-        ]
-        assert new_name in titles_after, f"'{title}' → '{new_name}' 세션 이름이 변경되지 않음"
+        WebDriverWait(driver_browser, 15).until(renamed)
         print(f"'{title}' → '{new_name}' 세션 이름 변경됨")
