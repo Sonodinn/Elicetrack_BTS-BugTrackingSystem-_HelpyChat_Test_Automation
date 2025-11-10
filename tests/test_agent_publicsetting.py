@@ -6,14 +6,15 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
-from src.pages.login_page import LoginPage # 사용자 모듈 임포트 유지
+from src.pages.login_page import LoginPage 
+from src.pages.main_page import MainPage
 
 class TestagentBuild:
     # TC_110: 에이전트 생성 기능 테스트
-    def test_agent_build(self, driver): 
+    def test_agent_build(self, driver_browser): 
 
         WAIT_TIMEOUT = 15
-        wait = WebDriverWait(driver, WAIT_TIMEOUT)
+        wait = WebDriverWait(driver_browser, WAIT_TIMEOUT)
         
         # --- 1. 에이전트 탐색 페이지로 이동 (Stale Element 재시도) ---
         print("➡️ 에이전트 탐색 버튼 클릭 시도...")
@@ -88,14 +89,21 @@ class TestagentBuild:
         except TimeoutException:
             assert False, "❌ 테스트 실패: 만들기 버튼 클릭 불가."
 
-        time.sleep(5)
-
-        CLICK_BTN_LOCATOR = (By.CSS_SELECTOR, 'input[value="private"]/..')
-
+        
+        CLICK_ORGANIZATION_BTN_LOCATOR = (By.XPATH, "//label[.//p[text()='기관 내 공유']]")
+        #XPATH로 한 이유 : 상위 요소로 묶여있기 때문에 하위 요소로 이동하는 CSS Selector를 사용 할 수 없음
         try:
-            click_btn = wait.until(EC.element_to_be_clickable(CLICK_BTN_LOCATOR))
+            click_btn = wait.until(EC.element_to_be_clickable(CLICK_ORGANIZATION_BTN_LOCATOR))
             click_btn.click()
         except TimeoutException:
-            assert False, "❌ 테스트 실패: 토글 버튼 클릭 불가."
+            assert False, "❌ 테스트 실패: 기관 내 공유 버튼 클릭 불가."
 
-        time.sleep(5)
+        time.sleep(2)
+
+        CLICK_PUBLIC_BTN_LOCATOR = (By. XPATH, "//label[.//p[text()='나만 보기']]")
+
+        try:
+            click_btn = wait.until(EC.element_to_be_clickable(CLICK_PUBLIC_BTN_LOCATOR))
+            click_btn.click()
+        except TimeoutException:
+            assert False, "❌ 테스트 실패: 나만 보기 버튼 클릭 불가."
