@@ -11,7 +11,7 @@ from src.pages.main_page import MainPage
 
 class TestagentMessage:
     # TC_114: 에이전트 오류 메세지 테스트
-    def test_agent_build(self, driver_browser): 
+    def test_agent_message(self, driver_browser): 
 
         WAIT_TIMEOUT = 15
         wait = WebDriverWait(driver_browser, WAIT_TIMEOUT)
