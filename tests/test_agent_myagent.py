@@ -61,38 +61,55 @@ class Testagentmyagent:
 
         try:
             first_agent_card = wait.until(EC.visibility_of_element_located(AGENT_CARD_LOCATOR))
-            print("✅ 4. 첫 번째 에이전트 카드 찾기 성공.")
+            print("✅ 첫 번째 에이전트 카드 찾기 성공.")
         except TimeoutException:
              assert False, "❌ 테스트 실패: 목록에 표시할 에이전트 카드가 없음"
 
         try:
             first_agent_card = wait.until(EC.visibility_of_element_located(AGENT_CARD_LOCATOR))
-            print("✅ 4. 첫 번째 에이전트 카드 찾기 성공.")
+            print("✅ 첫 번째 에이전트 카드 찾기 성공.")
         except TimeoutException:
-             assert False, "❌ 테스트 실패: 목록에 표시할 에이전트 카드가 없습니다."
+             assert False, "❌ 테스트 실패: 목록에 표시할 에이전트 카드가 없음"
         
         #TC-121 : 출력된 에이전트 별 제목, 공개범위, 편집 아이콘, 삭제 아이콘 확인     
         try:
              first_agent_card.find_element(By.CSS_SELECTOR, "p.MuiTypography-body1") 
              first_agent_card.find_element(By.CSS_SELECTOR, "span.MuiTypography-caption") 
-             print("✅ 5. 테스트 성공: 에이전트 제목 및 공개범위 텍스트 출력 확인")
+             print("✅ 테스트 성공: 에이전트 제목 및 공개범위 텍스트 출력 확인")
         except NoSuchElementException:
-             assert False, "❌ 테스트 실패: 카드 내에서 제목 또는 공개범위 텍스트 요소를 찾지 못했습니다."
-# 내일 오류수정하기------------------------------------------
-        PEN_BUTTON_LOCATOR = (By.XPATH, "//button[./svg[@data-icon='pen']]")
-        TRASH_BUTTON_LOCATOR = (By.XPATH, "//button[./svg[@data-icon='trash']]")
+             assert False, "❌ 테스트 실패: 에이전트 제목 또는 공개범위 텍스트 요소를 찾지 못함"
+        
+        AGENT_CARD_LOCATOR = (By.CSS_SELECTOR, "a.MuiCard-root")
+        try:
+            first_agent_card = wait.until(EC.visibility_of_element_located(AGENT_CARD_LOCATOR))
+            print("✅ 첫 번째 에이전트 카드 갱신 성공.")
+        except TimeoutException:
+            assert False, "❌ 테스트 실패: 목록에 표시할 에이전트 카드가 없음"
+        
+        PEN_BUTTON_XPATH = "./div[3]/button[1]"
+        TRASH_BUTTON_XPATH = "./div[3]/button[2]"
 
         try:
-            pen_icon_element = first_agent_card.find_element(*PEN_BUTTON_LOCATOR)
+            pen_icon_element = first_agent_card.find_element(By.XPATH, PEN_BUTTON_XPATH)
             wait.until(EC.visibility_of(pen_icon_element))
             print("✅ 테스트 성공: 펜 아이콘이 정상적으로 출력됨")
         except (NoSuchElementException, TimeoutException):
             assert False, "❌ 테스트 실패: 펜 아이콘이 출력되지 않거나 카드 내에서 찾을 수 없음"
         try:
-            trash_icon_element = first_agent_card.find_element(*TRASH_BUTTON_LOCATOR)
+            trash_icon_element = first_agent_card.find_element(By.XPATH, TRASH_BUTTON_XPATH)
             wait.until(EC.visibility_of(trash_icon_element))
             print("✅ 테스트 성공: 휴지통 아이콘이 정상적으로 출력됨")
         except (NoSuchElementException, TimeoutException):
             assert False, "❌ 테스트 실패: 휴지통 아이콘이 출력되지 않거나 카드 내에서 찾을 수 없음"
             
         print("✅ 테스트 성공")
+
+        #TC-122 : 편집 아이콘 버튼 클릭
+
+        try:
+            pen_icon_element = first_agent_card.find_element(By.XPATH, PEN_BUTTON_XPATH)
+            wait.until(EC.element_to_be_clickable(pen_icon_element))
+            pen_icon_element.click()
+            print("✅ 테스트 성공: 펜 아이콘이 정상적으로 클릭됨")
+        except (NoSuchElementException, TimeoutException):
+            assert False, "❌ 테스트 실패: 펜 아이콘이 클릭 되지 않음"
