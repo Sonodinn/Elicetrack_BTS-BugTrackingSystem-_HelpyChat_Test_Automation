@@ -5,6 +5,8 @@ from src.pages.main_page import MainPage
 class LoginPage:
     admin_email = "team1@elice.com"
     admin_pw = "team1elice!@"
+    admin_email2 = "team1a@elice.com"
+    admin_pw2 = "team1aelice!@"
     personal_id = "srgr25@naver.com"
     personal_pw = "qa11223344@"
     
@@ -34,9 +36,3 @@ class LoginPage:
         # 로그인 버튼 클릭
         return MainPage(self.driver)
 
-    
-# 파이썬 클래스명 권장 - Pascal 케이스. 안에 들어가는 함수,변수명 snake
-# 로그인 버튼 submit (제출 전용 버튼)으로 바꾸기
-# #메소드를 만드는건 공통 기능을 만드는 것이다.  로그인 메소드에 다 적기
-# 로그인 페이지라는건 인증페이지 
-# 네이버 로그인은 입력 속도 감지해서 ㄹ봇도 잡아둠

@@ -37,7 +37,7 @@ pipeline {
                 sh '''
                     . $VENV_DIR/bin/activate
                     
-                    pytest tests/test_sample.py --maxfail=3 --disable-warnings -v --junitxml=test_results.xml
+                    pytest tests/test_account_login.py --maxfail=3 --disable-warnings -v --junitxml=test_results.xml
                 '''
             }
             post {
