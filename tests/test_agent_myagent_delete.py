@@ -62,3 +62,12 @@ class Testagentmyagentdelete:
             print("✅ 테스트 성공: 휴지통 아이콘이 정상적으로 클릭됨")
         except (NoSuchElementException, TimeoutException):
             assert False, "❌ 테스트 실패: 휴지통 아이콘이 클릭 되지 않음"
+        
+        FINAL_DELETE_BUTTON_LOCATOR = (By. XPATH, "//button[text()='삭제']")
+        try:
+            delete_button = wait.until(EC.visibility_of_element_located(FINAL_DELETE_BUTTON_LOCATOR))
+            wait.until(EC.element_to_be_clickable(delete_button))
+            delete_button.click()
+            print("✅ 테스트 성공: 최종 '삭제' 버튼 클릭 성공")
+        except TimeoutException:
+            assert False, "❌ 테스트 실패: 삭제 확인 모달의 최종 '삭제' 버튼을 찾지 못함"
