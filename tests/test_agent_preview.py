@@ -8,41 +8,22 @@ from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
 from src.pages.login_page import LoginPage 
 from src.pages.main_page import MainPage
+from src.pages.agent_page import AgentPage
 
 class TestagentPreview:
     # TC_112: 에이전트 미리보기 기능 테스트
     def test_agent_preview(self, driver_browser): 
 
-        WAIT_TIMEOUT = 15
-        wait = WebDriverWait(driver_browser, WAIT_TIMEOUT)
-        
-        print("➡️ 에이전트 탐색 버튼 클릭 시도")
-        
-        MAX_RETRIES = 3
-        EXPLORE_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
-        
-        for attempt in range(MAX_RETRIES):
-            try:
-                exploreButton = wait.until(EC.element_to_be_clickable(EXPLORE_LOCATOR))
-                exploreButton.click()
-                print("✅ 에이전트 탐색 버튼 클릭 성공")
-                break
-            except StaleElementReferenceException:
-                if attempt < MAX_RETRIES - 1:
-                    print("⚠️ StaleElementReferenceException 발생")
-                    time.sleep(1)
-                    continue
-                else:
-                    raise
-            except Exception as e:
-                raise e 
-            
-        
-        wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
-        print("✅ 에이전트 탐색 페이지 이동 완료")
+        agent_page = AgentPage(driver_browser)
+        wait = WebDriverWait(driver_browser, 15)
 
-        
-        print("➡️ 만들기 버튼 클릭 시도")
+        try:
+            agent_page.click_explore_agent_button()
+        except Exception as e:
+            pytest.fail("❌ 에이전트 버튼 탐색 실패")
+
+        wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
+
         BUILD_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent/builder"]')
         try:
             buildButton = wait.until(EC.element_to_be_clickable(BUILD_LOCATOR))
