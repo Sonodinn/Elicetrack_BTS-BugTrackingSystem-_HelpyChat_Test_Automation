@@ -6,6 +6,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from datetime import datetime
 from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
 from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
 from src.utils import locator
@@ -22,13 +23,21 @@ logger.setLevel(logging.INFO)
 @pytest.fixture(scope="class")
 def browser():
     ## 함수 실행시에 새로운 브라우저 불러옵니다.
-
-    driver = webdriver.Chrome()
+    chrome_options = Options()
+    
+    # 1. Headless 모드 활성화 (GUI 없이 실행)
+    chrome_options.add_argument("--headless")
+    
+    # 2. Jenkins/Docker 환경에서 필수적인 옵션 추가
+    chrome_options.add_argument("--no-sandbox")
+    chrome_options.add_argument("--disable-dev-shm-usage")
+    chrome_options.add_argument("--window-size=1920,1080")
+    chrome_options.add_argument("--disable-gpu")
+    chrome_options.add_argument("--disable-extensions")
+    driver = webdriver.Chrome(options=chrome_options)
     driver.implicitly_wait(5)
 
     yield driver
-
-    time.sleep(5)
 
     driver.quit()
 
