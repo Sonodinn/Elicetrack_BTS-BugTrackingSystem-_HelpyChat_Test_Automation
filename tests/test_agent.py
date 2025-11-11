@@ -17,8 +17,6 @@ class TestagentFind:
 
         wait = WebDriverWait(driver_browser, 15)
         
-        print("➡️ 에이전트 탐색 버튼 클릭 시도")
-        
         MAX_RETRIES = 3
         LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
         
@@ -275,7 +273,6 @@ class TestagentPublicsetting:
         
         
         # --- 4. 에이전트 만들기 버튼 클릭 (저장/게시 전) ---
-        print("➡️ 에이전트 '만들기' 버튼 클릭 시도")
         MAKE_BTN_LOCATOR = (By.CSS_SELECTOR, "button.MuiButton-containedPrimary")
         
         try:
@@ -334,7 +331,6 @@ class TestagentMessage:
         ERROR_NAME_MESSAGE_LOCATOR = (By. XPATH, "//p[text()='이름을 입력해주세요']")
         expected_text = "이름을 입력해주세요"
         
-        print("➡️ 경고 메시지 출력 확인 시도")
         try:
             error_message_element = wait.until(
                 EC.visibility_of_element_located(ERROR_NAME_MESSAGE_LOCATOR)
@@ -356,7 +352,6 @@ class TestagentMessage:
 
         expected_text_rule = "규칙을 입력해주세요"
 
-        print("➡️ 경고 메시지 출력 확인 시도")
         try:
             error_message_element = wait.until(
                 EC.visibility_of_element_located(ERROR_SYSTEMPROMPT_MESSAGE_LOCATOR)
@@ -519,7 +514,6 @@ class TestagentModify:
         except TimeoutException:
             assert False, "❌ 테스트 실패: '만들기' 버튼을 못찾음"
         
-        print("➡️ 최종 '저장/게시' 버튼 클릭 시도...")
 
         SAVE_BTN_LOCATOR = (By.CSS_SELECTOR, 'button[form="publish-setting-form"]')
         
@@ -564,7 +558,6 @@ class Testagentdelete:
 #TC-118 : 에이전트 삭제 취소 버튼 작동 테스트
 
         CANCEL_BUTTON_LOCATOR = (By. XPATH, "//button[text()='취소']")
-        print("➡️ 삭제 확인 모달의 '취소' 버튼 클릭 시도")
         try:
             # 취소 버튼이 화면에 나타날 때까지 대기 (모달이 떴는지 확인)
             cancel_button = wait.until(EC.visibility_of_element_located(CANCEL_BUTTON_LOCATOR))
@@ -582,7 +575,6 @@ class Testagentdelete:
 #TC-119 : 에이전트 삭제 완료 테스트
 
         hamburger_button.click()
-        print("➡️ 메뉴에서 '삭제' 버튼 재클릭 시도")
         try:
             delete_menu_button_reopen = wait.until(EC.element_to_be_clickable(EDIT_BUTTON_LOCATOR))
             delete_menu_button_reopen.click()
