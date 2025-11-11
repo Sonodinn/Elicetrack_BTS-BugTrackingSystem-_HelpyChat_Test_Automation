@@ -8,48 +8,29 @@ from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import StaleElementReferenceException 
 from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
+from src.pages.agent_page import AgentPage
 
 class Testagentsearch:
     # TC_110: 에이전트 검색 기능 테스트
     def test_agent_search(self, driver_browser): 
 
+        agent_page = AgentPage(driver_browser)
         wait = WebDriverWait(driver_browser, 15)
-        
-        print("➡️ 에이전트 탐색 버튼 클릭 시도")
-        
-        MAX_RETRIES = 3
-        LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
-        
-        for attempt in range(MAX_RETRIES):
-            try:
-                findagentButton = wait.until(EC.element_to_be_clickable(LOCATOR))
-                findagentButton.click()
-                print(f"✅ 에이전트 탐색 버튼 클릭 성공 (시도: {attempt + 1})")
 
-                break
-                
-            except StaleElementReferenceException:
-                if attempt < MAX_RETRIES - 1:
-                    print("⚠️ StaleElementReferenceException 발생")
-                    time.sleep(1)
-                    continue
-                else:
-                    raise 
-            
+        try:
+            agent_page.click_explore_agent_button()
+        except Exception as e:
+            pytest.fail("❌ 에이전트 버튼 탐색 실패")
+
         wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
 
-        print("🔍 검색 상자 찾기...")
         SEARCH_INPUT_SELECTOR = "input.MuiInputBase-input"
-        search_box = wait.until(
-            EC.element_to_be_clickable((By.CSS_SELECTOR, SEARCH_INPUT_SELECTOR))
-        )
+        search_box = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, SEARCH_INPUT_SELECTOR)))
 
-        # 검색 상자에 텍스트 입력
         search_box.send_keys("나나")
         print("'나나' 입력 완료")
         time.sleep(1) 
-        
-        # 검색 결과 없음 검증 (CSS 선택자 기반)
+
         NO_RESULT_LOCATOR = (By.CSS_SELECTOR, "h6.MuiTypography-subtitle1") 
         EXPECTED_NO_RESULT_TEXT = "검색 결과가 없습니다." 
         
