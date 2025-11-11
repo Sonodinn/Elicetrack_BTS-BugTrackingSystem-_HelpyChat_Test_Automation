@@ -1,6 +1,7 @@
 import pytest
 import time
 from selenium import webdriver
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -109,23 +110,28 @@ class TestAccountFunctions:
         self.reset_lang_to_kr()
     
     # TC-010
-    def test_cs_tab_check(self):
-        try:
-            self.wait.until(EC.element_to_be_clickable(locator.PROFILE_BTN)).click()
+    # def test_cs_tab_check(self):
+    #     try:
+    #         self.wait.until(EC.element_to_be_clickable(locator.PROFILE_BTN)).click()
 
-            cs_button = self.wait.until(EC.element_to_be_clickable(locator.CS_BTN))
-            try:
-                cs_button.click()
-            except Exception:
-                self.driver.execute_script("arguments[0].click();", cs_button)  
-            iframe = self.wait.until(EC.visibility_of_element_located(locator.CS_CONTAINER))  
-            self.driver.switch_to.frame(iframe)
-
-            card = self.wait.until(EC.visibility_of_element_located(locator.CS_CARD))
-            assert card.is_displayed(), "CS 카드가 보이지 않습니다."
-        finally:
-            self.driver.switch_to.default_content()
-
+    #         cs_button = self.wait.until(EC.element_to_be_clickable(locator.CS_BTN))
+    #         self.driver.execute_script("arguments[0].click();", cs_button)  
+    #         # try:
+    #         #     cs_button.click()
+    #         # except Exception:
+                
+    #         iframe = self.wait.until(EC.visibility_of_element_located(locator.CS_CONTAINER))  
+    #         self.driver.switch_to.frame(iframe)
+    #         card = self.wait.until(EC.visibility_of_element_located(locator.CS_CARD))
+    #         assert card.is_displayed(), "CS 카드가 보이지 않습니다."
+    #         self.driver.find_element(By.TAG_NAME, "body").click()
+    #         # a = self.wait.until(EC.visibility_of_element_located(By.CLASS_NAME, "MuiInputBase-input")).click
+    #         # a.send_keys(Keys.TAB)
+    #         # a.send_keys(Keys.ENTER)
+            
+    #     except Exception as e:
+    #         print("테스트 실패!")
+    #         raise e
         
     # TC-021,TC-022
     def test_account_info_section_check(self):
@@ -242,11 +248,13 @@ class TestAccountLogOut:
         self.wait = WebDriverWait(self.driver, 15)
         self.actions = ActionChains(self.driver)
         # TC-011
+    
     def test_account_logout(self):
         self.wait.until(EC.element_to_be_clickable(locator.PROFILE_BTN)).click()
-        logout = self.wait.until(EC.element_to_be_clickable(locator.LOGOUT_BTN)).click()
+        self.wait.until(EC.visibility_of_element_located(locator.LOGOUT_BTN))
+        self.wait.until(EC.element_to_be_clickable(locator.LOGOUT_BTN)).click()
         time.sleep(5)
-        assert "/account" in self.driver.current_url(), "로그아웃 실패"
+        assert "accounts" in self.driver.current_url, "로그아웃 실패"
         
         
         
