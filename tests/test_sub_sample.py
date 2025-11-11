@@ -26,7 +26,6 @@ class TestPlus:
         chatSend = driver_browser.find_element(By.ID, "chat-submit")
         chatSend.click()
 
-
         time.sleep(10)
 
         scroll_chat = driver_browser.find_element(By.XPATH, '//*[@id=":rm:"]/div/div/div[2]/div/div/div[2]/div[1]')
