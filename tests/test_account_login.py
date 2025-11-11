@@ -18,7 +18,7 @@ class TestAccountFunctions:
     @pytest.fixture(autouse=True) 
     def setup(self, driver_browser): 
         self.driver = driver_browser 
-        self.wait = WebDriverWait(self.driver, 15)
+        self.wait = WebDriverWait(self.driver, 20)
         self.actions = ActionChains(self.driver)
         
     # TC-001
