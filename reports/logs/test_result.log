@@ -20,3 +20,14 @@
 251111-21:51:55 | ✅ 성공 | test_cs_tab_check
 251111-21:57:35 | ❌ 실패 | test_cs_tab_check
 251111-22:00:41 | ❌ 실패 | test_cs_tab_check
+251111-22:01:52 | ✅ 성공 | test_agent_find
+251111-22:02:08 | ✅ 성공 | test_agent_search
+251111-22:02:29 | ✅ 성공 | test_agent_build
+251111-22:02:47 | ✅ 성공 | test_agent_preview
+251111-22:03:06 | ✅ 성공 | test_agent_publicsetting
+251111-22:03:20 | ✅ 성공 | test_agent_message
+251111-22:03:46 | ✅ 성공 | test_agent_inquiry
+251111-22:04:01 | ✅ 성공 | test_agent_modify
+251111-22:04:23 | ✅ 성공 | test_agent_delete
+251111-22:04:36 | ✅ 성공 | test_agent_myagent
+251111-22:04:49 | ✅ 성공 | test_agent_myagent_delete
