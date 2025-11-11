@@ -34,9 +34,7 @@ class Testagentdelete:
 
         AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[text()='가사로 노래찾기']]")
 
-        agent_card_element = wait.until(
-            EC.visibility_of_element_located(AGENT_CARD_LOCATOR)
-        )
+        agent_card_element = wait.until(EC.visibility_of_element_located(AGENT_CARD_LOCATOR))
         
         actions = ActionChains(driver_browser)
         actions.move_to_element(agent_card_element).perform()
