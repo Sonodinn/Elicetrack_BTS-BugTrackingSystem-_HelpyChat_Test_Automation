@@ -52,7 +52,6 @@ class TestagentInquiry:
         startConversation_field.send_keys("가사를 입력하세요")
         print("✅ 시작 대화 입력 완료")
         
-        
         MAKE_BTN_LOCATOR = (By.CSS_SELECTOR, "button.MuiButton-containedPrimary")
         
         try:
@@ -63,7 +62,6 @@ class TestagentInquiry:
             assert False, "❌ 테스트 실패: 만들기 버튼을 찾지 못함"
 
         
-        print("➡️ 최종 '저장/게시' 버튼 클릭 시도")
         SAVE_BTN_LOCATOR = (By.CSS_SELECTOR, 'button[form="publish-setting-form"]')
         
         try:
@@ -79,12 +77,10 @@ class TestagentInquiry:
         driver_browser.back() 
         print("✅ 브라우저 '뒤로가기' 실행")
 
-        print("➡️ '뒤로가기' 후 목록 페이지 복귀 확인 시도")
         wait.until(EC.url_contains("/ai-helpy-chat/agent"))
 
         AGENT_CARD_LOCATOR = (By.XPATH, f"//a[.//p[text()='{'가사로 노래찾기'}']]")
 
-        print("➡️ 생성된 에이전트 카드 '가사로 노래찾기'가 목록에 있는지 확인")
         
         try:
             agent_card_element = wait.until(
