@@ -35,8 +35,8 @@ class TestAccountFunctions:
     
     def account_tabs_set(self):
         test_url = "https://accounts.elice.io/"
+        new_accout_page = set(self.driver.window_handles)
         self.original_window = self.driver.current_window_handle
-        new_accout_page = self.driver.window_handles
         
         self.wait.until(EC.presence_of_element_located(locator.PROFILE_BTN)).click()
         self.wait.until(EC.element_to_be_clickable(locator.ACCOUNT_MGMT)).click()
@@ -45,12 +45,13 @@ class TestAccountFunctions:
         new_tab = [w for w in all_tabs if w != self.original_window][0]
         self.driver.switch_to.window(new_tab)
         self.wait.until(EC.url_contains(test_url))
+        time.sleep(3)
 
     def test_account_mgmt_page(self):
         test_url = "https://accounts.elice.io/"
-        
+        self.account_tabs_set()
         try:
-            self.account_tabs_set(self)
+            
             assert test_url in self.driver.current_url, "❌ 페이지 검증 실패"
             self.driver.close()
             self.driver.switch_to.window(self.original_window)
@@ -89,6 +90,7 @@ class TestAccountFunctions:
         self.wait.until(EC.element_to_be_clickable(locator.LANGUAGES_KR)).click()
         self.wait.until(EC.text_to_be_present_in_element(locator.CREDIT_BTN_KR, "크레딧"))
         self.reset_lang_to_kr()
+        time.sleep(3)
     
     # TC-008
     def test_language_change_th(self):
@@ -108,27 +110,25 @@ class TestAccountFunctions:
     
     # TC-010
     def test_cs_tab_check(self):
-        self.wait.until(EC.element_to_be_clickable(locator.PROFILE_BTN)).click()
+        try:
+            self.wait.until(EC.element_to_be_clickable(locator.PROFILE_BTN)).click()
 
-        cs_button = self.wait.until(EC.element_to_be_clickable(locator.CS_BTN))
-        self.driver.execute_script("arguments[0].click();", cs_button)
+            cs_button = self.wait.until(EC.element_to_be_clickable(locator.CS_BTN))
+            try:
+                cs_button.click()
+            except Exception:
+                self.driver.execute_script("arguments[0].click();", cs_button)  
+            iframe = self.wait.until(EC.visibility_of_element_located(locator.CS_CONTAINER))  
+            self.driver.switch_to.frame(iframe)
 
-        iframe = self.wait.until(EC.presence_of_element_located(locator.CS_CONTAINER))
-        self.driver.switch_to.frame(iframe)
+            card = self.wait.until(EC.visibility_of_element_located(locator.CS_CARD))
+            assert card.is_displayed(), "CS 카드가 보이지 않습니다."
+        finally:
+            self.driver.switch_to.default_content()
 
-        card = self.wait.until(EC.visibility_of_element_located(locator.CS_CARD))
-        assert card.is_displayed(), "CS 카드가 보이지 않습니다."
-
-    # # TC-011
-    # def test_account_logout(self):
-    #     self.wait.until(EC.element_to_be_clickable(locator.PROFILE_BTN)).click()
-    #     logout = self.wait.until(EC.element_to_be_clickable(locator.LOGOUT_BTN)).click()
-    #     assert self.wait.until(EC.url_contains("accounts"), "로그아웃 실패")
         
-
     # TC-021,TC-022
     def test_account_info_section_check(self):
-        self.account_tabs_set()
         EXPECTED_LIST = [
             "기본 정보",
             "계정 보안",
@@ -139,6 +139,8 @@ class TestAccountFunctions:
             "계정 탈퇴"
         ]
         SECTION_HEADERS = (By.XPATH, "//h2")
+        self.account_tabs_set()
+        
 
         try:
             header_elements = self.wait.until(EC.presence_of_all_elements_located(SECTION_HEADERS))
@@ -154,8 +156,9 @@ class TestAccountFunctions:
     # TC-023
     def test_account_mgmt_page_org(self):
         self.account_tabs_set()
+        
         self.wait.until(EC.presence_of_element_located(locator.ACCOUNT_ORG_BTN)).click()
-
+        time.sleep(2)
         EXPECTED_LIST = [
             "내 기관",
             "헬프 센터",
@@ -230,8 +233,20 @@ class TestLoginPageCheck:
         except Exception as e:
             print(f"오류 발생{e}")
         
-        self.driver.quit        
-        
+        self.driver.quit()        
+
+class TestAccountLogOut:
+    @pytest.fixture(autouse=True) 
+    def setup(self, driver_browser): 
+        self.driver = driver_browser 
+        self.wait = WebDriverWait(self.driver, 15)
+        self.actions = ActionChains(self.driver)
+        # TC-011
+    def test_account_logout(self):
+        self.wait.until(EC.element_to_be_clickable(locator.PROFILE_BTN)).click()
+        logout = self.wait.until(EC.element_to_be_clickable(locator.LOGOUT_BTN)).click()
+        time.sleep(5)
+        assert "/account" in self.driver.current_url(), "로그아웃 실패"
         
         
         
