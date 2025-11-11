@@ -53,7 +53,6 @@ class TestagentInquiry:
         print("✅ 시작 대화 입력 완료")
         
         
-        print("➡️ 에이전트 '만들기' 버튼 클릭 시도")
         MAKE_BTN_LOCATOR = (By.CSS_SELECTOR, "button.MuiButton-containedPrimary")
         
         try:
