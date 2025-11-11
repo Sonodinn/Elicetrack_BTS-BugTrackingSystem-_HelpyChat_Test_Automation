@@ -10,7 +10,7 @@ from selenium.common.exceptions import StaleElementReferenceException
 class TestHistoryNewChat:
 
     def open_new_chat(self, driver_browser):
-        """[새 대화] 아이콘 클릭 후 입력창 표시"""
+        # [새 대화] 아이콘 클릭 후 입력창 표시
         for _ in range(3):
             try:
                 # [새 대화] 메뉴 (아이콘 기준) 클릭
@@ -80,7 +80,7 @@ class TestHistoryNewChat:
 class TestHistorySearch:
 
     def open_search(self, driver_browser):
-        """[검색] 아이콘 클릭 후 검색창 표시"""
+        # [검색] 아이콘 클릭 후 검색창 표시
         for _ in range(3):
             try:
                 # 사이드바 검색 메뉴 (아이콘 기준) 클릭
@@ -127,11 +127,14 @@ class TestHistorySearch:
 class TestHistoryList:
 
   def open_first_menu(self, driver_browser):
-    """히스토리 목록의 첫 번째 세션 메뉴 열기 (Stale 방어 포함)"""
+    # 히스토리 목록의 첫 번째 세션 메뉴 열기 (Stale 방어 포함
     wait = WebDriverWait(driver_browser, 15)
 
     for _ in range(3):  # 최대 3번 재시도
         try:
+            sidebar_scroll = driver_browser.find_element(By.CSS_SELECTOR, "[data-testid='virtuoso-scroller']")
+            driver_browser.execute_script("arguments[0].scrollTop = 0;", sidebar_scroll)
+
             first_item = wait.until(
                 EC.presence_of_element_located((By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a"))
             )
@@ -162,74 +165,47 @@ class TestHistoryList:
 
     raise Exception("첫 번째 메뉴 열기 실패 — stale element 재시도 초과")
 
-  # TC-059: 채팅 히스토리 - 대화 목록 - 세션 삭제
-  def test_delete_chat(self, driver_browser):
+# TC-062: 채팅 히스토리 - 대화 목록 - 세션 이름 변경 취소
+  def test_cancel_rename_chat(self, driver_browser):
       wait = WebDriverWait(driver_browser, 15)
       title, href = self.open_first_menu(driver_browser)
 
-      # 아이콘 기반으로 [삭제] 메뉴 클릭
-      delete_icon = wait.until(
-          EC.element_to_be_clickable((By.CSS_SELECTOR, "svg[data-icon='trash']"))
+      # 아이콘 기반으로 [이름 변경] 메뉴 클릭
+      rename_icon = wait.until(
+          EC.element_to_be_clickable((By.CSS_SELECTOR, "svg[data-icon='pen']"))
       )
-      driver_browser.execute_script("arguments[0].closest('li').click();", delete_icon)
+      driver_browser.execute_script("arguments[0].closest('li').click();", rename_icon)
 
-      # 다이얼로그 내 [삭제] 버튼 클릭 (빨간색 버튼 기준)
-      confirm_delete = wait.until(
-          EC.element_to_be_clickable((By.CSS_SELECTOR, ".MuiDialogActions-root button.MuiButton-containedError"))
-      )
-      confirm_delete.click()
+      # 입력창 대기
+      input_box = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "input[type='text']")))
+      input_box.send_keys(Keys.CONTROL, "a")
+      input_box.send_keys(Keys.BACKSPACE)
+      input_box.send_keys(f"{title}_cancel")
 
-      # 삭제 성공 여부 확인
-      def chat_deleted(driver_browser):
-          try:
-              hrefs = [
-                  i.get_attribute("href").strip()
-                  for i in driver_browser.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
-              ]
-              return href not in hrefs
-          except Exception:
-              return False
-          
-  # TC-060: 채팅 히스토리 - 대화 목록 - 세션 삭제 취소
-  def test_cancel_delete_chat(self, driver_browser):
-      """[삭제] 클릭 후 '취소'를 눌렀을 때 세션이 유지되는지 확인"""
-      wait = WebDriverWait(driver_browser, 15)
-      title, href = self.open_first_menu(driver_browser)
-
-      # [삭제] 메뉴 아이콘 클릭
-      delete_icon = wait.until(
-          EC.element_to_be_clickable((By.CSS_SELECTOR, "svg[data-icon='trash']"))
-      )
-      driver_browser.execute_script("arguments[0].closest('li').click();", delete_icon)
-
-      # 다이얼로그의 [취소] 버튼 클릭
+      # 다이얼로그 내 [취소] 버튼 클릭
       cancel_button = wait.until(
-          EC.element_to_be_clickable(
-              (By.CSS_SELECTOR, ".MuiDialogActions-root button.MuiButton-containedInherit")
-          )
+          EC.element_to_be_clickable((
+              By.CSS_SELECTOR,
+              ".MuiDialogActions-root button.MuiButton-containedInherit"
+          ))
       )
       cancel_button.click()
+
+      # 팝업 닫힘 확인
       time.sleep(1)
+      dialogs = driver_browser.find_elements(By.CSS_SELECTOR, ".MuiDialogActions-root")
+      assert not dialogs, "이름 변경 취소 후 팝업이 닫히지 않음"
 
-      # 다이얼로그 닫힘 확인
-      wait.until(EC.invisibility_of_element_located(
-          (By.CSS_SELECTOR, ".MuiDialogActions-root")
-      ))
-
-      # 세션이 여전히 목록에 남아 있는지 확인
-      def session_still_exists(driver):
-          try:
-              hrefs = [
-                  i.get_attribute("href").strip()
-                  for i in driver.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
-              ]
-              return href in hrefs
-          except StaleElementReferenceException:
-              return False
-
-      WebDriverWait(driver_browser, 15).until(session_still_exists)
-      assert session_still_exists(driver_browser), f"'{title}' 세션이 잘못 삭제됨({href})"
-      print(f"'{title}' 세션 삭제 취소됨 — 목록에 그대로 유지 확인 완료")
+      # 세션 이름이 변경되지 않아야 함
+      titles = [
+          i.text.strip()
+          for i in driver_browser.find_elements(
+              By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a p"
+          )
+          if i.text.strip()
+      ]
+      assert title in titles, f"'{title}' 세션 이름이 잘못 변경됨 (취소 동작 실패)"
+      print(f"'{title}' 세션 이름 변경 취소됨")
 
   # TC-061: 채팅 히스토리 - 대화 목록 - 세션 이름 변경
   def test_rename_chat(self, driver_browser):
@@ -274,50 +250,76 @@ class TestHistoryList:
       WebDriverWait(driver_browser, 15).until(renamed)
       print(f"'{title}' → '{new_name}' 세션 이름 변경됨")
 
-  # TC-062: 채팅 히스토리 - 대화 목록 - 세션 이름 변경 취소
-  def test_cancel_rename_chat(self, driver_browser):
+# TC-060: 채팅 히스토리 - 대화 목록 - 세션 삭제 취소
+  def test_cancel_delete_chat(self, driver_browser):
+      # [삭제] 클릭 후 '취소'를 눌렀을 때 세션이 유지되는지 확인
       wait = WebDriverWait(driver_browser, 15)
       title, href = self.open_first_menu(driver_browser)
 
-      # 아이콘 기반으로 [이름 변경] 메뉴 클릭
-      rename_icon = wait.until(
-          EC.element_to_be_clickable((By.CSS_SELECTOR, "svg[data-icon='pen']"))
+      # [삭제] 메뉴 아이콘 클릭
+      delete_icon = wait.until(
+          EC.element_to_be_clickable((By.CSS_SELECTOR, "svg[data-icon='trash']"))
       )
-      driver_browser.execute_script("arguments[0].closest('li').click();", rename_icon)
+      driver_browser.execute_script("arguments[0].closest('li').click();", delete_icon)
 
-      # 입력창 대기
-      input_box = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "input[type='text']")))
-      input_box.send_keys(Keys.CONTROL, "a")
-      input_box.send_keys(Keys.BACKSPACE)
-      input_box.send_keys(f"{title}_cancel")
-
-      # 다이얼로그 내 [취소] 버튼 클릭
+      # 다이얼로그의 [취소] 버튼 클릭
       cancel_button = wait.until(
-          EC.element_to_be_clickable((
-              By.CSS_SELECTOR,
-              ".MuiDialogActions-root button.MuiButton-containedInherit"
-          ))
+          EC.element_to_be_clickable(
+              (By.CSS_SELECTOR, ".MuiDialogActions-root button.MuiButton-containedInherit")
+          )
       )
       cancel_button.click()
-
-      # 팝업 닫힘 확인
       time.sleep(1)
-      dialogs = driver_browser.find_elements(By.CSS_SELECTOR, ".MuiDialogActions-root")
-      assert not dialogs, "이름 변경 취소 후 팝업이 닫히지 않음"
 
-      # 세션 이름이 변경되지 않아야 함
-      titles = [
-          i.text.strip()
-          for i in driver_browser.find_elements(
-              By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a p"
-          )
-          if i.text.strip()
-      ]
-      assert title in titles, f"'{title}' 세션 이름이 잘못 변경됨 (취소 동작 실패)"
-      print(f"'{title}' 세션 이름 변경 취소됨")
+      # 다이얼로그 닫힘 확인
+      wait.until(EC.invisibility_of_element_located(
+          (By.CSS_SELECTOR, ".MuiDialogActions-root")
+      ))
+
+      # 세션이 여전히 목록에 남아 있는지 확인
+      def session_still_exists(driver):
+          try:
+              hrefs = [
+                  i.get_attribute("href").strip()
+                  for i in driver.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
+              ]
+              return href in hrefs
+          except StaleElementReferenceException:
+              return False
+
+      WebDriverWait(driver_browser, 15).until(session_still_exists)
+      assert session_still_exists(driver_browser), f"'{title}' 세션이 잘못 삭제됨({href})"
+      print(f"'{title}' 세션 삭제 취소됨 — 목록에 그대로 유지 확인 완료")
+
+  # TC-059: 채팅 히스토리 - 대화 목록 - 세션 삭제
+  def test_delete_chat(self, driver_browser):
+      wait = WebDriverWait(driver_browser, 15)
+      title, href = self.open_first_menu(driver_browser)
+
+      # 아이콘 기반으로 [삭제] 메뉴 클릭
+      delete_icon = wait.until(
+          EC.element_to_be_clickable((By.CSS_SELECTOR, "svg[data-icon='trash']"))
+      )
+      driver_browser.execute_script("arguments[0].closest('li').click();", delete_icon)
+
+      # 다이얼로그 내 [삭제] 버튼 클릭 (빨간색 버튼 기준)
+      confirm_delete = wait.until(
+          EC.element_to_be_clickable((By.CSS_SELECTOR, ".MuiDialogActions-root button.MuiButton-containedError"))
+      )
+      confirm_delete.click()
+
+      # 삭제 성공 여부 확인
+      def chat_deleted(driver_browser):
+          try:
+              hrefs = [
+                  i.get_attribute("href").strip()
+                  for i in driver_browser.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
+              ]
+              return href not in hrefs
+          except Exception:
+              return False
 
 class TestHistoryView:
-    """채팅 히스토리: 세션 로드 및 스크롤 동작 (TC-061~TC-064)"""
 
     def open_first_session(self, driver_browser):
         """사이드바 첫 세션 클릭 후 본문 로드"""
@@ -364,7 +366,7 @@ class TestHistoryView:
 
     # TC-062 : 채팅 히스토리 – 세션 본문 – 스크롤 동작
     def test_chat_scroll(self, driver_browser):
-        """세션 본문(대화창)이 스크롤 가능한지 또는 이미 최상단인지 확인"""
+        # 세션 본문(대화창)이 스크롤 가능한지 또는 이미 최상단인지 확인
         wait = WebDriverWait(driver_browser, 15)
         session_title = self.open_first_session(driver_browser)
 
@@ -408,8 +410,7 @@ class TestHistoryView:
         driver_browser.refresh()
         time.sleep(1)
 
-
-        """세션 본문(대화창)이 스크롤 가능한지 또는 이미 최상단인지 확인"""
+        # 세션 본문(대화창)이 스크롤 가능한지 또는 이미 최상단인지 확인
         wait = WebDriverWait(driver_browser, 15)
         session_title = self.open_first_session(driver_browser)
 
