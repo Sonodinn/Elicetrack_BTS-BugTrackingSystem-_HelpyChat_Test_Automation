@@ -22,16 +22,14 @@ class TestagentFind:
         
         for attempt in range(MAX_RETRIES):
             try:
-                findagentButton = wait.until(
-                    EC.element_to_be_clickable(LOCATOR)
-                )
+                findagentButton = wait.until(EC.element_to_be_clickable(LOCATOR))
                 findagentButton.click()
                 print("✅ 테스트 성공: 에이전트 탐색 버튼 클릭 성공")
                 break
                 
             except StaleElementReferenceException:
                 if attempt < MAX_RETRIES - 1:
-                    print(f"⚠️ StaleElementReferenceException 발생")
+                    print("⚠️ StaleElementReferenceException 발생")
                     time.sleep(1)
                     continue
                 else:
