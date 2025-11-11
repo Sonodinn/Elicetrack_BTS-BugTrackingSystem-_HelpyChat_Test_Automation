@@ -3,10 +3,8 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from src.pages.main_page import MainPage
 class LoginPage:
-    admin_email = "team1@elice.com"
-    admin_pw = "team1elice!@"
-    personal_id = "srgr25@naver.com"
-    personal_pw = "qa11223344@"
+    admin_id = "team1a@elice.com"
+    admin_pw = "team1aelice!@"
     
     def __init__(self, driver, url='https://qaproject.elice.io/ai-helpy-chat'):
         self.driver = driver
@@ -26,7 +24,7 @@ class LoginPage:
     def login(self):
         self.navigate_to_login()
 
-        self.wait.until(EC.presence_of_element_located(self.email_Input)).send_keys(self.admin_email)
+        self.wait.until(EC.presence_of_element_located(self.email_Input)).send_keys(self.admin_id)
         # 이메일 입력폼이 나올때까지 기다렸다가, 관리자 아이디 입력
         self.wait.until(EC.presence_of_element_located(self.password_Input)).send_keys(self.admin_pw)
         # 패스워드 입력폼이 나올때까지 기다렸다가, 관리자 패스워드 입력
@@ -39,4 +37,4 @@ class LoginPage:
 # 로그인 버튼 submit (제출 전용 버튼)으로 바꾸기
 # #메소드를 만드는건 공통 기능을 만드는 것이다.  로그인 메소드에 다 적기
 # 로그인 페이지라는건 인증페이지 
-# 네이버 로그인은 입력 속도 감지해서 ㄹ봇도 잡아둠
+# 네이버 로그인은 입력 속도 감지해서 봇도 잡아둠
