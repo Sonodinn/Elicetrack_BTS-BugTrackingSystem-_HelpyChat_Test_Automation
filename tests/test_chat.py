@@ -77,7 +77,8 @@ class TestchatCopy:
 #TC-074 기본 채팅 좋아요 피드백 제출 테스트
     def test_chat_push_like_feedback(self, driver_browser):
         LIKE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-thumbs-up")]]') 
-        PUSH_BUTTON_LOCATOR = (By.XPATH, "//button[@id='submit-feedback']")  
+        PUSH_BUTTON_LOCATOR = (By.XPATH, "//button[@id='submit-feedback']")
+        TOAST_SUCCESS_LOCATOR = (By.XPATH, "//li[div/div[text()='피드백이 업데이트되었습니다']]")  
         TIMEOUT = 15
         wait = WebDriverWait(driver_browser, TIMEOUT)
 
@@ -98,6 +99,16 @@ class TestchatCopy:
             print("✅ 피드백 제출 버튼 클릭 완료")
         except Exception:
             assert False, ("❌ 테스트 실패: 피드백 버튼을 찾을 수 없음")
+
+        try:
+            wait.until(EC.visibility_of_element_located(TOAST_SUCCESS_LOCATOR))
+            print("✅ Assertion 성공: 피드백 성공 토스트 알림 표시 확인")
+
+        except TimeoutException:
+            pytest.fail("❌ Assertion 실패: '피드백이 업데이트되었습니다' 알림이 나타나지 않음")
+        except NoSuchElementException:
+            pytest.fail("❌ Assertion 실패: 토스트 알림 로케이터가 잘못되었습니다.")
+
 #TC-075 기본 채팅 좋아요 피드백 되돌리기 테스트
     def test_chat_return_like_feedback(self, driver_browser):
         LIKE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-thumbs-up")]]')
@@ -143,7 +154,8 @@ class TestchatCopy:
 #TC-077 기본 채팅 싫어요 피드백 제출 테스트
     def test_chat_push_dislike_feedback(self, driver_browser):
         DISLIKE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-thumbs-down")]]')
-        PUSH_BUTTON_LOCATOR = (By.XPATH, "//button[@id='submit-feedback']")  
+        PUSH_BUTTON_LOCATOR = (By.XPATH, "//button[@id='submit-feedback']")
+        TOAST_SUCCESS_LOCATOR = (By.XPATH, "//li[div/div[text()='피드백이 업데이트되었습니다']]")    
         TIMEOUT = 15
         wait = WebDriverWait(driver_browser, TIMEOUT)
 
@@ -164,6 +176,15 @@ class TestchatCopy:
             print("✅ 피드백 제출 버튼 클릭 완료")
         except Exception:
             assert False, ("❌ 테스트 실패: 피드백 버튼을 찾을 수 없음")
+
+        try:
+            wait.until(EC.visibility_of_element_located(TOAST_SUCCESS_LOCATOR))
+            print("✅ Assertion 성공: 피드백 성공 토스트 알림 표시 확인")
+
+        except TimeoutException:
+            pytest.fail("❌ Assertion 실패: '피드백이 업데이트되었습니다' 알림이 나타나지 않음")
+        except NoSuchElementException:
+            pytest.fail("❌ Assertion 실패: 토스트 알림 로케이터가 잘못되었습니다.")
 
 #TC-078 기본 채팅 싫어요 피드백 되돌리기 테스트
     def test_chat_return_dislike_feedback(self, driver_browser):
