@@ -24,14 +24,6 @@ class Testagentdelete:
             
         wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
 
-        BUILD_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent/builder"]')
-        try:
-            buildButton = wait.until(EC.element_to_be_clickable(BUILD_LOCATOR))
-            buildButton.click()
-            print("✅ 만들기 버튼 클릭 완료")
-        except TimeoutException as e:
-            assert False, "❌ 테스트 실패: 만들기 버튼을 찾지 못함"
-
         AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[text()='가사로 노래찾기']]")
 
         agent_card_element = wait.until(EC.visibility_of_element_located(AGENT_CARD_LOCATOR))
