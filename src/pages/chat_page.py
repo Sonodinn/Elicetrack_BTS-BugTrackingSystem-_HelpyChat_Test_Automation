@@ -3,6 +3,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.action_chains import ActionChains
 from src.utils import locator
+import time
 
 class ChatPage:
     def __init__(self, driver_browser):
@@ -34,3 +35,4 @@ class ChatPage:
         WebDriverWait(driver_browser, 10).until(
             EC.element_to_be_clickable((locator.CHAT_SEND_BTN))
         ).click()
+        time.sleep(1)
