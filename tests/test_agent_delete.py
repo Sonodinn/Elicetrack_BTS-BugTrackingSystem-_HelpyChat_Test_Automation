@@ -9,36 +9,28 @@ from selenium.common.exceptions import StaleElementReferenceException, TimeoutEx
 from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
 from selenium.webdriver.common.action_chains import ActionChains
+from src.pages.agent_page import AgentPage
 
 class Testagentdelete:
     # TC_118: 에이전트 삭제 기능 테스트
     def test_agent_delete(self, driver_browser): 
-
+        agent_page = AgentPage(driver_browser)
         wait = WebDriverWait(driver_browser, 15)
-        
-        print("➡️ 에이전트 탐색 버튼 클릭 시도...")
-        
-        MAX_RETRIES = 3
-        LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
-        
-        for attempt in range(MAX_RETRIES):
-            try:
-                findagentButton = wait.until(EC.element_to_be_clickable(LOCATOR))
-                findagentButton.click()
-                print("✅ 에이전트 탐색 버튼 클릭 성공")
-                break
-                
-            except StaleElementReferenceException:
-                if attempt < MAX_RETRIES - 1:
-                    print("⚠️ StaleElementReferenceException 발생")
-                    time.sleep(1)
-                    continue
-                else:
-                    raise
-            except Exception as e:
-                raise e 
 
-        wait.until(EC.url_contains("/ai-helpy-chat/agent"))
+        try:
+            agent_page.click_explore_agent_button()
+        except Exception as e:
+            pytest.fail("❌ 에이전트 버튼 탐색 실패")
+            
+        wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
+
+        BUILD_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent/builder"]')
+        try:
+            buildButton = wait.until(EC.element_to_be_clickable(BUILD_LOCATOR))
+            buildButton.click()
+            print("✅ 만들기 버튼 클릭 완료")
+        except TimeoutException as e:
+            assert False, "❌ 테스트 실패: 만들기 버튼을 찾지 못함"
 
         AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[text()='가사로 노래찾기']]")
 
