@@ -126,7 +126,7 @@ class TestHistorySearch:
 
 class TestHistoryList:
 
-  def _open_first_menu(self, driver_browser):
+  def open_first_menu(self, driver_browser):
     """히스토리 목록의 첫 번째 세션 메뉴 열기 (Stale 방어 포함)"""
     wait = WebDriverWait(driver_browser, 15)
 
@@ -165,7 +165,7 @@ class TestHistoryList:
   # TC-059: 채팅 히스토리 - 대화 목록 - 세션 삭제
   def test_delete_chat(self, driver_browser):
       wait = WebDriverWait(driver_browser, 15)
-      title, href = self._open_first_menu(driver_browser)
+      title, href = self.open_first_menu(driver_browser)
 
       # 아이콘 기반으로 [삭제] 메뉴 클릭
       delete_icon = wait.until(
@@ -194,7 +194,7 @@ class TestHistoryList:
   def test_cancel_delete_chat(self, driver_browser):
       """[삭제] 클릭 후 '취소'를 눌렀을 때 세션이 유지되는지 확인"""
       wait = WebDriverWait(driver_browser, 15)
-      title, href = self._open_first_menu(driver_browser)
+      title, href = self.open_first_menu(driver_browser)
 
       # [삭제] 메뉴 아이콘 클릭
       delete_icon = wait.until(
@@ -234,7 +234,7 @@ class TestHistoryList:
   # TC-061: 채팅 히스토리 - 대화 목록 - 세션 이름 변경
   def test_rename_chat(self, driver_browser):
       wait = WebDriverWait(driver_browser, 15)
-      title, href = self._open_first_menu(driver_browser)
+      title, href = self.open_first_menu(driver_browser)
 
       # 아이콘 기반으로 [이름 변경] 클릭
       rename_icon = wait.until(
@@ -277,7 +277,7 @@ class TestHistoryList:
   # TC-062: 채팅 히스토리 - 대화 목록 - 세션 이름 변경 취소
   def test_cancel_rename_chat(self, driver_browser):
       wait = WebDriverWait(driver_browser, 15)
-      title, href = self._open_first_menu(driver_browser)
+      title, href = self.open_first_menu(driver_browser)
 
       # 아이콘 기반으로 [이름 변경] 메뉴 클릭
       rename_icon = wait.until(
