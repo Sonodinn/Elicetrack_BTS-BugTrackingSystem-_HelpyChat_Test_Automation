@@ -38,18 +38,3 @@ class TestPlus:
         # time.sleep(10)
 
 # plus_menu = driver.find_elements(By.XPATH, "/html/body/div[3]/div[3]/ul")
-
-# print(type(plus_menu))
-# for i in range(len(plus_menu)):
-    # print(f"인덱스:{i}")
-# plusMenu = ""
-# for plusMenu in plus_menu:
-#     print(type(plusMenu))
-#     print(plusMenu.text)
-
-# target_text = "이미지 생성"
-
-# for element in plus_menu:
-#     if element.text == target_text:
-#         element.click()
-#         break

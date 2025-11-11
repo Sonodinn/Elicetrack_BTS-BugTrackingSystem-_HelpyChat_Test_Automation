@@ -13,16 +13,21 @@ from src.utils import locator
 
 class TestPlusQuiz:
     def test_chatplus_quiz(self, driver_browser):        
-        ChatPage.chatplus_plus_btn_click(self, driver_browser)
+        chat_page = ChatPage(driver_browser)
+        wait = WebDriverWait(driver_browser, 10)
 
-        quizBtn = driver_browser.find_element(By.CSS_SELECTOR, "[data-testid='square-questionIcon']")
+        chat_page.chatplus_plus_btn_click()
+
+        quizBtn = wait.until(
+            EC.element_to_be_clickable((By.CSS_SELECTOR, "[data-testid='square-questionIcon']"))
+        )
         quizBtn.click()
-        time.sleep(1)
 
-        WebDriverWait(driver_browser, 10).until(
+        wait.until(
             EC.element_to_be_clickable((locator.CHAT_TEXTAREA))
         ).send_keys("유재석에 대한 퀴즈 만들어줘")
 
-        ChatPage.chatplus_submit_btn_click(self, driver_browser)
+        chat_page.chatplus_submit_btn_click()
         
-        time.sleep(20) # 답변 제공될떄까지 유지되도록
+        answer = chat_page.wait_for_answer(min_length=10, timeout=30)
+        assert len(answer) > 0, "❌ 퀴즈 답변 수신 실패"

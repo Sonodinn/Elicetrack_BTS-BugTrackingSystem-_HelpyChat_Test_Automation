@@ -4,7 +4,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.remote.webdriver import WebDriver
 
 
-PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']")
+PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']") #새 대화 + 버튼
 NEWCHAT_BTN = (By.XPATH, "//span[text()='새 대화']")
 SEARCH_BTN = (By.XPATH, "//span[text()='검색']")
 AGENT_BTN = (By.XPATH, "//span[text()='Agent Explorer']")

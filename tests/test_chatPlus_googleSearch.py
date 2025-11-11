@@ -13,18 +13,22 @@ from src.utils import locator
 
 class TestPlusGoogleSearch:
     def test_chatplus_googlesearch(self, driver_browser):
-        ChatPage.chatplus_plus_btn_click(self, driver_browser)
+        chat_page = ChatPage(driver_browser)
+        wait = WebDriverWait(driver_browser, 10)
 
-        googleSerachBtn = driver_browser.find_element(By.XPATH, "//span[text()='구글 검색']")
-        googleSerachBtn.click()
+        chat_page.chatplus_plus_btn_click()
 
-        WebDriverWait(driver_browser, 10).until(
+        google_search_btn = wait.until(
+            EC.element_to_be_clickable((By.XPATH, "//span[text()='구글 검색']"))
+        )
+        google_search_btn.click()
+
+        wait.until(
             EC.element_to_be_clickable((locator.CHAT_TEXTAREA))
         ).send_keys("하코다테 추천 여행지 검색해줘")
 
-        ChatPage.chatplus_submit_btn_click(self, driver_browser)
-        time.sleep(20) # 답변 제공될떄까지 유지되도록
+        chat_page.chatplus_submit_btn_click()
 
-        answer = driver_browser.find_element(By.CLASS_NAME, "items-start")
-        # print(answer.text)
-        assert len(answer.text) != 0, '답변 수신 실패!'
+        # answer = driver_browser.find_element(By.CLASS_NAME, "items-start")
+        answer = chat_page.wait_for_answer()
+        assert len(answer) > 0, "❌ 구글 검색 응답 실패"

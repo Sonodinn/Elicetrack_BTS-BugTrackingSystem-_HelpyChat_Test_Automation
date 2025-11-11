@@ -13,23 +13,30 @@ from src.utils import locator
 
 class TestPlusImage:
     def test_chatplus_click_image(self, driver_browser):   
-        ChatPage.chatplus_plus_btn_click(self, driver_browser)
+        chat_page = ChatPage(driver_browser)
 
-        newImageBtn = driver_browser.find_element(By.CSS_SELECTOR, "[data-testid='imageIcon']")
-        newImageBtn.click()
+        chat_page.chatplus_plus_btn_click()
+
+        new_image_btn = WebDriverWait(driver_browser, 10).until(
+            EC.element_to_be_clickable((By.CSS_SELECTOR, "[data-testid='imageIcon']"))
+        )
+        new_image_btn.click()
 
         WebDriverWait(driver_browser, 10).until(
             EC.element_to_be_clickable((locator.CHAT_TEXTAREA))
         ).send_keys("아기 사자 그려줘")
 
-        ChatPage.chatplus_submit_btn_click(self, driver_browser)
-        time.sleep(20)
+        chat_page.chatplus_submit_btn_click()
 
-        ''' 답변 수신 후 해당 이미지 클릭? '''
-        WebDriverWait(driver_browser, 10).until(
-            EC.presence_of_element_located((By.CSS_SELECTOR, "[class*='max-w-[300px]']"))
-        ).click()
-        time.sleep(1)
+        ''' 답변 수신 후 해당 이미지 클릭 '''
+        def last_image_clickable(driver):
+            images = driver.find_elements(By.CSS_SELECTOR, "[class*='max-w-[300px]']")
+            if images:
+                return images[-1]
+            return False
+
+        last_img = WebDriverWait(driver_browser, 30).until(last_image_clickable)
+        last_img.click()
 
         WebDriverWait(driver_browser, 10).until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "[aria-label*='Close']"))
