@@ -582,8 +582,6 @@ class Testagentdelete:
         except TimeoutException:
              assert False, "❌ 테스트 실패: 재진입 시 드롭다운 메뉴에서 '삭제' 버튼을 찾지 못함."
 
-        
-        print("➡️ 삭제 모달의 최종 '삭제' 버튼 클릭 시도")
 
         FINAL_DELETE_BUTTON_LOCATOR = (By. XPATH, "//button[text()='삭제']")
         try:
