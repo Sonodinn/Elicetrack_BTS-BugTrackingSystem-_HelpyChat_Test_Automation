@@ -20,13 +20,10 @@ class TestPlusFileUpload:
         base_dir = os.path.dirname(__file__)
         file_name = "test_upload_file.txt"
         file_path = os.path.abspath(os.path.join(base_dir, "../src/resource", file_name))
-        print(file_path)
 
         assert os.path.exists(file_path), f"❌ 파일이 존재하지 않습니다: {file_path}"
 
         wait = WebDriverWait(driver_browser, 15)
-
-        # 1) plus 버튼 클릭
 
         # 2) input[type=file] 찾기 (attachments 내부 또는 전역에서 찾음)
         # 먼저 attachments 내부의 input을 시도하고, 없으면 전체 문서에서 input[type='file'] 탐색
@@ -51,7 +48,6 @@ class TestPlusFileUpload:
 
         # 4) 파일 경로 전송 (이 동작이 시스템 파일 다이얼로그에서 파일 선택 후 '열기'를 누르는 것과 동일한 결과)
         file_input.send_keys(file_path)
-        time.sleep(1)
 
         # 5) attachments 영역에 업로드된 항목(파일명)이 나타날 때까지 대기
         uploaded_item_selector = "#attachments .relative span.truncate"
@@ -72,7 +68,6 @@ class TestPlusFileUpload:
 
         # 7) 전송 결과 확인: 채팅 메시지 리스트에 업로드된 파일명이 보이는지 확인
         def file_appears_in_chat(driver):
-            # 화면에서 file_name 텍스트를 포함하는 요소 존재 여부
             elems = driver.find_elements(By.XPATH, f"//*[contains(text(), '{file_name}')]")
             return len(elems) > 0
 
@@ -81,6 +76,5 @@ class TestPlusFileUpload:
         # 최종 검사: 하나 이상의 요소가 실제로 존재함을 assert
         found = driver_browser.find_elements(By.XPATH, f"//*[contains(text(), '{file_name}')]")
         assert len(found) > 0, "❌ 전송 후 채팅 영역에서 업로드 파일명 못찾음"
-
 
 
