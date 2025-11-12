@@ -26,7 +26,7 @@ class TestHistoryNewChat:
                 )
             except StaleElementReferenceException:
                 time.sleep(1)
-        raise Exception("새 대화 버튼 클릭 실패")
+        raise Exception("❌ 테스트 실패: 새 대화 버튼 클릭 실패")
 
     # TC-054: 채팅 히스토리 – 새 대화 – 세션 생성
     def test_create_chat(self, driver_browser):
@@ -48,7 +48,7 @@ class TestHistoryNewChat:
                 return False
 
         WebDriverWait(driver_browser, 30).until(history_updated)
-        assert history_updated(driver_browser), "새 세션이 목록에 표시되지 않음"
+        assert history_updated(driver_browser), "❌ 테스트 실패: 새 세션이 목록에 표시되지 않음"
 
     # TC-058: 채팅 히스토리 – 대화 목록 – 기본 정렬
     def test_chat_sort(self, driver_browser):
@@ -75,7 +75,7 @@ class TestHistoryNewChat:
 
         WebDriverWait(driver_browser, 30).until(top_is_new)
         new_titles = get_titles(driver_browser)
-        assert new_titles[0] == msg, "새 세션이 목록 최상단에 표시되지 않음"
+        assert new_titles[0] == msg, "❌ 테스트 실패: 새 세션이 목록 최상단에 표시되지 않음"
 
 class TestHistorySearch:
 
@@ -83,27 +83,36 @@ class TestHistorySearch:
         # [검색] 아이콘 클릭 후 검색창 표시
         for _ in range(3):
             try:
-                # 사이드바 검색 메뉴 (아이콘 기준) 클릭
+                # 돋보기 아이콘 클릭
                 search_icon = WebDriverWait(driver_browser, 10).until(
                     EC.element_to_be_clickable((By.CSS_SELECTOR, "svg[data-icon='magnifying-glass']"))
                 )
                 driver_browser.execute_script("arguments[0].closest('li,div').click();", search_icon)
                 time.sleep(1)
 
-                # 검색창 로드 대기
-                return WebDriverWait(driver_browser, 5).until(
+                # 검색창 표시 대기
+                search_box = WebDriverWait(driver_browser, 5).until(
                     EC.presence_of_element_located((By.CSS_SELECTOR, "input[placeholder='대화 검색...']"))
                 )
+
+                # ✅ 항상 초기화 (이전 검색어 제거)
+                search_box.send_keys(Keys.CONTROL, "a")
+                search_box.send_keys(Keys.BACKSPACE)
+                time.sleep(0.2)
+
+                return search_box
+
             except StaleElementReferenceException:
                 time.sleep(1)
-        raise Exception("검색창 로드 실패")
+        raise Exception("❌ 테스트 실패: 검색창 로드 실패")
 
     # TC-055: 채팅 히스토리 - 히스토리 검색 - 키워드 검색
     def test_keyword_search(self, driver_browser):
         search_box = self.open_search(driver_browser)
         search_box.send_keys("test")
         time.sleep(2)
-        assert driver_browser.find_elements(By.CSS_SELECTOR, "[cmdk-item]"), "검색 결과가 표시되지 않음"
+        assert driver_browser.find_elements(By.CSS_SELECTOR, "[cmdk-item]"), \
+            "❌ 테스트 실패: 검색 결과가 표시되지 않음"
         search_box.send_keys(Keys.ESCAPE)
 
     # TC-056: 채팅 히스토리 - 히스토리 검색 - 공백 검색
@@ -111,7 +120,8 @@ class TestHistorySearch:
         search_box = self.open_search(driver_browser)
         search_box.send_keys(" ")
         time.sleep(2)
-        assert driver_browser.find_elements(By.CSS_SELECTOR, "[cmdk-item]"), "공백 검색 시 전체 목록이 표시되지 않음"
+        assert driver_browser.find_elements(By.CSS_SELECTOR, "[cmdk-item]"), \
+            "❌ 테스트 실패: 공백 검색 시 전체 목록이 표시되지 않음"
         search_box.send_keys(Keys.ESCAPE)
 
     # TC-057: 채팅 히스토리 - 히스토리 검색 - 없는 키워드 검색
@@ -121,7 +131,8 @@ class TestHistorySearch:
         time.sleep(2)
 
         msg = driver_browser.find_element(By.CSS_SELECTOR, "[cmdk-list]").text
-        assert "대화 내역이 없습니다" in msg or msg.strip() == "", "'대화 내역이 없습니다' 문구가 표시되지 않음"
+        assert "대화 내역이 없습니다" in msg or msg.strip() == "", \
+            "❌ 테스트 실패: '대화 내역이 없습니다' 문구가 표시되지 않음"
         search_box.send_keys(Keys.ESCAPE)
 
 class TestHistoryList:
@@ -163,7 +174,7 @@ class TestHistoryList:
             time.sleep(1)
             continue
 
-    raise Exception("첫 번째 메뉴 열기 실패 — stale element 재시도 초과")
+    raise Exception("❌ 테스트 실패: 첫 번째 메뉴 열기 실패")
 
 # TC-062: 채팅 히스토리 - 대화 목록 - 세션 이름 변경 취소
   def test_cancel_rename_chat(self, driver_browser):
@@ -194,7 +205,7 @@ class TestHistoryList:
       # 팝업 닫힘 확인
       time.sleep(1)
       dialogs = driver_browser.find_elements(By.CSS_SELECTOR, ".MuiDialogActions-root")
-      assert not dialogs, "이름 변경 취소 후 팝업이 닫히지 않음"
+      assert not dialogs, "❌ 테스트 실패: 이름 변경 취소 후 팝업이 닫히지 않음"
 
       # 세션 이름이 변경되지 않아야 함
       titles = [
@@ -204,8 +215,8 @@ class TestHistoryList:
           )
           if i.text.strip()
       ]
-      assert title in titles, f"'{title}' 세션 이름이 잘못 변경됨 (취소 동작 실패)"
-      print(f"'{title}' 세션 이름 변경 취소됨")
+      assert title in titles, f"❌ 테스트 실패: '{title}' 세션 이름이 잘못 변경됨 (취소 동작 실패)"
+      print(f"❌ 테스트 실패: '{title}' 세션 이름 변경 취소됨")
 
   # TC-061: 채팅 히스토리 - 대화 목록 - 세션 이름 변경
   def test_rename_chat(self, driver_browser):
@@ -248,7 +259,7 @@ class TestHistoryList:
               return False
 
       WebDriverWait(driver_browser, 15).until(renamed)
-      print(f"'{title}' → '{new_name}' 세션 이름 변경됨")
+      print(f"❌ 테스트 실패: '{title}' → '{new_name}' 세션 이름 변경됨")
 
 # TC-060: 채팅 히스토리 - 대화 목록 - 세션 삭제 취소
   def test_cancel_delete_chat(self, driver_browser):
@@ -288,8 +299,7 @@ class TestHistoryList:
               return False
 
       WebDriverWait(driver_browser, 15).until(session_still_exists)
-      assert session_still_exists(driver_browser), f"'{title}' 세션이 잘못 삭제됨({href})"
-      print(f"'{title}' 세션 삭제 취소됨 — 목록에 그대로 유지 확인 완료")
+      assert session_still_exists(driver_browser), f"❌ 테스트 실패: '{title}' 세션이 잘못 삭제됨({href})"
 
   # TC-059: 채팅 히스토리 - 대화 목록 - 세션 삭제
   def test_delete_chat(self, driver_browser):
@@ -318,6 +328,143 @@ class TestHistoryList:
               return href not in hrefs
           except Exception:
               return False
+          
+      WebDriverWait(driver_browser, 15).until(chat_deleted)
+      assert chat_deleted(driver_browser), f"❌ 테스트 실패: '{title}' 세션이 삭제되지 않음 ({href})"
+"""
+class TestHistoryView:
+    # 세션 하나 열기
+    def open_first_session(self, driver_browser):
+        wait = WebDriverWait(driver_browser, 15)
+        for _ in range(3):
+            try:
+                first_session = wait.until(
+                    EC.element_to_be_clickable(
+                        (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a.MuiListItemButton-root")
+                    )
+                )
+                session_title = first_session.find_element(By.TAG_NAME, "p").text.strip()
+                driver_browser.execute_script("arguments[0].click();", first_session)
+                wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "div[role='article']")))
+                return session_title
+            except StaleElementReferenceException:
+                time.sleep(1)
+        raise Exception("첫 번째 세션 클릭 실패")
+
+    # 세션이 스크롤될 만큼 충분히 많도록 확보
+    def ensure_many_sessions(self, driver_browser, min_sessions=15):
+        wait = WebDriverWait(driver_browser, 10)
+        items = driver_browser.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
+        count = len(items)
+
+        while count < min_sessions:
+            try:
+                new_btn = wait.until(
+                    EC.element_to_be_clickable((By.XPATH, "//span[text()='새 대화']/ancestor::li"))
+                )
+                driver_browser.execute_script("arguments[0].click();", new_btn)
+                time.sleep(0.5)
+                count = len(driver_browser.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a"))
+            except Exception:
+                break
+
+    # 세션에 메시지가 스크롤될 만큼 충분히 많도록 확보
+    def ensure_long_chat(self, driver_browser, min_messages=30):
+        wait = WebDriverWait(driver_browser, 10)
+        send_box = wait.until(EC.presence_of_element_located((By.TAG_NAME, "textarea")))
+        for i in range(min_messages):
+            send_box.send_keys(f"테스트 메시지 {i+1}")
+            send_box.submit()
+            time.sleep(0.2)
+
+    # TC-061 : 채팅 히스토리 – 대화 목록 – 스크롤 동작
+    def test_sidebar_scroll(self, driver_browser):
+        wait = WebDriverWait(driver_browser, 10)
+        self.ensure_many_sessions(driver_browser)
+
+        sidebar = wait.until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "div[data-testid='virtuoso-scroller']"))
+        )
+
+        total_height = driver_browser.execute_script("return arguments[0].scrollHeight;", sidebar)
+        visible_height = driver_browser.execute_script("return arguments[0].clientHeight;", sidebar)
+
+        # 스크롤 시도 (맨 아래로)
+        driver_browser.execute_script("arguments[0].scrollTop = arguments[0].scrollHeight;", sidebar)
+        time.sleep(0.5)
+        scroll_pos = driver_browser.execute_script("return arguments[0].scrollTop;", sidebar)
+
+        # 세션이 적거나 스크롤 반응이 없으면 처리
+        if total_height <= visible_height + 5:
+            pytest.skip("세션이 적어 스크롤 불필요")
+        if scroll_pos <= 0:
+            assert False, "❌ 테스트 실패: 사이드바 스크롤이 동작하지 않음"
+
+    # TC-062 : 채팅 히스토리 – 세션 본문 – 스크롤 동작
+    def test_chat_scroll(self, driver_browser):
+        wait = WebDriverWait(driver_browser, 15)
+        self.open_first_session(driver_browser)
+        self.ensure_long_chat(driver_browser)
+
+        chat_area = wait.until(
+            EC.presence_of_element_located(
+                (By.CSS_SELECTOR, "div.flex.flex-col.flex-grow.overflow-y-auto")
+            )
+        )
+
+        total_height = driver_browser.execute_script("return arguments[0].scrollHeight;", chat_area)
+        visible_height = driver_browser.execute_script("return arguments[0].clientHeight;", chat_area)
+        initial_scroll = driver_browser.execute_script("return arguments[0].scrollTop;", chat_area)
+
+        driver_browser.execute_script("arguments[0].scrollTop = 0;", chat_area)
+        time.sleep(1)
+        new_scroll = driver_browser.execute_script("return arguments[0].scrollTop;", chat_area)
+
+        if total_height <= visible_height + 5:
+            pytest.skip("대화가 적어 스크롤 불필요")
+        if abs(initial_scroll - new_scroll) < 2:
+            assert False, "❌ 테스트 실패: 대화창 스크롤이 동작하지 않음"
+
+    # TC-063: 채팅 히스토리 – 히스토리 보기 – 세션 로드
+    def test_load_session(self, driver_browser):
+        wait = WebDriverWait(driver_browser, 15)
+        session_title = self.open_first_session(driver_browser)
+
+        chat_articles = wait.until(
+            EC.presence_of_all_elements_located((By.CSS_SELECTOR, "div[role='article']"))
+        )
+        if not chat_articles:
+            assert False, "❌ 테스트 실패: 세션 로드 후 대화 메시지가 표시되지 않음"
+
+        first_message = chat_articles[0].text.strip()
+        if not first_message:
+            assert False, f"❌ 테스트 실패: '{session_title}' 세션의 첫 메시지가 비어 있음"
+
+    # TC-064: 채팅 히스토리 – 히스토리 보기 – 이전 대화 스크롤 로드
+    def test_scroll_load_previous_messages(self, driver_browser):
+        wait = WebDriverWait(driver_browser, 15)
+        session_title = self.open_first_session(driver_browser)
+        self.ensure_long_chat(driver_browser)
+
+        chat_area = wait.until(
+            EC.presence_of_element_located(
+                (By.CSS_SELECTOR, "div.flex.flex-col.flex-grow.overflow-y-auto")
+            )
+        )
+
+        driver_browser.execute_script("arguments[0].scrollTop = 0;", chat_area)
+        time.sleep(1)
+
+        old_top_texts = [m.text for m in driver_browser.find_elements(By.CSS_SELECTOR, "div[role='article']")[:3]]
+
+        driver_browser.execute_script("arguments[0].scrollTop = 0;", chat_area)
+        time.sleep(2)
+
+        new_top_texts = [m.text for m in driver_browser.find_elements(By.CSS_SELECTOR, "div[role='article']")[:3]]
+
+        if old_top_texts == new_top_texts:
+            assert False, f"❌ 테스트 실패: '{session_title}' 세션의 이전 대화가 스크롤로 로드되지 않음"
+"""
 
 class TestHistoryView:
 
