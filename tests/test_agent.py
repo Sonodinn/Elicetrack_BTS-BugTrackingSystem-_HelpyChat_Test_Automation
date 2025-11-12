@@ -517,7 +517,8 @@ class TestagentModify:
         AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[contains(., '가사로 노래찾기')]]")
 
         body_element = driver_browser.find_element(By.TAG_NAME, 'body')
-
+        body_element.click()
+        
         SCROLL_COUNT = 2 
         for _ in range(SCROLL_COUNT):
             body_element.send_keys(Keys.PAGE_DOWN)
