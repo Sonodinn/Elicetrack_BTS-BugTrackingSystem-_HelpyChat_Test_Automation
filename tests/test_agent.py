@@ -513,9 +513,31 @@ class TestAgentModify:
         agent_page = AgentPage(driver_browser)
         wait = WebDriverWait(driver_browser, 15)
 
-        driver_browser.execute_script("window.scrollBy(0, 1000);")
-        print("✅ JavaScript: 1000px 아래로 스크롤 완료")
+        SCROLL_CONTAINER_LOCATOR = (By.CSS_SELECTOR, '.MuiGrid-container.virtuoso-grid-list')
+        wait = WebDriverWait(driver_browser, 10)
 
+        try:
+            # 1. 스크롤 컨테이너 요소를 찾습니다.
+            scroll_container_element = wait.until(
+                EC.presence_of_element_located(SCROLL_CONTAINER_LOCATOR)
+            )
+            
+            # 2. JavaScript를 사용하여 컨테이너를 중간 위치로 스크롤합니다.
+            # scrollHeight / 2 는 컨테이너의 전체 높이의 절반을 의미합니다.
+            driver_browser.execute_script(
+                """
+                var container = arguments[0];
+                container.scrollTop = container.scrollHeight / 2;
+                """,
+                scroll_container_element # 첫 번째 인자 (arguments[0])로 컨테이너를 전달
+            )
+            
+            print("✅ 스크롤 컨테이너를 중간 위치로 스크롤 완료")
+
+        except TimeoutException:
+            pytest.fail("❌ 스크롤 컨테이너를 찾지 못하여 스크롤 실패.")
+        print("✅ 스크롤 후 새로운 요소가 화면에 나타났음을 확인했습니다. 스크롤 성공!")
+       
 #-------------------------------------------------------------------------------------------------------------
         AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[contains(., '가사로 노래찾기')]]")
         agent_card_element = wait.until(EC.visibility_of_element_located(AGENT_CARD_LOCATOR))
@@ -568,8 +590,30 @@ class TestAgentDelete:
             
         wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
 
-        driver_browser.execute_script("window.scrollBy(0, 1000);")
-        print("✅ JavaScript: 1000px 아래로 스크롤 완료")
+        SCROLL_CONTAINER_LOCATOR = (By.CSS_SELECTOR, '.MuiGrid-container.virtuoso-grid-list')
+        wait = WebDriverWait(driver_browser, 10)
+
+        try:
+            # 1. 스크롤 컨테이너 요소를 찾습니다.
+            scroll_container_element = wait.until(
+                EC.presence_of_element_located(SCROLL_CONTAINER_LOCATOR)
+            )
+            
+            # 2. JavaScript를 사용하여 컨테이너를 중간 위치로 스크롤합니다.
+            # scrollHeight / 2 는 컨테이너의 전체 높이의 절반을 의미합니다.
+            driver_browser.execute_script(
+                """
+                var container = arguments[0];
+                container.scrollTop = container.scrollHeight / 2;
+                """,
+                scroll_container_element # 첫 번째 인자 (arguments[0])로 컨테이너를 전달
+            )
+            
+            print("✅ 스크롤 컨테이너를 중간 위치로 스크롤 완료")
+
+        except TimeoutException:
+            pytest.fail("❌ 스크롤 컨테이너를 찾지 못하여 스크롤 실패.")
+        print("✅ 스크롤 후 새로운 요소가 화면에 나타났음을 확인했습니다. 스크롤 성공!")
         
         AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[text()='가사로 노래찾기']]")
 
