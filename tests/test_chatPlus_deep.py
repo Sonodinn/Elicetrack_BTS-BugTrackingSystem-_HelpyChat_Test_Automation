@@ -7,7 +7,7 @@ from src.pages.chat_page import ChatPage
 from src.utils import locator
 
 # TC-088 ~ TC-091
-class TestPlusDeep:
+class TestPlusDeepDive:
     def deep_dive(self, driver_browser):
         wait = WebDriverWait(driver_browser, 30)
         chat_page = ChatPage(driver_browser)
