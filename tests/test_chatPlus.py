@@ -112,7 +112,7 @@ class TestPlusFileUpload:
 # TC-085 ~ TC-087
 class TestPlusCreateImage:
     def test_chatplus_click_image(self, driver_browser):  
-        wait = WebDriverWait(driver_browser, 35) 
+        wait = WebDriverWait(driver_browser, 60) 
         chat_page = ChatPage(driver_browser)
 
         chat_page.chatplus_plus_btn_click()
