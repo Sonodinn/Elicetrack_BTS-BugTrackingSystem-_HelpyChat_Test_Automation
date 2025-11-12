@@ -3,7 +3,6 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.remote.webdriver import WebDriver
 
-
 HOME_TEXT = (By.CSS_SELECTOR, "[class*='leading-7']")
 PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']")
 NEWCHAT_BTN = (By.XPATH, "//span[text()='새 대화']")
@@ -41,7 +40,6 @@ LOGIN_BTN = (By.ID, ":r3:")
 LOGIN_KAKAO = (By.XPATH, "//tagname[aria-label@='kakao']")
 LOGIN_SHOW_MORE = (By.XPATH, "//p[text()='Show more']")
 ACCOUNT_SIGNUP_BTN = (By.CSS_SELECTOR, "a[href*='/accounts/signup?']")
-LANGUAGES_BTN = (By.XPATH, "//span[text()='언어 설정']")
 
 CHAT_TEXTAREA = (By.CSS_SELECTOR, 'textarea[placeholder="메시지를 입력하세요..." ]') #새 대화 메시지 입력 영역
 CHAT_SEND_BTN = (By.ID, "chat-submit") # 새 대화 메시지 전송 버튼

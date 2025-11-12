@@ -34,6 +34,6 @@ class ChatPage:
                 text = answers[-1].text.strip()  # 마지막 메시지 사용
                 if len(text) >= min_length:
                     return text
-            time.sleep(1)
+            time.sleep(0.3)
         raise AssertionError("❌ 답변이 완전히 로드되지 않음 (timeout)")
         
