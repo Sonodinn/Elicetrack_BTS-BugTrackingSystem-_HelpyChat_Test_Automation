@@ -11,7 +11,7 @@ from src.pages.chat_page import ChatPage
 from src.utils import locator
 # 테스트페이지: https://qaproject.elice.io/ai-helpy-chat
 
-class TestPlusImage:
+class TestPlusCreateImage:
     def test_chatplus_click_image(self, driver_browser):  
         wait = WebDriverWait(driver_browser, 35) 
         chat_page = ChatPage(driver_browser)
@@ -48,18 +48,3 @@ class TestPlusImage:
         close_btn.click()
         wait.until(EC.invisibility_of_element_located((By.CSS_SELECTOR, "[aria-label*='Close']")))
         assert not driver_browser.find_elements(By.CSS_SELECTOR, "[aria-label*='Close']"), "❌ 닫기 버튼 동작 안됨"
-
-# print(type(plus_menu))
-# for i in range(len(plus_menu)):
-    # print(f"인덱스:{i}")
-# plusMenu = ""
-# for plusMenu in plus_menu:
-#     print(type(plusMenu))
-#     print(plusMenu.text)
-
-# target_text = "이미지 생성"
-
-# for element in plus_menu:
-#     if element.text == target_text:
-#         element.click()
-#         break
