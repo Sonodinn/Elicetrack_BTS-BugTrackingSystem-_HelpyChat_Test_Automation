@@ -28,7 +28,7 @@ def browser():
 
     yield driver
 
-    time.sleep(5)
+    # time.sleep(5)
 
     driver.quit()
 
