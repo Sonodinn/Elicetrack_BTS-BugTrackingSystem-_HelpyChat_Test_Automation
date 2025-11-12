@@ -179,3 +179,6 @@
 251112-19:36:00 | ✅ 성공 | test_agent_message
 251112-19:36:18 | ✅ 성공 | test_agent_inquiry
 251112-19:36:35 | ❌ 실패 | test_agent_modify
+251112-19:47:02 | ✅ 성공 | test_agent_modify
+251112-19:48:50 | ✅ 성공 | test_agent_modify
+251112-19:50:04 | ✅ 성공 | test_agent_modify
