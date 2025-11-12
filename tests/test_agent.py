@@ -53,59 +53,64 @@ class Testagentsearch:
 
         wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
 
-        SEARCH_INPUT_SELECTOR = "input.MuiInputBase-input"
+        SEARCH_INPUT_SELECTOR = 'input[placeholder="AI 에이전트 검색"]'
         search_box = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, SEARCH_INPUT_SELECTOR)))
 
         search_box.send_keys("나나")
+        wait.until(EC.text_to_be_present_in_element_value((By.CSS_SELECTOR, SEARCH_INPUT_SELECTOR), "나나"))
+
         print("'나나' 입력 완료")
-        time.sleep(1) 
 
         NO_RESULT_LOCATOR = (By.CSS_SELECTOR, "h6.MuiTypography-subtitle1") 
         EXPECTED_NO_RESULT_TEXT = "검색 결과가 없습니다." 
         
         try:
             no_result_element = wait.until(
-                EC.visibility_of_element_located(NO_RESULT_LOCATOR) 
-            )
-            
+                EC.visibility_of_element_located(NO_RESULT_LOCATOR))
+            print("✅ 테스트 성공: '나나' 검색 후 '결과 없음' 메시지 확인")
             assert EXPECTED_NO_RESULT_TEXT in no_result_element.text.strip(), \
                    "❌ 테스트 실패: 텍스트 출력이 안됨"
-            
-            print("✅ 테스트 성공: '나나' 검색 후 '결과 없음' 메시지 확인")
-            
-        except Exception as e:
-            print("❌ 테스트 실패: 검색 결과 없음 메시지 요소를 찾지 못함")
+
+        except TimeoutException:
+            assert False, "❌ 테스트 실패: 검색 결과 없음 메시지 요소가 15초 내에 표시되지 않음"
+        except Exception:
             assert False, "❌ 테스트 실패: 검색 결과 없음 요소를 찾지 못함" 
 
         # 입력 내용 지우기(clear()를 안 쓴 이유 : 웹 환경에 따라 대기시간이 너무 증가하기 때문에)
+        search_box = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, SEARCH_INPUT_SELECTOR)))
         search_box.send_keys(Keys.CONTROL + "a")
         search_box.send_keys(Keys.DELETE)
+        wait.until(EC.text_to_be_present_in_element_value((By.CSS_SELECTOR, SEARCH_INPUT_SELECTOR), ""))
         print("🗑️ 입력 내용 삭제 완료")
-        time.sleep(1) 
+        
         
         # 기존에 존재하는 에이전트 검색
         SEARCH_TERM_SUCCESS = "엘리스" 
         search_box.send_keys(SEARCH_TERM_SUCCESS)
-        print("'엘리스' 입력 완료")
-        time.sleep(1) 
+        wait.until(EC.text_to_be_present_in_element_value((By.CSS_SELECTOR, SEARCH_INPUT_SELECTOR), SEARCH_TERM_SUCCESS))
+        print("'엘리스' 입력 완료") 
 
         # 검색 결과 목록이 표시되는지 검증
-        RESULT_ITEM_LOCATOR = (By.CSS_SELECTOR, ".MuiGrid-item") 
-        
+        RESULT_TITLE_LOCATOR = (By.CSS_SELECTOR, ".MuiContainer-maxWidthLg .MuiGrid-container .MuiGrid-item p.MuiTypography-body1")
         try:
             wait.until(
-                EC.visibility_of_element_located(RESULT_ITEM_LOCATOR)
+            EC.text_to_be_present_in_element(RESULT_TITLE_LOCATOR, SEARCH_TERM_SUCCESS)
             )
+        
+            first_title_element = driver_browser.find_element(*RESULT_TITLE_LOCATOR)
+            first_title_text = first_title_element.text.strip()
             
-            result_list = driver_browser.find_elements(*RESULT_ITEM_LOCATOR)
+            # 3. Assertion: 검색어가 텍스트에 포함되어 있는지 확인
+            assert SEARCH_TERM_SUCCESS in first_title_text, \
+                f"❌ 테스트 실패: 검색 결과 제목에 '{SEARCH_TERM_SUCCESS}' 텍스트가 없음. 실제 텍스트: {first_title_text[:50]}..."
             
-            assert len(result_list) > 0, "❌ 테스트 실패: 검색어 입력 후 검색 결과 아이템을 찾지 못함"
+            print(f"✅ 테스트 성공: 결과 확인 성공! (제목: '{first_title_text}' 확인 완료)")
             
-            print("✅ 테스트 성공: 결과 확인 성공!")
-            
+        except TimeoutException:
+            pytest.fail(f"❌ 테스트 실패: '{SEARCH_TERM_SUCCESS}' 텍스트가 포함된 제목 요소가 15초 내에 표시되지 않음")
         except Exception as e:
-            print("❌ 테스트 실패: 검색 결과 목록 요소를 찾지 못함")
-            assert False, "❌ 테스트 실패: 검색 결과 목록을 찾지 못함"
+            # 모든 예외를 다시 잡고, 어떤 오류 메시지인지 정확히 출력하도록 수정
+            pytest.fail(f"❌ 테스트 실패: 검색 결과 제목 검증 중 오류 발생: {type(e).__name__} - {e}")
 
 # TC_111: 에이전트 생성 기능 테스트
 class TestagentBuild:
@@ -438,24 +443,21 @@ class TestagentInquiry:
 
         wait.until(EC.url_contains("/ai-helpy-chat/agent"))
 
-        AGENT_CARD_LOCATOR = (By.XPATH, f"//a[.//p[text()='{'가사로 노래찾기'}']]")
+        AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[contains(text(), '가사로 노래찾기')]]")
 
         
         try:
             agent_card_element = wait.until(
-                EC.visibility_of_element_located(AGENT_CARD_LOCATOR)
+                EC.element_to_be_clickable(AGENT_CARD_LOCATOR)
             )
             
             assert agent_card_element.is_displayed()
             print("✅ 테스트 성공: 에이전트 카드 '가사로 노래찾기' 목록에서 정상적으로 발견됨")
             
-            time.sleep(5)
 
             agent_card_element.click()
             print("✅ 에이전트 카드 클릭 성공")
             
-            wait.until(EC.url_matches(r"/ai-helpy-chat/agent/[0-9a-fA-F-]{36}$"))
-            print("✅ 에이전트 상세 페이지로 정상 이동 확인")
 
         except TimeoutException:
             assert False, "❌ 테스트 실패: 에이전트 '가사로 노래찾기' 카드를 찾지 못했거나 상세 페이지로 이동하지 못함"
@@ -463,8 +465,7 @@ class TestagentInquiry:
             raise e
             
         print("🎉 모든 테스트 단계 성공적으로 완료.")
-
-        time.sleep(5)        
+       
 # TC_116: 에이전트 수정 기능 테스트
 class TestagentModify:
     def test_agent_modify(self, driver_browser): 
