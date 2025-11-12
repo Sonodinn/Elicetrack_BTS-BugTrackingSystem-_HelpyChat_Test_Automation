@@ -1,0 +1,12 @@
+251113-08:44:04 | ✅ 성공 | test_create_chat
+251113-08:44:07 | ✅ 성공 | test_chat_sort
+251113-08:44:23 | ✅ 성공 | test_keyword_search
+251113-08:44:27 | ✅ 성공 | test_blank_search
+251113-08:44:30 | ✅ 성공 | test_no_keyword_search
+251113-08:44:52 | ✅ 성공 | test_cancel_rename_chat
+251113-08:44:56 | ✅ 성공 | test_rename_chat
+251113-08:45:05 | ✅ 성공 | test_cancel_delete_chat
+251113-08:45:07 | ✅ 성공 | test_delete_chat
+251113-08:48:13 | ✅ 성공 | test_edit_mode_display
+251113-08:48:24 | ✅ 성공 | test_edit_cancel
+251113-08:48:32 | ✅ 성공 | test_edit_confirm

@@ -57,7 +57,7 @@ class TestMessageEdit:
                 time.sleep(1)
 
         if not edit_btn:
-            raise AssertionError("수정 버튼(edit-message)을 찾지 못함")
+            raise AssertionError("❌ 테스트 실패: 수정 버튼(edit-message)을 찾지 못함")
 
         driver_browser.execute_script(
             "arguments[0].style.visibility='visible'; arguments[0].style.display='block';", edit_btn
@@ -90,7 +90,7 @@ class TestMessageEdit:
 
         wait = WebDriverWait(driver_browser, 10)
         edit_area = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "textarea#edit-chat-input")))
-        assert edit_area.is_displayed(), "편집 영역이 표시되지 않음"
+        assert edit_area.is_displayed(), "❌ 테스트 실패: 편집 영역이 표시되지 않음"
         assert "취소" in driver_browser.page_source
         assert "확인" in driver_browser.page_source
 
@@ -110,7 +110,7 @@ class TestMessageEdit:
 
         time.sleep(2)
         final_text = self._get_last_message_text(driver_browser)
-        assert final_text == old_text, f"취소 후 메시지 변경됨: {final_text}"
+        assert final_text == old_text, f"❌ 테스트 실패: 취소 후 메시지 {final_text}로 변경됨"
 
         driver_browser.refresh()
         time.sleep(1)
@@ -132,7 +132,7 @@ class TestMessageEdit:
         WebDriverWait(driver_browser, 15).until(
             EC.text_to_be_present_in_element((By.CSS_SELECTOR, "div[role='article']:last-child"), new_text)
         )
-        assert new_text in driver_browser.page_source, "변경된 메시지가 표시되지 않음"
+        assert new_text in driver_browser.page_source, "❌ 테스트 실패: 변경된 메시지가 표시되지 않음"
 
         driver_browser.refresh()
         time.sleep(1)

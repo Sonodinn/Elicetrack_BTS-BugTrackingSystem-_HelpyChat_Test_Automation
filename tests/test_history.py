@@ -469,7 +469,7 @@ class TestHistoryView:
 class TestHistoryView:
 
     def open_first_session(self, driver_browser):
-        """사이드바 첫 세션 클릭 후 본문 로드"""
+        # 사이드바 첫 세션 클릭 후 본문 로드
         wait = WebDriverWait(driver_browser, 15)
         for _ in range(3):
             try:
@@ -485,11 +485,11 @@ class TestHistoryView:
                 return session_title
             except StaleElementReferenceException:
                 time.sleep(1)
-        raise Exception("첫 번째 세션 클릭 실패")
+        raise Exception("❌ 테스트 실패: 첫 번째 세션 클릭 실패")
 
     # TC-061 : 채팅 히스토리 – 대화 목록 – 스크롤 동작
     def test_sidebar_scroll(self, driver_browser):
-        """사이드바 목록이 실제 스크롤 가능한지 확인"""
+        # 사이드바 목록이 실제 스크롤 가능한지 확인
         wait = WebDriverWait(driver_browser, 10)
         sidebar_scroll = wait.until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "div[data-testid='virtuoso-scroller']"))
@@ -506,10 +506,10 @@ class TestHistoryView:
 
         # 스크롤이 전혀 안 움직였으면 skip
         if scroll_pos <= 0 or total_height <= view_height:
-            pytest.skip("세션 목록이 화면 내에 모두 표시되어 스크롤 불필요")
+            pytest.skip("⚠️ 테스트 스킵: 세션 목록이 화면 내에 모두 표시되어 스크롤 불필요")
 
         print(f"[목록 스크롤] scrollTop={scroll_pos}")
-        assert scroll_pos > 0, "사이드바 스크롤이 동작하지 않음"
+        assert scroll_pos > 0, "❌ 테스트 실패: 사이드바 스크롤이 동작하지 않음"
 
     # TC-062 : 채팅 히스토리 – 세션 본문 – 스크롤 동작
     def test_chat_scroll(self, driver_browser):
@@ -529,14 +529,14 @@ class TestHistoryView:
         print(f"[본문 높이] 전체={height}, 뷰={visible}, 초기scrollTop={initial_scroll}")
 
         if height <= visible + 5:
-            pytest.skip(f"'{session_title}' 세션: 메시지가 적어 스크롤 불필요")
+            pytest.skip(f"'{session_title}'⚠️ 테스트 스킵: 메시지가 적어 스크롤 불필요")
 
         driver_browser.execute_script("arguments[0].scrollTop = 0;", chat_scroll)
         time.sleep(0.5)
         new_scroll = driver_browser.execute_script("return arguments[0].scrollTop;", chat_scroll)
 
         if height <= visible or abs(initial_scroll - new_scroll) < 2:
-            pytest.skip(f"'{session_title}' 세션: 대화가 적어 스크롤 불필요")
+            pytest.skip(f"'{session_title}'⚠️ 테스트 스킵: 대화가 적어 스크롤 불필요")
         self._open_first_session(driver_browser)
         old_text = self._get_last_message_text(driver_browser)
         new_text = f"{old_text}_edited"
@@ -552,7 +552,7 @@ class TestHistoryView:
         WebDriverWait(driver_browser, 15).until(
             EC.text_to_be_present_in_element((By.CSS_SELECTOR, "div[role='article']:last-child"), new_text)
         )
-        assert new_text in driver_browser.page_source, "변경된 메시지가 표시되지 않음"
+        assert new_text in driver_browser.page_source, "❌ 테스트 실패: 변경된 메시지가 표시되지 않음"
 
         driver_browser.refresh()
         time.sleep(1)
@@ -573,11 +573,11 @@ class TestHistoryView:
         print(f"[본문 높이] 전체={height}, 뷰={visible}, 초기scrollTop={initial_scroll}")
 
         if height <= visible + 5:
-            pytest.skip(f"'{session_title}' 세션: 메시지가 적어 스크롤 불필요")
+            pytest.skip(f"'{session_title}'⚠️ 테스트 스킵: 메시지가 적어 스크롤 불필요")
 
         driver_browser.execute_script("arguments[0].scrollTop = 0;", chat_scroll)
         time.sleep(0.5)
         new_scroll = driver_browser.execute_script("return arguments[0].scrollTop;", chat_scroll)
 
         if height <= visible or abs(initial_scroll - new_scroll) < 2:
-            pytest.skip(f"'{session_title}' 세션: 대화가 적어 스크롤 불필요")
+            pytest.skip(f"'{session_title}'⚠️ 테스트 스킵: 대화가 적어 스크롤 불필요")
