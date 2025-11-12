@@ -12,7 +12,7 @@ from src.pages.agent_page import AgentPage
 from selenium.webdriver.common.action_chains import ActionChains
 
 # TC_109: 에이전트 버튼 탐색
-class TestagentFind:
+class TestAgentFind:
     def test_agent_find(self, driver_browser): 
 
         wait = WebDriverWait(driver_browser, 15)
@@ -40,7 +40,7 @@ class TestagentFind:
         wait.until(EC.url_contains("/ai-helpy-chat/agent"))
 
 # TC_110: 에이전트 검색 기능 테스트
-class Testagentsearch:
+class TestAgentSearch:
     def test_agent_search(self, driver_browser): 
 
         agent_page = AgentPage(driver_browser)
@@ -113,7 +113,7 @@ class Testagentsearch:
             pytest.fail(f"❌ 테스트 실패: 검색 결과 제목 검증 중 오류 발생: {type(e).__name__} - {e}")
 
 # TC_111: 에이전트 생성 기능 테스트
-class TestagentBuild:
+class TestAgentBuild:
     def test_agent_build(self, driver_browser): 
         agent_page = AgentPage(driver_browser)
         wait = WebDriverWait(driver_browser, 15)
@@ -183,7 +183,7 @@ class TestagentBuild:
 
 
 # TC_112: 에이전트 미리보기 기능 테스트
-class TestagentPreview:
+class TestAgentPreview:
     def test_agent_preview(self, driver_browser): 
 
         agent_page = AgentPage(driver_browser)
@@ -228,7 +228,7 @@ class TestagentPreview:
       
 
 # TC_113: 에이전트 공개설정 기능 테스트
-class TestagentPublicsetting:
+class TestAgentPublicSetting:
     def test_agent_publicsetting(self, driver_browser): 
 
         agent_page = AgentPage(driver_browser)
@@ -304,7 +304,7 @@ class TestagentPublicsetting:
             assert False, "❌ 테스트 실패: 나만 보기 버튼 클릭 불가."
 
 # TC_114: 에이전트 오류 메세지 테스트
-class TestagentMessage:
+class TestAgentMessage:
     def test_agent_message(self, driver_browser): 
 
         agent_page = AgentPage(driver_browser)
@@ -372,7 +372,7 @@ class TestagentMessage:
             raise e
         
 # TC_115: 에이전트 조회 기능 테스트        
-class TestagentInquiry:
+class TestAgentInquiry:
     def test_agent_inquiry(self, driver_browser): 
 
         agent_page = AgentPage(driver_browser)
@@ -449,8 +449,7 @@ class TestagentInquiry:
             assert False, "채팅 시작하기 버튼 타임아웃" 
        
 # TC_116: 에이전트 수정 기능 테스트
-class TestagentModify:
-#TC-116 : 에이전트 편집 버튼 클릭 테스트
+class TestAgentModify:
     def test_agent_modify(self, driver_browser):
         agent_page = AgentPage(driver_browser)
         wait = WebDriverWait(driver_browser, 15)
@@ -514,17 +513,11 @@ class TestagentModify:
         agent_page = AgentPage(driver_browser)
         wait = WebDriverWait(driver_browser, 15)
 
+        driver_browser.execute_script("window.scrollBy(0, 1000);")
+        print("✅ JavaScript: 1000px 아래로 스크롤 완료")
+
+#-------------------------------------------------------------------------------------------------------------
         AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[contains(., '가사로 노래찾기')]]")
-
-        body_element = driver_browser.find_element(By.TAG_NAME, 'body')
-        body_element.click()
-        
-        SCROLL_COUNT = 2 
-        for _ in range(SCROLL_COUNT):
-            body_element.send_keys(Keys.PAGE_DOWN)
-            time.sleep(0.5) # 페이지가 로드되고 스크롤 될 시간을 줍니다.
-        print(f"✅ Keys.PAGE_DOWN 키를 {SCROLL_COUNT}회 눌러 스크롤 완료")
-
         agent_card_element = wait.until(EC.visibility_of_element_located(AGENT_CARD_LOCATOR))
         actions = ActionChains(driver_browser)
         actions.move_to_element(agent_card_element).perform()
@@ -563,7 +556,7 @@ class TestagentModify:
             assert False, "❌ 테스트 실패: '저장/개시' 버튼을 못찾음"
             
 # TC_118: 에이전트 삭제 기능 테스트
-class Testagentdelete:
+class TestAgentDelete:
     def test_agent_delete(self, driver_browser): 
         agent_page = AgentPage(driver_browser)
         wait = WebDriverWait(driver_browser, 15)
@@ -575,6 +568,9 @@ class Testagentdelete:
             
         wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
 
+        driver_browser.execute_script("window.scrollBy(0, 1000);")
+        print("✅ JavaScript: 1000px 아래로 스크롤 완료")
+        
         AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[text()='가사로 노래찾기']]")
 
         agent_page = AgentPage(driver_browser)
@@ -633,7 +629,7 @@ class Testagentdelete:
             assert False, "❌ 테스트 실패: 삭제 확인 모달의 최종 '삭제' 버튼을 찾지 못함"
 
 # TC_120: 내 에이전트 기능테스트
-class Testagentmyagent:
+class TestAgentMyAgent:
     def test_agent_myagent(self, driver_browser): 
 
         agent_page = AgentPage(driver_browser)
@@ -719,7 +715,7 @@ class Testagentmyagent:
             assert False, "❌ 테스트 실패: 펜 아이콘이 클릭 되지 않음"
 
 # TC_123: 내 에이전트 삭제테스트
-class Testagentmyagentdelete:
+class TestAgentMyAgentDelete:
     def test_agent_myagent_delete(self, driver_browser): 
 
         agent_page = AgentPage(driver_browser)
