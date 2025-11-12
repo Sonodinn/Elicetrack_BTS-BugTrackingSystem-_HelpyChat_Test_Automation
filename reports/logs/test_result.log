@@ -31,3 +31,12 @@
 251111-22:04:23 | ✅ 성공 | test_agent_delete
 251111-22:04:36 | ✅ 성공 | test_agent_myagent
 251111-22:04:49 | ✅ 성공 | test_agent_myagent_delete
+251112-10:55:57 | ✅ 성공 | test_agent_search
+251112-11:11:30 | ✅ 성공 | test_agent_search
+251112-11:15:00 | ✅ 성공 | test_agent_search
+251112-11:23:07 | ✅ 성공 | test_agent_search
+251112-11:25:57 | ❌ 실패 | test_agent_search
+251112-11:46:52 | ❌ 실패 | test_agent_search
+251112-13:07:56 | ✅ 성공 | test_agent_search
+251112-13:15:15 | ❌ 실패 | test_agent_inquiry
+251112-13:23:10 | ✅ 성공 | test_agent_inquiry
