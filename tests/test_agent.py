@@ -181,7 +181,6 @@ class TestagentBuild:
 
         print("✅ 에이전트 생성 완료 및 테스트 종료")
 
-        time.sleep(5)
 
 # TC_112: 에이전트 미리보기 기능 테스트
 class TestagentPreview:
@@ -226,8 +225,7 @@ class TestagentPreview:
             
         except TimeoutException as e:
             assert False, "❌ 테스트 실패: 미리보기에 반영되지 않음"
-
-        time.sleep(5)       
+      
 
 # TC_113: 에이전트 공개설정 기능 테스트
 class TestagentPublicsetting:
@@ -296,7 +294,6 @@ class TestagentPublicsetting:
         except TimeoutException:
             assert False, "❌ 테스트 실패: 기관 내 공유 버튼 클릭 불가."
 
-        time.sleep(2)
 
         CLICK_PUBLIC_BTN_LOCATOR = (By. XPATH, "//label[.//p[text()='나만 보기']]")
 
@@ -600,7 +597,7 @@ class Testagentdelete:
         wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
 
         AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[text()='가사로 노래찾기']]")
-        
+
         agent_page = AgentPage(driver_browser)
         wait = WebDriverWait(driver_browser, 15)
         agent_card_element = wait.until(EC.visibility_of_element_located(AGENT_CARD_LOCATOR))
