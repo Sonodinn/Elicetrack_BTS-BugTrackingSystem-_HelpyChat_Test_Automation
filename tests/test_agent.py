@@ -517,18 +517,13 @@ class TestagentModify:
         print("✅ 에이전트 생성 완료 및 테스트 종료")
 
         driver_browser.back()
-        
+        wait.until(EC.url_contains("/ai-helpy-chat/agent"))
+        driver_browser.refresh()
+
         agent_page = AgentPage(driver_browser)
         wait = WebDriverWait(driver_browser, 15)
 
-        try:
-            agent_page.click_explore_agent_button()
-        except Exception as e:
-            pytest.fail("❌ 에이전트 버튼 탐색 실패")
-
-        wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
-
-        AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[text()='가사로 노래찾기']]")
+        AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[textcontains(., '가사로 노래찾기')]]")
 
         body_element = driver_browser.find_element(By.TAG_NAME, 'body')
 
