@@ -1,0 +1,13 @@
+{
+    "base_url": "https://qatrack.elice.io/ai-helpy-chat",
+    "credentials": {
+        "valid_user": {
+            "email": "srgr25@naver.com",
+            "password": "qa11223344@"
+        },
+        "invalid_user": {
+            "email": "wrong@example.com",
+            "password": "wrongpassword"
+        }
+    }
+}
