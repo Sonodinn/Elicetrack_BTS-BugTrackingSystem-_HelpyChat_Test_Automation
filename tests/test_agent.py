@@ -438,33 +438,18 @@ class TestagentInquiry:
 
         print("✅ 에이전트 생성 완료 및 테스트 종료")
 
-        driver_browser.back() 
-        print("✅ 브라우저 '뒤로가기' 실행")
-
-        wait.until(EC.url_contains("/ai-helpy-chat/agent"))
-
-        AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[contains(text(), '가사로 노래찾기')]]")
-
-        
+        CHAT_START_BUTTON_LOCATOR = (By.XPATH, "//button[text()='채팅 시작하기']")
         try:
-            agent_card_element = wait.until(
-                EC.element_to_be_clickable(AGENT_CARD_LOCATOR)
+            chat_button = wait.until(
+                EC.element_to_be_clickable(CHAT_START_BUTTON_LOCATOR)
             )
-            
-            assert agent_card_element.is_displayed()
-            print("✅ 테스트 성공: 에이전트 카드 '가사로 노래찾기' 목록에서 정상적으로 발견됨")
-            
 
-            agent_card_element.click()
-            print("✅ 에이전트 카드 클릭 성공")
-            
+            chat_button.click()
+            print("✅ '채팅 시작하기' 버튼 클릭 성공")
 
         except TimeoutException:
-            assert False, "❌ 테스트 실패: 에이전트 '가사로 노래찾기' 카드를 찾지 못했거나 상세 페이지로 이동하지 못함"
-        except Exception as e:
-            raise e
-            
-        print("🎉 모든 테스트 단계 성공적으로 완료.")
+            print(f"❌ 테스트 실패: '채팅 시작하기' 버튼을 찾지 못함.")
+            assert False, "채팅 시작하기 버튼 타임아웃" 
        
 # TC_116: 에이전트 수정 기능 테스트
 class TestagentModify:
