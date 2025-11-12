@@ -34,7 +34,6 @@ class TestPlusGoogleSearch:
         )
         assert user_msg.is_displayed(), "❌ 메시지 전송 실패"
 
-        # answer = driver_browser.find_element(By.CLASS_NAME, "items-start")
         answer = chat_page.wait_for_answer()
         assert len(answer) > 0, "❌ 구글 검색 응답 실패"
         # assert any(keyword in answer for keyword in ["하코다테", "여행", "추천"]), f"❌ 구글 검색 답변 잘못됨 : {answer[:100]}..."
