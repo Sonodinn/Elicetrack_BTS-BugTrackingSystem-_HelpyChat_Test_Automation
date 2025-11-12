@@ -14,7 +14,7 @@ from src.utils import locator
 class TestPlusPPT:
     def test_chatplus_ppt(self, driver_browser):
         chat_page = ChatPage(driver_browser)
-        wait = WebDriverWait(driver_browser, 10)
+        wait = WebDriverWait(driver_browser, 30)
 
         chat_page.chatplus_plus_btn_click()
 
@@ -26,20 +26,29 @@ class TestPlusPPT:
         wait.until(
             EC.element_to_be_clickable((locator.CHAT_TEXTAREA))
         ).send_keys("순창 고추장 소개 PPT 만들어줘")
-
         chat_page.chatplus_submit_btn_click()
-        # chat_page.test_chatplus_cancel_btn()
+
+        user_msg = wait.until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "[data-step-type='user_message']"))
+        )
+        assert user_msg.is_displayed(), "❌ 메시지 전송 실패"
+
     def test_chatplus_ppt_cancel(self, driver_browser):
         ppt_cancel = WebDriverWait(driver_browser, 10).until(
             EC.element_to_be_clickable((By.XPATH, "//button[text()='취소']"))
         )
         driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", ppt_cancel)
         ppt_cancel.click()
-        time.sleep(2)
+
+        WebDriverWait(driver_browser, 10).until(
+            EC.invisibility_of_element_located((By.XPATH, "//button[text()='취소']"))
+        )
         assert not driver_browser.find_elements(By.XPATH, "//button[text()='취소']"), "❌ 취소 버튼 클릭 실패"
 
     def test_chatplus_ppt_start(self, driver_browser):
         self.test_chatplus_ppt(driver_browser)
+        # chat_page = ChatPage(driver_browser)
+
         ppt_start_btn = WebDriverWait(driver_browser, 10).until(
             EC.element_to_be_clickable((By.XPATH, "//button[contains(text(),'생성')]"))
         )
@@ -47,6 +56,8 @@ class TestPlusPPT:
         driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", ppt_start_btn)
         ppt_start_btn.click()
 
-        time.sleep(2)  # 버튼 사라지는 시간 잠시 대기
+        WebDriverWait(driver_browser, 10).until(
+            EC.invisibility_of_element_located((By.XPATH, "//button[contains(text(), '생성')]"))
+        )
         buttons = driver_browser.find_elements(By.XPATH, "//button[contains(text(),'생성')]")
         assert len(buttons) == 0, "❌ PPT 생성 버튼 유지됨"
