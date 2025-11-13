@@ -10,3 +10,6 @@
 251113-08:48:13 | ✅ 성공 | test_edit_mode_display
 251113-08:48:24 | ✅ 성공 | test_edit_cancel
 251113-08:48:32 | ✅ 성공 | test_edit_confirm
+251113-09:07:26 | ✅ 성공 | test_sidebar_scroll
+251113-09:10:39 | ✅ 성공 | test_sidebar_scroll
+251113-09:12:18 | ✅ 성공 | test_sidebar_scroll

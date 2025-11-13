@@ -331,140 +331,6 @@ class TestHistoryList:
           
       WebDriverWait(driver_browser, 15).until(chat_deleted)
       assert chat_deleted(driver_browser), f"❌ 테스트 실패: '{title}' 세션이 삭제되지 않음 ({href})"
-"""
-class TestHistoryView:
-    # 세션 하나 열기
-    def open_first_session(self, driver_browser):
-        wait = WebDriverWait(driver_browser, 15)
-        for _ in range(3):
-            try:
-                first_session = wait.until(
-                    EC.element_to_be_clickable(
-                        (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a.MuiListItemButton-root")
-                    )
-                )
-                session_title = first_session.find_element(By.TAG_NAME, "p").text.strip()
-                driver_browser.execute_script("arguments[0].click();", first_session)
-                wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "div[role='article']")))
-                return session_title
-            except StaleElementReferenceException:
-                time.sleep(1)
-        raise Exception("첫 번째 세션 클릭 실패")
-
-    # 세션이 스크롤될 만큼 충분히 많도록 확보
-    def ensure_many_sessions(self, driver_browser, min_sessions=15):
-        wait = WebDriverWait(driver_browser, 10)
-        items = driver_browser.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
-        count = len(items)
-
-        while count < min_sessions:
-            try:
-                new_btn = wait.until(
-                    EC.element_to_be_clickable((By.XPATH, "//span[text()='새 대화']/ancestor::li"))
-                )
-                driver_browser.execute_script("arguments[0].click();", new_btn)
-                time.sleep(0.5)
-                count = len(driver_browser.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a"))
-            except Exception:
-                break
-
-    # 세션에 메시지가 스크롤될 만큼 충분히 많도록 확보
-    def ensure_long_chat(self, driver_browser, min_messages=30):
-        wait = WebDriverWait(driver_browser, 10)
-        send_box = wait.until(EC.presence_of_element_located((By.TAG_NAME, "textarea")))
-        for i in range(min_messages):
-            send_box.send_keys(f"테스트 메시지 {i+1}")
-            send_box.submit()
-            time.sleep(0.2)
-
-    # TC-061 : 채팅 히스토리 – 대화 목록 – 스크롤 동작
-    def test_sidebar_scroll(self, driver_browser):
-        wait = WebDriverWait(driver_browser, 10)
-        self.ensure_many_sessions(driver_browser)
-
-        sidebar = wait.until(
-            EC.presence_of_element_located((By.CSS_SELECTOR, "div[data-testid='virtuoso-scroller']"))
-        )
-
-        total_height = driver_browser.execute_script("return arguments[0].scrollHeight;", sidebar)
-        visible_height = driver_browser.execute_script("return arguments[0].clientHeight;", sidebar)
-
-        # 스크롤 시도 (맨 아래로)
-        driver_browser.execute_script("arguments[0].scrollTop = arguments[0].scrollHeight;", sidebar)
-        time.sleep(0.5)
-        scroll_pos = driver_browser.execute_script("return arguments[0].scrollTop;", sidebar)
-
-        # 세션이 적거나 스크롤 반응이 없으면 처리
-        if total_height <= visible_height + 5:
-            pytest.skip("세션이 적어 스크롤 불필요")
-        if scroll_pos <= 0:
-            assert False, "❌ 테스트 실패: 사이드바 스크롤이 동작하지 않음"
-
-    # TC-062 : 채팅 히스토리 – 세션 본문 – 스크롤 동작
-    def test_chat_scroll(self, driver_browser):
-        wait = WebDriverWait(driver_browser, 15)
-        self.open_first_session(driver_browser)
-        self.ensure_long_chat(driver_browser)
-
-        chat_area = wait.until(
-            EC.presence_of_element_located(
-                (By.CSS_SELECTOR, "div.flex.flex-col.flex-grow.overflow-y-auto")
-            )
-        )
-
-        total_height = driver_browser.execute_script("return arguments[0].scrollHeight;", chat_area)
-        visible_height = driver_browser.execute_script("return arguments[0].clientHeight;", chat_area)
-        initial_scroll = driver_browser.execute_script("return arguments[0].scrollTop;", chat_area)
-
-        driver_browser.execute_script("arguments[0].scrollTop = 0;", chat_area)
-        time.sleep(1)
-        new_scroll = driver_browser.execute_script("return arguments[0].scrollTop;", chat_area)
-
-        if total_height <= visible_height + 5:
-            pytest.skip("대화가 적어 스크롤 불필요")
-        if abs(initial_scroll - new_scroll) < 2:
-            assert False, "❌ 테스트 실패: 대화창 스크롤이 동작하지 않음"
-
-    # TC-063: 채팅 히스토리 – 히스토리 보기 – 세션 로드
-    def test_load_session(self, driver_browser):
-        wait = WebDriverWait(driver_browser, 15)
-        session_title = self.open_first_session(driver_browser)
-
-        chat_articles = wait.until(
-            EC.presence_of_all_elements_located((By.CSS_SELECTOR, "div[role='article']"))
-        )
-        if not chat_articles:
-            assert False, "❌ 테스트 실패: 세션 로드 후 대화 메시지가 표시되지 않음"
-
-        first_message = chat_articles[0].text.strip()
-        if not first_message:
-            assert False, f"❌ 테스트 실패: '{session_title}' 세션의 첫 메시지가 비어 있음"
-
-    # TC-064: 채팅 히스토리 – 히스토리 보기 – 이전 대화 스크롤 로드
-    def test_scroll_load_previous_messages(self, driver_browser):
-        wait = WebDriverWait(driver_browser, 15)
-        session_title = self.open_first_session(driver_browser)
-        self.ensure_long_chat(driver_browser)
-
-        chat_area = wait.until(
-            EC.presence_of_element_located(
-                (By.CSS_SELECTOR, "div.flex.flex-col.flex-grow.overflow-y-auto")
-            )
-        )
-
-        driver_browser.execute_script("arguments[0].scrollTop = 0;", chat_area)
-        time.sleep(1)
-
-        old_top_texts = [m.text for m in driver_browser.find_elements(By.CSS_SELECTOR, "div[role='article']")[:3]]
-
-        driver_browser.execute_script("arguments[0].scrollTop = 0;", chat_area)
-        time.sleep(2)
-
-        new_top_texts = [m.text for m in driver_browser.find_elements(By.CSS_SELECTOR, "div[role='article']")[:3]]
-
-        if old_top_texts == new_top_texts:
-            assert False, f"❌ 테스트 실패: '{session_title}' 세션의 이전 대화가 스크롤로 로드되지 않음"
-"""
 
 class TestHistoryView:
 
@@ -487,97 +353,67 @@ class TestHistoryView:
                 time.sleep(1)
         raise Exception("❌ 테스트 실패: 첫 번째 세션 클릭 실패")
 
+    # TC-062 : 채팅 히스토리 – 세션 본문 – 스크롤 동작
+    def test_chat_scroll(self, driver_browser):
+        wait = WebDriverWait(driver_browser, 15)
+        session_title = self.open_first_session(driver_browser)
+
+        chat_scroll = wait.until(
+            EC.presence_of_element_located(
+                (By.CSS_SELECTOR, "div.flex.flex-col.flex-grow.overflow-y-auto")
+            )
+        )
+
+        # scrollHeight가 안정될 때까지 대기
+        def content_scrollable(driver):
+            total = driver.execute_script("return arguments[0].scrollHeight;", chat_scroll)
+            visible = driver.execute_script("return arguments[0].clientHeight;", chat_scroll)
+            return total > visible + 15
+
+        try:
+            wait.until(content_scrollable)
+        except:
+            pytest.skip(f"⚠️ 테스트 스킵: '{session_title}' 세션은 메시지가 적어 스크롤 불필요")
+
+        initial = driver_browser.execute_script("return arguments[0].scrollTop;", chat_scroll)
+
+        # 스크롤 실행
+        driver_browser.execute_script("arguments[0].scrollTop = 0;", chat_scroll)
+
+        # scrollTop 변화 감지
+        def moved(driver):
+            pos = driver.execute_script("return arguments[0].scrollTop;", chat_scroll)
+            return abs(pos - initial) > 1
+
+        assert wait.until(moved), f"❌ 테스트 실패: '{session_title}' 세션에서 스크롤이 동작하지 않음"
+
     # TC-061 : 채팅 히스토리 – 대화 목록 – 스크롤 동작
     def test_sidebar_scroll(self, driver_browser):
-        # 사이드바 목록이 실제 스크롤 가능한지 확인
         wait = WebDriverWait(driver_browser, 10)
-        sidebar_scroll = wait.until(
+
+        sidebar = wait.until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "div[data-testid='virtuoso-scroller']"))
         )
 
-        total_height = driver_browser.execute_script("return arguments[0].scrollHeight;", sidebar_scroll)
-        view_height = driver_browser.execute_script("return arguments[0].clientHeight;", sidebar_scroll)
-        print(f"[목록 높이] 전체={total_height}, 뷰={view_height}")
+        # height가 안정적으로 렌더링될 때까지 대기
+        def scrollable(driver):
+            total = driver.execute_script("return arguments[0].scrollHeight;", sidebar)
+            visible = driver.execute_script("return arguments[0].clientHeight;", sidebar)
+            return total > visible + 10   # 최소 10px 차이 있어야 스크롤 의미 있음
 
-        # 스크롤 시도 (맨 아래로)
-        driver_browser.execute_script("arguments[0].scrollTop = arguments[0].scrollHeight;", sidebar_scroll)
-        time.sleep(0.5)
-        scroll_pos = driver_browser.execute_script("return arguments[0].scrollTop;", sidebar_scroll)
+        try:
+            wait.until(scrollable)
+        except:
+            pytest.skip("⚠️ 테스트 스킵: 세션이 적어 스크롤 불필요")
 
-        # 스크롤이 전혀 안 움직였으면 skip
-        if scroll_pos <= 0 or total_height <= view_height:
-            pytest.skip("⚠️ 테스트 스킵: 세션 목록이 화면 내에 모두 표시되어 스크롤 불필요")
+        # 실제 스크롤 시도
+        driver_browser.execute_script("arguments[0].scrollTop = arguments[0].scrollHeight;", sidebar)
 
-        print(f"[목록 스크롤] scrollTop={scroll_pos}")
-        assert scroll_pos > 0, "❌ 테스트 실패: 사이드바 스크롤이 동작하지 않음"
+        # 스크롤이 반영될 때까지 대기
+        def scrolled(driver):
+            pos = driver.execute_script("return arguments[0].scrollTop;", sidebar)
+            return pos > 0
 
-    # TC-062 : 채팅 히스토리 – 세션 본문 – 스크롤 동작
-    def test_chat_scroll(self, driver_browser):
-        # 세션 본문(대화창)이 스크롤 가능한지 또는 이미 최상단인지 확인
-        wait = WebDriverWait(driver_browser, 15)
-        session_title = self.open_first_session(driver_browser)
+        assert wait.until(scrolled), "❌ 테스트 실패: 사이드바 스크롤이 동작하지 않음"
 
-        chat_scroll = wait.until(
-            EC.presence_of_element_located(
-                (By.CSS_SELECTOR, "div.flex.flex-col.flex-grow.overflow-y-auto")
-            )
-        )
 
-        initial_scroll = driver_browser.execute_script("return arguments[0].scrollTop;", chat_scroll)
-        height = driver_browser.execute_script("return arguments[0].scrollHeight;", chat_scroll)
-        visible = driver_browser.execute_script("return arguments[0].clientHeight;", chat_scroll)
-        print(f"[본문 높이] 전체={height}, 뷰={visible}, 초기scrollTop={initial_scroll}")
-
-        if height <= visible + 5:
-            pytest.skip(f"'{session_title}'⚠️ 테스트 스킵: 메시지가 적어 스크롤 불필요")
-
-        driver_browser.execute_script("arguments[0].scrollTop = 0;", chat_scroll)
-        time.sleep(0.5)
-        new_scroll = driver_browser.execute_script("return arguments[0].scrollTop;", chat_scroll)
-
-        if height <= visible or abs(initial_scroll - new_scroll) < 2:
-            pytest.skip(f"'{session_title}'⚠️ 테스트 스킵: 대화가 적어 스크롤 불필요")
-        self._open_first_session(driver_browser)
-        old_text = self._get_last_message_text(driver_browser)
-        new_text = f"{old_text}_edited"
-
-        self._click_edit_button(driver_browser)
-        wait = WebDriverWait(driver_browser, 10)
-        input_box = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "textarea#edit-chat-input")))
-        input_box.send_keys(Keys.CONTROL, 'a')
-        input_box.send_keys(Keys.DELETE)
-        input_box.send_keys(new_text)
-        self._confirm_edit(driver_browser)
-
-        WebDriverWait(driver_browser, 15).until(
-            EC.text_to_be_present_in_element((By.CSS_SELECTOR, "div[role='article']:last-child"), new_text)
-        )
-        assert new_text in driver_browser.page_source, "❌ 테스트 실패: 변경된 메시지가 표시되지 않음"
-
-        driver_browser.refresh()
-        time.sleep(1)
-
-        # 세션 본문(대화창)이 스크롤 가능한지 또는 이미 최상단인지 확인
-        wait = WebDriverWait(driver_browser, 15)
-        session_title = self.open_first_session(driver_browser)
-
-        chat_scroll = wait.until(
-            EC.presence_of_element_located(
-                (By.CSS_SELECTOR, "div.flex.flex-col.flex-grow.overflow-y-auto")
-            )
-        )
-
-        initial_scroll = driver_browser.execute_script("return arguments[0].scrollTop;", chat_scroll)
-        height = driver_browser.execute_script("return arguments[0].scrollHeight;", chat_scroll)
-        visible = driver_browser.execute_script("return arguments[0].clientHeight;", chat_scroll)
-        print(f"[본문 높이] 전체={height}, 뷰={visible}, 초기scrollTop={initial_scroll}")
-
-        if height <= visible + 5:
-            pytest.skip(f"'{session_title}'⚠️ 테스트 스킵: 메시지가 적어 스크롤 불필요")
-
-        driver_browser.execute_script("arguments[0].scrollTop = 0;", chat_scroll)
-        time.sleep(0.5)
-        new_scroll = driver_browser.execute_script("return arguments[0].scrollTop;", chat_scroll)
-
-        if height <= visible or abs(initial_scroll - new_scroll) < 2:
-            pytest.skip(f"'{session_title}'⚠️ 테스트 스킵: 대화가 적어 스크롤 불필요")
