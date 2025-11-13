@@ -210,7 +210,6 @@ class TestAccountInfoSettings():
                 self.driver.switch_to.window(handle)
                 if "account" in self.driver.current_url and handle != self.original_window:
                     self.driver.close()
-                    print(f"Teardown: URL에 'account'가 포함된 창({handle})을 닫았습니다.")
             
             self.driver.switch_to.window(self.original_window)
             self.driver.find_element(By.TAG_NAME, "body").click()
@@ -566,7 +565,58 @@ class TestAccountInfoSettings():
     def test_link_microsoft_app(self):
         self.account_tabs_set()
         self._click_and_verify_popup("마이크로소프트")
-        
+    
+    def switch_to_new_tab_and_verify(self, original_window_handles, expected_url_part, error_msg):
+        self.wait.until(EC.new_window_is_opened(original_window_handles))
+
+        all_handles = self.driver.window_handles
+        new_tab = [h for h in all_handles if h not in original_window_handles][0]
+        self.driver.switch_to.window(new_tab)
+        try:
+            assert expected_url_part in self.driver.current_url, error_msg
+            
+        finally:
+            self.driver.close()
+            self.driver.switch_to.window(original_window_handles[0])
+            self.wait.until(EC.number_of_windows_to_be(len(original_window_handles)))
+    
+    # TC-050
+    def test_org_qa_page_open(self):
+        self.account_tabs_set()
+        original_window_handles = self.driver.window_handles
+        try:
+            self.wait.until(EC.presence_of_element_located(locator.ACCOUNT_ORG_BTN)).click()
+            self.wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "a[href*='qaproject']"))).click()
+            self.switch_to_new_tab_and_verify(
+                original_window_handles,
+                "qaproject",
+                "테스트 실패: 사이트 정보가 다릅니다."
+            )
+        except Exception as e:
+            print(f"테스트 실패: 오류 발생{e}")
+            raise e
+    
+    # TC-053
+    def test_org_help_center_page_open(self):
+        self.account_tabs_set()
+        original_window_handles = self.driver.window_handles
+        try:
+            self.wait.until(EC.presence_of_element_located(locator.ACCOUNT_ORG_BTN)).click()
+            self.wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "a[href*='helpcenter']"))).click()
+            self.switch_to_new_tab_and_verify(
+                original_window_handles,
+                "helpcenter",
+                "테스트 실패: 사이트 정보가 다릅니다."
+            )
+        except Exception as e:
+            print(f"테스트 실패: 오류 발생{e}")
+            raise e
+    
+    def test_org_authority_check(self):
+        self.account_tabs_set()
+        self.wait.until(EC.presence_of_element_located(locator.ACCOUNT_ORG_BTN)).click()
+
+
         
         
     
