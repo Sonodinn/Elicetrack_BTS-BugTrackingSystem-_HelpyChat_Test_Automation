@@ -37,52 +37,36 @@ class TestLoginPageCheck:
         
     def test_create_account_with_kakao_page(self):
         main_window_handle = self.driver.current_window_handle
-        new_tab = None # 새로 열린 팝업 창의 핸들을 저장할 변수
+        new_tab = None
 
         try:
-            # 1. 회원가입 링크 클릭 및 URL 확인
+
             e1 = self.wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "a[href*='accounts/signup']"))).click()
             self.wait.until(EC.url_contains("signup"))
-            
-            # Kakao 버튼 클릭 전, 현재 열려있는 창 핸들 목록을 저장합니다.
+        
             initial_handles = self.driver.window_handles 
 
-            # 2. 카카오 버튼 클릭 (팝업 창 생성 유발)
             e2 = self.wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "button[aria-label='Kakao']"))).click()
 
-            # 3. 새 창이 열릴 때까지 기다립니다.
             self.wait.until(EC.new_window_is_opened(initial_handles))
-            
-            # 4. 새로 열린 창 핸들을 찾습니다.
+
             all_handles = self.driver.window_handles
-            
-            # 메인 핸들 목록에 없던 핸들을 찾습니다. (팝업 창 핸들)
-            # ⚠️ [0] 인덱스 접근 시 리스트가 비어있을 수 있으므로 예외 처리가 필요합니다.
+    
             new_handles = [h for h in all_handles if h not in initial_handles]
             
             if new_handles:
                 new_tab = new_handles[0]
-                # 5. 팝업 창으로 포커스를 전환합니다.
                 self.driver.switch_to.window(new_tab)
-                
-                # 6. 연동 페이지 URL 확인 (팝업 창에서 실행)
-                # 팝업 창으로 전환이 성공했다면 이 assert가 실행됩니다.
                 assert "kakao" in self.driver.current_url, "❌테스트 실패: 연동 페이지를 불러오지 못했습니다."
             else:
                 pytest.fail("❌테스트 실패: 카카오 팝업 창 핸들을 찾지 못했습니다.")
 
         except Exception as e:
-            # 7. try 블록 내에서 어떤 예외가 발생하더라도 테스트 실패로 처리
             pytest.fail(f"❌테스트 실패: 오류발생 {e}")
 
         finally:
-            # 8. 어떤 경우에도 팝업 창을 닫고 메인 창으로 돌아옵니다.
-            
-            # 팝업 창 핸들을 얻었고, 현재 포커스가 팝업 창일 경우 팝업을 닫습니다.
             if new_tab and self.driver.current_window_handle == new_tab:
                 self.driver.close()
-                
-            # 메인 창으로 포커스를 복귀합니다. (이 과정은 항상 안전하게 실행되어야 합니다.)
             self.driver.switch_to.window(main_window_handle)
 
     def test_create_account_with_email_page(self):
@@ -274,7 +258,6 @@ class TestAccountInfoSettings():
         self.account_tabs_set()
         
         self.wait.until(EC.presence_of_element_located(locator.ACCOUNT_ORG_BTN)).click()
-        time.sleep(2)
         EXPECTED_LIST = [
             "내 기관",
             "헬프 센터",
@@ -294,7 +277,6 @@ class TestAccountInfoSettings():
     # TC-024
     def test_verify_all_basic_info_texts(self):
         self.account_tabs_set()
-        # 1. 기대하는 모든 필수 텍스트 정의
         EXPECTED_BASIC_INFO = [
             "기본 정보", 
             "이름",
@@ -328,11 +310,9 @@ class TestAccountInfoSettings():
             self.driver.find_element(By.TAG_NAME, "body").click()
     
     def clear_and_type(self, element, text):
-        key = Keys.COMMAND if platform.system() == "Darwin" else Keys.CONTROL
 
         element.click()
-        element.send_keys(key, "a")
-        element.send_keys(Keys.BACKSPACE)
+        element.send_keys(Keys.BACKSPACE) *3
         element.send_keys(text)
         
     # TC-025
