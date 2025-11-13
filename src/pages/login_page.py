@@ -7,8 +7,6 @@ class LoginPage:
     admin_pw = "team1elice!@"
     admin_email2 = "team1a@elice.com"
     admin_pw2 = "team1aelice!@"
-    personal_id = "srgr25@naver.com"
-    personal_pw = "qa11223344@"
     
     def __init__(self, driver, url='https://qaproject.elice.io/ai-helpy-chat'):
         self.driver = driver
