@@ -28,7 +28,7 @@ class TestHistoryView:
                 time.sleep(1)
         raise Exception("❌ 테스트 실패: 새 대화 버튼 클릭 실패")
 
-    # TC-054: 채팅 히스토리 – 새 채팅 시작 – 세션 생성
+    # TC-054: 채팅 히스토리 – 새 대화 – 세션 생성
     def test_create_chat(self, driver_browser):
         msg = "test 1"
         chat_input = self.open_new_chat(driver_browser)

@@ -460,86 +460,61 @@ class TestAgentModify:
             pytest.fail("❌ 에이전트 버튼 탐색 실패")
         wait.until(EC.url_contains("/ai-helpy-chat/agent"))
 
-        BUILD_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent/builder"]')
+        ALL_SCROLL_CONTAINERS_LOCATOR = (By.CSS_SELECTOR, 'div[data-testid="virtuoso-scroller"]') 
+        RIGHT_CONTENT_CONTAINER = (By.CSS_SELECTOR, 'div.MuiContainer-root.MuiContainer-maxWidthLg')
+        
         try:
-            buildButton = wait.until(EC.element_to_be_clickable(BUILD_LOCATOR))
-            buildButton.click()
-            print("✅ 만들기 버튼 클릭 완료")
-        except TimeoutException as e:
-            assert False, "❌ 테스트 실패: 만들기 버튼을 찾지 못함"
-
-        # 이름 (name) 입력
-        NAME_LOCATOR = (By.NAME, "name")
-        username_field = wait.until(EC.presence_of_element_located(NAME_LOCATOR))
-        username_field.send_keys("가사로 노래찾기")
-        print("✅ 이름 입력 완료: '가사로 노래찾기'")
-
-        # 설명 (description) 입력
-        DESCRIPTION_LOCATOR = (By.CSS_SELECTOR, 'input[name="description"]')
-        description_field = wait.until(EC.presence_of_element_located(DESCRIPTION_LOCATOR))
-        description_field.send_keys("가사를 입력하면 해당 노래를 찾아주는 에이전트입니다.")
-        print("✅ 설명 입력 완료")
-
-        # 시스템 프롬프트 입력
-        SYSTEM_PROMPT_LOCATOR = (By.CSS_SELECTOR, 'textarea[name="systemPrompt"]')
-        systemPrompt_field = wait.until(EC.presence_of_element_located(SYSTEM_PROMPT_LOCATOR))
-        systemPrompt_field.send_keys("가사를 입력하면 제목-가수이름을 출력, 정확하지 않은 가사여도 90% 비슷한 노래 가사를 찾아서 출력함")
-        print("✅ 규칙(System Prompt) 입력 완료")
-
-        # 시작 대화 입력
-        CONVERSATION_LOCATOR = (By.CSS_SELECTOR, 'input[name="conversationStarters.0.value"]')
-        startConversation_field = wait.until(EC.presence_of_element_located(CONVERSATION_LOCATOR))
-        startConversation_field.send_keys("가사를 입력하세요")
-        print("✅ 시작 대화 입력 완료")
-      
-        MAKE_BTN_LOCATOR = (By.CSS_SELECTOR, "button.MuiButton-containedPrimary")
-        try:
-            make_btn = wait.until(EC.element_to_be_clickable(MAKE_BTN_LOCATOR))
-            make_btn.click()
-            print("✅ '만들기' 버튼 클릭 완료")
+            WebDriverWait(driver_browser, 10).until(
+                EC.presence_of_element_located(RIGHT_CONTENT_CONTAINER)
+            )
+            print("✅ 오른쪽 콘텐츠 메인 텍스트 로딩 확인.")
         except TimeoutException:
-            assert False, "❌ 테스트 실패: 만들기 버튼을 찾지 못함"
-
-        SAVE_BTN_LOCATOR = (By.CSS_SELECTOR, 'button[form="publish-setting-form"]')
-        try:
-            save_btn = wait.until(EC.element_to_be_clickable(SAVE_BTN_LOCATOR))
-            save_btn.click()
-            print("✅ 최종 '저장/게시' 버튼 클릭 완료")
-        except TimeoutException:
-            assert False, "❌ 테스트 실패: 최종 저장 버튼을 찾지 못함"
-        print("✅ 에이전트 생성 완료 및 테스트 종료")
-
-        driver_browser.back()       
-        agent_page = AgentPage(driver_browser)
-        wait = WebDriverWait(driver_browser, 15)
-
-        SCROLL_CONTAINER_LOCATOR = (By.CSS_SELECTOR, '.MuiGrid-container.virtuoso-grid-list')
-        wait = WebDriverWait(driver_browser, 10)
+            pytest.fail("❌ 오른쪽 콘텐츠 메인 텍스트(로더)를 30초 내에 찾지 못했습니다.")
 
         try:
-            # 1. 스크롤 컨테이너 요소를 찾습니다.
-            scroll_container_element = wait.until(
-                EC.presence_of_element_located(SCROLL_CONTAINER_LOCATOR)
+            scroll_elements = wait.until(
+                EC.presence_of_all_elements_located(ALL_SCROLL_CONTAINERS_LOCATOR)
             )
             
-            # 2. JavaScript를 사용하여 컨테이너를 중간 위치로 스크롤합니다.
-            # scrollHeight / 2 는 컨테이너의 전체 높이의 절반을 의미합니다.
-            driver_browser.execute_script(
-                """
-                var container = arguments[0];
-                container.scrollTop = container.scrollHeight / 2;
-                """,
-                scroll_container_element # 첫 번째 인자 (arguments[0])로 컨테이너를 전달
-            )
+            if len(scroll_elements) > 1:
+                scroll_container_element = scroll_elements[1] 
+                print("✅ 확인된 인덱스(1)를 사용하여 오른쪽 스크롤 요소를 선택했습니다.")
+            else:
+                pytest.fail(f"❌ 스크롤 컨테이너 요소가 2개 이상이 아닙니다. 현재 개수: {len(scroll_elements)}개")
             
-            print("✅ 스크롤 컨테이너를 중간 위치로 스크롤 완료")
+            driver_browser.execute_script("arguments[0].focus();", scroll_container_element)
+            
+            last_height = -1 
+            scroll_count = 0
 
+            print("🔎 무한 스크롤을 시작합니다.")
+            
+            while True:
+                current_height = driver_browser.execute_script(
+                    "return arguments[0].scrollHeight", 
+                    scroll_container_element
+                )
+                
+                if current_height == last_height:
+                    print(f"✅ 스크롤 끝에 도달했습니다. 총 {scroll_count}회 스크롤했습니다.")
+                    break
+                    
+                driver_browser.execute_script(
+                    "arguments[0].scrollTop = arguments[0].scrollHeight", 
+                    scroll_container_element
+                )
+                
+                time.sleep(1.5) 
+                
+                last_height = current_height
+                scroll_count += 1
+                
         except TimeoutException:
-            pytest.fail("❌ 스크롤 컨테이너를 찾지 못하여 스크롤 실패.")
-        print("✅ 스크롤 후 새로운 요소가 화면에 나타났음을 확인했습니다. 스크롤 성공!")
+            pytest.fail("❌ 스크롤 컨테이너를 찾지 못하여 스크롤 실패. (타임아웃)")
+        except Exception as e:
+            pytest.fail(f"❌ 스크롤 중 예상치 못한 예외 발생: {e}")
        
-#-------------------------------------------------------------------------------------------------------------
-        AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[contains(., '가사로 노래찾기')]]")
+        AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[text()='가사로 노래찾기']]")
         agent_card_element = wait.until(EC.visibility_of_element_located(AGENT_CARD_LOCATOR))
         actions = ActionChains(driver_browser)
         actions.move_to_element(agent_card_element).perform()
@@ -590,30 +565,59 @@ class TestAgentDelete:
             
         wait.until(EC.url_contains("/ai-helpy-chat/agent")) 
 
-        SCROLL_CONTAINER_LOCATOR = (By.CSS_SELECTOR, '.MuiGrid-container.virtuoso-grid-list')
-        wait = WebDriverWait(driver_browser, 10)
+        ALL_SCROLL_CONTAINERS_LOCATOR = (By.CSS_SELECTOR, 'div[data-testid="virtuoso-scroller"]') 
+        RIGHT_CONTENT_CONTAINER = (By.CSS_SELECTOR, 'div.MuiContainer-root.MuiContainer-maxWidthLg')
+        
+        try:
+            WebDriverWait(driver_browser, 10).until(
+                EC.presence_of_element_located(RIGHT_CONTENT_CONTAINER)
+            )
+            print("✅ 오른쪽 콘텐츠 메인 텍스트 로딩 확인.")
+        except TimeoutException:
+            pytest.fail("❌ 오른쪽 콘텐츠 메인 텍스트(로더)를 30초 내에 찾지 못했습니다.")
 
         try:
-            # 1. 스크롤 컨테이너 요소를 찾습니다.
-            scroll_container_element = wait.until(
-                EC.presence_of_element_located(SCROLL_CONTAINER_LOCATOR)
+            scroll_elements = wait.until(
+                EC.presence_of_all_elements_located(ALL_SCROLL_CONTAINERS_LOCATOR)
             )
             
-            # 2. JavaScript를 사용하여 컨테이너를 중간 위치로 스크롤합니다.
-            # scrollHeight / 2 는 컨테이너의 전체 높이의 절반을 의미합니다.
-            driver_browser.execute_script(
-                """
-                var container = arguments[0];
-                container.scrollTop = container.scrollHeight / 2;
-                """,
-                scroll_container_element # 첫 번째 인자 (arguments[0])로 컨테이너를 전달
-            )
+            if len(scroll_elements) > 1:
+                scroll_container_element = scroll_elements[1] 
+                print("✅ 확인된 인덱스(1)를 사용하여 오른쪽 스크롤 요소를 선택했습니다.")
+            else:
+                pytest.fail(f"❌ 스크롤 컨테이너 요소가 2개 이상이 아닙니다. 현재 개수: {len(scroll_elements)}개")
             
-            print("✅ 스크롤 컨테이너를 중간 위치로 스크롤 완료")
+            driver_browser.execute_script("arguments[0].focus();", scroll_container_element)
+            
+            last_height = -1 
+            scroll_count = 0
 
+            print("🔎 무한 스크롤을 시작합니다.")
+            
+            while True:
+                current_height = driver_browser.execute_script(
+                    "return arguments[0].scrollHeight", 
+                    scroll_container_element
+                )
+                
+                if current_height == last_height:
+                    print(f"✅ 스크롤 끝에 도달했습니다. 총 {scroll_count}회 스크롤했습니다.")
+                    break
+                    
+                driver_browser.execute_script(
+                    "arguments[0].scrollTop = arguments[0].scrollHeight", 
+                    scroll_container_element
+                )
+                
+                time.sleep(1.5) 
+                
+                last_height = current_height
+                scroll_count += 1
+                
         except TimeoutException:
-            pytest.fail("❌ 스크롤 컨테이너를 찾지 못하여 스크롤 실패.")
-        print("✅ 스크롤 후 새로운 요소가 화면에 나타났음을 확인했습니다. 스크롤 성공!")
+            pytest.fail("❌ 스크롤 컨테이너를 찾지 못하여 스크롤 실패. (타임아웃)")
+        except Exception as e:
+            pytest.fail(f"❌ 스크롤 중 예상치 못한 예외 발생: {e}")
         
         AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[text()='가사로 노래찾기']]")
 
@@ -650,7 +654,6 @@ class TestAgentDelete:
         wait.until(EC.invisibility_of_element_located(CANCEL_BUTTON_LOCATOR))
         print("✅ 테스트 성공: 삭제 모달이 사라져 취소가 성공적으로 완료")
         
-        time.sleep(1)
 
 #TC-119 : 에이전트 삭제 완료 테스트
 

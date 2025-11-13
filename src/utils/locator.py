@@ -42,10 +42,11 @@ LANGUAGES_TH = (By.XPATH, "//p[text()='ไทย (ไทย)']")
 # 고객 센터
 CS_CONTAINER = (By.ID, "ch-plugin-script-iframe")
 CS_BTN = (By.XPATH, "//p[text()='고객 센터']")
-CS_X_BTN = (By.CSS_SELECTOR, "[data-ch-testid='launcher']")
-CS_CARD = (By.CSS_SELECTOR, "[class*='HomeCard']")
-
-# 로그인
+CS_X_BTN = (By.CSS_SELECTOR, "div[data-ch-testid='minimize-button']")
+CS_CARD = (By.CSS_SELECTOR, "a[class*='Homestyled_']")
+CS_CHAT_BTN = (By.CSS_SELECTOR, "a[data-ch-testid='new-chat-button']")
+CS_HEADER = (By.CSS_SELECTOR, "[class*='HomeHeaderstyled_']")
+CS_MESSAGE_FORM = (By.ID, "message_input")
 LOGOUT_BTN = (By.XPATH, "//p[text()='로그아웃']")
 LOGIN_LOGO_IMG = (By.XPATH, "//img[@alt='header_logo']")
 LOGIN_EMAIL_FORM = (By.NAME, "loginID")
@@ -53,10 +54,10 @@ LOGIN_PW_FORM = (By.NAME, "password")
 LOGIN_BTN = (By.ID, ":r3:")
 LOGIN_KAKAO = (By.XPATH, "//tagname[aria-label@='kakao']")
 LOGIN_SHOW_MORE = (By.XPATH, "//p[text()='Show more']")
-ACCOUNT_SIGNUP_BTN = (By.CSS_SELECTOR, "a[href*='/accounts/signup?']")
-
-# 채팅 입력
-CHAT_TEXTAREA = (By.CSS_SELECTOR, "#message-composer textarea") # 새 대화 메시지 입력 영역 # (By.CSS_SELECTOR, 'textarea[placeholder="메시지를 입력하세요..." ]')
+ACCOUNT_SIGNUP_BTN = (By.CSS_SELECTOR, "a[href*='/accounts/signup']")
+SIGNUP_KAKAO_BTN = (By.CSS_SELECTOR, "button[aria-label='Kakao']")
+SIGNUP_EMAIL_BTN = (By.XPATH, "//button[text()='Create account with email']")
+CHAT_TEXTAREA = (By.CSS_SELECTOR, 'textarea[placeholder="메시지를 입력하세요..." ]') #새 대화 메시지 입력 영역
 CHAT_SEND_BTN = (By.ID, "chat-submit") # 새 대화 메시지 전송 버튼
 HIDDEN_X_BTN = (By.CSS_SELECTOR, "[data-testid='xmarkIcon']") # 채팅 고급기능 취소 버튼
 

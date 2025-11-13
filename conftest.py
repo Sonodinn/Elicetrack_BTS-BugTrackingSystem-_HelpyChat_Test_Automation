@@ -8,6 +8,7 @@ from datetime import datetime
 from selenium import webdriver
 from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
+from src.pages.chat_plus_page import ChatPage
 from src.utils import locator
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -28,7 +29,7 @@ def browser():
 
     yield driver
 
-    # time.sleep(5)
+    # time.sleep(3)
 
     driver.quit()
 
@@ -91,5 +92,9 @@ def pytest_runtest_makereport(item, call):
             print(f"[로그 저장] {log_line.strip()}")
         except Exception as e:
             print(f"로그 파일 저장 실패: {e}")
+
+@pytest.fixture
+def chat_page(driver_browser):
+    return ChatPage(driver_browser)
 
 
