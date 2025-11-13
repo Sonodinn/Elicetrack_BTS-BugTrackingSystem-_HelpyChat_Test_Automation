@@ -3,25 +3,43 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.remote.webdriver import WebDriver
 
+# 기본 UI
 HOME_TEXT = (By.CSS_SELECTOR, "[class*='leading-7']")
-PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']")
-NEWCHAT_BTN = (By.XPATH, "//span[text()='새 대화']")
-SEARCH_BTN = (By.XPATH, "//span[text()='검색']")
+PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']") # 새 대화 + 버튼
+NEWCHAT_BTN = (By.CSS_SELECTOR, "svg[data-icon='pen-to-square']") # (By.XPATH, "//span[text()='새 대화']")
+SEARCH_BTN = (By.CSS_SELECTOR, "svg[data-icon='magnifying-glass']") # (By.XPATH, "//span[text()='검색']")
+
+MENU_COLLAPSE = (By.CSS_SELECTOR, "[data-testid='arrow-left-to-lineIcon']") # 메뉴 접기 버튼
 AGENT_BTN = (By.XPATH, "//span[text()='Agent Explorer']")
 OPTION_BTN = (By.CSS_SELECTOR, "[data-testid='gearIcon']")
 BARS_BTN = (By.CSS_SELECTOR, "[data-testid='barsIcon']")
 PROFILE_BTN = (By.CSS_SELECTOR, "[class*='MuiAvatar']")
+
+# 계정
 ACCOUNT_MGMT = (By.CSS_SELECTOR ,"a[href*='accounts']")
+ACCOUNT_INFO_BTN = (By.CSS_SELECTOR, 'a[href*="/members/account"]')
+ACCOUNT_ORG_BTN = (By.XPATH, "//a[text()='내 기관']")
+
+ALL_INFO_EDIT_BUTTONS = (By.XPATH, "//table//button[./svg[@data-testid='EditOutlinedIcon']]")
+# NAME_EDIT_BTN = (By.XPATH, "//td[text()='이름']/following-sibling::td//button")
+# EMAIL_EDIT_BTN = (By.XPATH, "//td[text()='이메일']/following-sibling::td//button")
+# PASSWORD_EDIT_BTN = (By.XPATH, "//td[text()='비밀번호']/following-sibling::td//button")
+
+# 크레딧
 CREDIT_LINK = (By.CSS_SELECTOR, "a[href*='credit']")
 CREDIT_BTN_KR = (By.XPATH, "//a[contains(., '크레딧')]")
 CREDIT_BTN_ENG = (By.XPATH, "//a[contains(., 'Credit')]")
 CREDIT_BTN_JP = (By.XPATH, "//a[contains(., 'クレジット')]")
 CREDIT_BTN_TH = (By.XPATH, "//a[contains(., 'เครดิต')]")
-LANGUAGES_BTN = (By.CSS_SELECTOR, "[data-menu-id='locale_setting']")
+
+# 언어
+LANGUAGES_BTN = (By.CSS_SELECTOR, "[data-menu-id='locale_setting']") # LANGUAGES_BTN = (By.XPATH, "//span[text()='언어 설정']")
 LANGUAGES_KR = (By.XPATH, "//p[text()='한국어(대한민국)']")
 LANGUAGES_ENG = (By.XPATH, "//p[text()='American English']")
 LANGUAGES_JP = (By.XPATH, "//p[text()='日本語 (日本)']")
 LANGUAGES_TH = (By.XPATH, "//p[text()='ไทย (ไทย)']")
+
+# 고객 센터
 CS_CONTAINER = (By.ID, "ch-plugin-script-iframe")
 CS_BTN = (By.XPATH, "//p[text()='고객 센터']")
 CS_X_BTN = (By.CSS_SELECTOR, "div[data-ch-testid='minimize-button']")
@@ -30,12 +48,6 @@ CS_CHAT_BTN = (By.CSS_SELECTOR, "a[data-ch-testid='new-chat-button']")
 CS_HEADER = (By.CSS_SELECTOR, "[class*='HomeHeaderstyled_']")
 CS_MESSAGE_FORM = (By.ID, "message_input")
 LOGOUT_BTN = (By.XPATH, "//p[text()='로그아웃']")
-ACCOUNT_INFO_BTN = (By.CSS_SELECTOR, 'a[href*="/members/account"]')
-ACCOUNT_ORG_BTN = (By.XPATH, "//a[text()='내 기관']")
-ALL_INFO_EDIT_BUTTONS = (By.XPATH, "//table//button[./svg[@data-testid='EditOutlinedIcon']]")
-# NAME_EDIT_BTN = (By.XPATH, "//td[text()='이름']/following-sibling::td//button")
-# EMAIL_EDIT_BTN = (By.XPATH, "//td[text()='이메일']/following-sibling::td//button")
-# PASSWORD_EDIT_BTN = (By.XPATH, "//td[text()='비밀번호']/following-sibling::td//button")
 LOGIN_LOGO_IMG = (By.XPATH, "//img[@alt='header_logo']")
 LOGIN_EMAIL_FORM = (By.NAME, "loginID")
 LOGIN_PW_FORM = (By.NAME, "password")
@@ -48,3 +60,11 @@ SIGNUP_EMAIL_BTN = (By.XPATH, "//button[text()='Create account with email']")
 CHAT_TEXTAREA = (By.CSS_SELECTOR, 'textarea[placeholder="메시지를 입력하세요..." ]') #새 대화 메시지 입력 영역
 CHAT_SEND_BTN = (By.ID, "chat-submit") # 새 대화 메시지 전송 버튼
 HIDDEN_X_BTN = (By.CSS_SELECTOR, "[data-testid='xmarkIcon']") # 채팅 고급기능 취소 버튼
+
+# 히스토리
+HISTORY_LIST = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list']") # 히스토리 리스트 루트
+HISTORY_ITEM = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a") # 히스토리 아이템
+HISTORY_ITEM_TITLE = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a p") # 히스토리 아이템 타이틀
+
+# 검색창
+SEARCH_INPUT = (By.CSS_SELECTOR, "input[placeholder='대화 검색...']")
