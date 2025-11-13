@@ -53,22 +53,31 @@ class TestPlusFileUpload:
         base_dir = os.path.dirname(__file__)
         file_name = "test_upload_file.txt"
         file_path = os.path.abspath(os.path.join(base_dir, "../src/resource", file_name))
-        print(file_path)
-
         assert os.path.exists(file_path), f"❌ 파일이 존재하지 않습니다: {file_path}"
 
         wait = WebDriverWait(driver_browser, 15)
 
         # 1) input[type=file] 찾기 (attachments 내부 또는 전역에서 찾음)
         # 먼저 attachments 내부의 input을 시도하고, 없으면 전체 문서에서 input[type='file'] 탐색
-        try:
-            file_input = wait.until(
-                EC.presence_of_element_located((By.CSS_SELECTOR, "#attachments input[type='file']"))
-                )
-        except Exception:
-            file_input = wait.until(
-                EC.presence_of_element_located((By.CSS_SELECTOR, "input[type='file']"))
-                )
+        selectors = [
+            "#attachments input[type='file']",
+            "input[type='file']"
+        ]
+        file_input = None
+        for sel in selectors:
+            try:
+                file_input = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, sel)))
+                break
+            except Exception:
+                continue
+        # try:
+        #     file_input = wait.until(
+        #         EC.presence_of_element_located((By.CSS_SELECTOR, "#attachments input[type='file']"))
+        #         )
+        # except Exception:
+        #     file_input = wait.until(
+        #         EC.presence_of_element_located((By.CSS_SELECTOR, "input[type='file']"))
+        #         )
 
         # 2) 숨겨져 있으면 노출 (일부 환경에서 숨김 상태이면 send_keys 실패)
         try:
@@ -86,7 +95,7 @@ class TestPlusFileUpload:
 
         # 4) attachments 영역에 업로드된 항목(파일명)이 나타날 때까지 대기
         uploaded_item_selector = "#attachments .relative span.truncate"
-        WebDriverWait(driver_browser, 10).until(
+        wait.until(
             EC.text_to_be_present_in_element((By.CSS_SELECTOR, uploaded_item_selector), file_name)
         )
 
@@ -95,7 +104,7 @@ class TestPlusFileUpload:
         uploaded_text = uploaded_el.text.strip()
         assert file_name in uploaded_text, f"❌ 화면에 업로드된 파일명 없음 (text='{uploaded_text}')"
 
-        WebDriverWait(driver_browser, 10).until(
+        wait.until(
             EC.element_to_be_clickable((locator.CHAT_TEXTAREA))
         ).send_keys("해당 파일 확인 후 한글로 답변 줘")
 

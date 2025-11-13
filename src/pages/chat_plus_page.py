@@ -34,7 +34,6 @@ class ChatPage:
         )
         textarea.send_keys(text)
         self.chatplus_submit_btn_click()
-        
 
     # 선택된 메뉴 X 버튼 눌러 취소 동작
     def chatplus_x_btn_click(self):
@@ -44,6 +43,7 @@ class ChatPage:
         ActionChains(self.driver).move_to_element(plusHoverBtn).perform()
         self.wait.until(EC.element_to_be_clickable(locator.HIDDEN_X_BTN)).click()
 
+    # 답변 수신 대기
     def wait_for_answer(self, min_length=10, timeout=30):
         end_time = time.time() + timeout
         while time.time() < end_time:
