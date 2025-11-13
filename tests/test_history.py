@@ -135,7 +135,7 @@ class TestHistorySearch:
             "❌ 테스트 실패: '대화 내역이 없습니다' 문구가 표시되지 않음"
         search_box.send_keys(Keys.ESCAPE)
 
-class TestHistoryList:
+class TestHistoryMenu:
 
   def open_first_menu(self, driver_browser):
     # 히스토리 목록의 첫 번째 세션 메뉴 열기 (Stale 방어 포함
@@ -216,7 +216,6 @@ class TestHistoryList:
           if i.text.strip()
       ]
       assert title in titles, f"❌ 테스트 실패: '{title}' 세션 이름이 잘못 변경됨 (취소 동작 실패)"
-      print(f"❌ 테스트 실패: '{title}' 세션 이름 변경 취소됨")
 
   # TC-061: 채팅 히스토리 - 대화 목록 - 세션 이름 변경
   def test_rename_chat(self, driver_browser):
@@ -259,7 +258,6 @@ class TestHistoryList:
               return False
 
       WebDriverWait(driver_browser, 15).until(renamed)
-      print(f"❌ 테스트 실패: '{title}' → '{new_name}' 세션 이름 변경됨")
 
 # TC-060: 채팅 히스토리 - 대화 목록 - 세션 삭제 취소
   def test_cancel_delete_chat(self, driver_browser):
@@ -332,7 +330,7 @@ class TestHistoryList:
       WebDriverWait(driver_browser, 15).until(chat_deleted)
       assert chat_deleted(driver_browser), f"❌ 테스트 실패: '{title}' 세션이 삭제되지 않음 ({href})"
 
-class TestHistoryView:
+class TestHistoryScroll:
 
     def open_first_session(self, driver_browser):
         # 사이드바 첫 세션 클릭 후 본문 로드
