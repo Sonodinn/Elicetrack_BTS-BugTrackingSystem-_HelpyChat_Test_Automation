@@ -34,6 +34,7 @@ class ChatPage:
         )
         textarea.send_keys(text)
         self.chatplus_submit_btn_click()
+        
 
     # 선택된 메뉴 X 버튼 눌러 취소 동작
     def chatplus_x_btn_click(self):
