@@ -9,7 +9,7 @@ from selenium.webdriver.common.keys import Keys
 from pathlib import Path
 from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
-from src.pages.chat_page import ChatPage
+from src.pages.chat_plus_page import ChatPage
 from src.utils import locator
 # 테스트페이지: https://qaproject.elice.io/ai-helpy-chat
 
@@ -47,79 +47,52 @@ class TestPlusMenuCancel:
         #     chat_page.chatplus_plus_btn_click()
 
 # TC-081 ~ TC-084
+@pytest.mark.parametrize("file_name, should_error",
+    [
+        ("test_zip.zip", True),
+        ("test_upload_file.txt", False)
+    ]
+)
 class TestPlusFileUpload:
-    def test_chatplus_upload(self, chat_page, driver_browser):
-        # 파일 경로 준비
+
+    def test_chatplus_upload(self, chat_page, driver_browser, file_name, should_error):
+
         base_dir = os.path.dirname(__file__)
-        file_name = "test_upload_file.txt"
         file_path = os.path.abspath(os.path.join(base_dir, "../src/resource", file_name))
-        assert os.path.exists(file_path), f"❌ 파일이 존재하지 않습니다: {file_path}"
+        assert os.path.exists(file_path), f"❌ 파일 없음: {file_path}"
 
-        wait = WebDriverWait(driver_browser, 15)
+        # input 찾기
+        file_input = chat_page.get_visible_file_input()
+        assert file_input is not None, "❌ 파일 input 요소를 찾지 못했습니다."
 
-        # 1) input[type=file] 찾기 (attachments 내부 또는 전역에서 찾음)
-        # 먼저 attachments 내부의 input을 시도하고, 없으면 전체 문서에서 input[type='file'] 탐색
-        selectors = [
-            "#attachments input[type='file']",
-            "input[type='file']"
-        ]
-        file_input = None
-        for sel in selectors:
-            try:
-                file_input = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, sel)))
-                break
-            except Exception:
-                continue
-        # try:
-        #     file_input = wait.until(
-        #         EC.presence_of_element_located((By.CSS_SELECTOR, "#attachments input[type='file']"))
-        #         )
-        # except Exception:
-        #     file_input = wait.until(
-        #         EC.presence_of_element_located((By.CSS_SELECTOR, "input[type='file']"))
-        #         )
-
-        # 2) 숨겨져 있으면 노출 (일부 환경에서 숨김 상태이면 send_keys 실패)
-        try:
-            if not file_input.is_displayed():
-                driver_browser.execute_script(
-                    "arguments[0].style.display='block'; arguments[0].style.visibility='visible'; arguments[0].style.opacity=1;",
-                    file_input
-                )
-        except Exception:
-            pass
-
-        # 3) 파일 경로 전송 (이 동작이 시스템 파일 다이얼로그에서 파일 선택 후 '열기'를 누르는 것과 동일한 결과)
+        # 파일 업로드
         file_input.send_keys(file_path)
-        time.sleep(1)
+        time.sleep(0.5)
 
-        # 4) attachments 영역에 업로드된 항목(파일명)이 나타날 때까지 대기
-        uploaded_item_selector = "#attachments .relative span.truncate"
-        wait.until(
-            EC.text_to_be_present_in_element((By.CSS_SELECTOR, uploaded_item_selector), file_name)
-        )
+        # ❌ 실패 케이스
+        if should_error:
+            msg = chat_page.wait_error_toast()
+            assert msg is not None, "❌ 에러 토스트가 표시되지 않았습니다."
+            assert "File type must be one of" in msg
+            print("ZIP 업로드 에러 메시지 확인:", msg)
+            # 이후 txt 파일 send_keys 시, zip 파일을 같이 입력하기 떄문에 초기화
+            driver_browser.execute_script("arguments[0].value = '';", file_input)
+            return
 
-        # 확인용: 실제 텍스트을 읽고 검증
-        uploaded_el = driver_browser.find_element(By.CSS_SELECTOR, uploaded_item_selector)
-        uploaded_text = uploaded_el.text.strip()
-        assert file_name in uploaded_text, f"❌ 화면에 업로드된 파일명 없음 (text='{uploaded_text}')"
+        # ⭕ 정상 케이스
+        uploaded_el = chat_page.get_uploaded_file_element(file_name)
+        assert uploaded_el is not None, "❌ 업로드된 파일명이 attachments 영역에 나타나지 않음."
+        assert file_name in uploaded_el.text
 
-        wait.until(
-            EC.element_to_be_clickable((locator.CHAT_TEXTAREA))
-        ).send_keys("해당 파일 확인 후 한글로 답변 줘")
-
+        # 메시지 입력 후 전송
+        textarea = driver_browser.find_element(*locator.CHAT_TEXTAREA)
+        textarea.send_keys("파일 확인 후 답변해줘")
         chat_page.chatplus_submit_btn_click()
 
-        # 5) 전송 결과 확인: 채팅 메시지 리스트에 업로드된 파일명이 보이는지 확인
-        def file_appears_in_chat(driver):
-            elems = driver.find_elements(By.XPATH, f"//*[contains(text(), '{file_name}')]")
-            return len(elems) > 0
-
-        WebDriverWait(driver_browser, 15).until(file_appears_in_chat)
-
-        # 최종 검사: 하나 이상의 요소가 실제로 존재함을 assert
-        found = driver_browser.find_elements(By.XPATH, f"//*[contains(text(), '{file_name}')]")
-        assert len(found) > 0, "❌ 전송 후 채팅 영역에서 업로드 파일명 못찾음"
+        # 채팅창 파일명 확인
+        WebDriverWait(driver_browser, 10).until(
+            lambda d: len(d.find_elements(By.XPATH, f"//*[contains(text(), '{file_name}')]")) > 0
+        )
 
 # TC-085 ~ TC-087
 class TestPlusCreateImage:
@@ -159,8 +132,10 @@ class TestPlusCreateImage:
         wait.until(EC.invisibility_of_element_located((By.CSS_SELECTOR, "[aria-label*='Close']")))
         assert not driver_browser.find_elements(By.CSS_SELECTOR, "[aria-label*='Close']"), "❌ 닫기 버튼 동작 안됨"
 
+        chat_page.new_chat_btn_click()
+
 # TC-088 ~ TC-091
-class TestPlusDeepDive:
+# class TestPlusDeepDive:
     def deep_dive(self, chat_page, driver_browser):
         wait = WebDriverWait(driver_browser, 60)
 
@@ -202,8 +177,10 @@ class TestPlusDeepDive:
         wait.until(EC.invisibility_of_element_located((By.CLASS_NAME, "bg-primary")))
         assert not driver_browser.find_elements(By.CLASS_NAME, "bg-primary"), "❌ 시작 버튼 클릭 실패"
 
+        chat_page.new_chat_btn_click()
+
 # TC-092 ~ TC-094
-class TestPlusGoogleSearch:
+# class TestPlusGoogleSearch:
     def test_chatplus_googlesearch(self, chat_page, driver_browser):
         wait = WebDriverWait(driver_browser, 30)
 
@@ -224,10 +201,11 @@ class TestPlusGoogleSearch:
         answer = chat_page.wait_for_answer()
         assert len(answer) > 0, "❌ 구글 검색 응답 실패"
         # assert any(keyword in answer for keyword in ["하코다테", "여행", "추천"]), f"❌ 구글 검색 답변 잘못됨 : {answer[:100]}..."
+        chat_page.new_chat_btn_click()
         
 # TC-095 ~ TC-097
-class TestPlusQuiz:
-    def test_chatplus_quiz(self, chat_page, driver_browser):        
+# class TestPlusQuiz:
+    def test_chatplus_quiz(self, chat_page, driver_browser): 
         wait = WebDriverWait(driver_browser, 30)
 
         chat_page.chatplus_plus_menu_click("square-questionIcon")
@@ -241,44 +219,51 @@ class TestPlusQuiz:
         answer = chat_page.wait_for_answer(min_length=10, timeout=30)
         assert len(answer) > 0, "❌ 퀴즈 답변 수신 실패"
         # assert any(keyword in answer for keyword in ["퀴즈", "해설"]), f"❌ 퀴즈 관련 응답 아님: {answer[:100]}..."
+        chat_page.new_chat_btn_click()
 
 # TC-098 ~ TC-101
-class TestPlusPPT:
+# class TestPlusPPT:
+    def send_chatplus_message(self, chat_page, driver_browser, menu_icon, message):
+        chat_page.chatplus_plus_menu_click(menu_icon)
+        chat_page.chatplus_send_message(message)
+
+    # 취소 버튼 클릭
+    def click_cancel_btn(self, driver_browser, btn_text="취소", wait_time=10):
+        wait = WebDriverWait(driver_browser, wait_time)
+        cancel_btn = wait.until(
+            EC.element_to_be_clickable((By.XPATH, f"//button[text()='{btn_text}']"))
+        )
+        driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", cancel_btn)
+        cancel_btn.click()
+        wait.until(EC.invisibility_of_element_located((By.XPATH, f"//button[text()='{btn_text}']")))
+
+    #생성 버튼 클릭
+    def click_start_btn(self, driver_browser, btn_text_xpath, wait_time=10):
+        wait = WebDriverWait(driver_browser, wait_time)
+        start_btn = wait.until(
+            EC.element_to_be_clickable((By.XPATH, btn_text_xpath))
+        )
+        driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", start_btn)
+        start_btn.click()
+        wait.until(EC.invisibility_of_element_located((By.XPATH, btn_text_xpath)))
+
     def test_chatplus_ppt(self, chat_page, driver_browser):
-        wait = WebDriverWait(driver_browser, 30)
+        self.send_chatplus_message(chat_page, driver_browser, "presentation-screenIcon", "대한민국 독도 소개 PPT 만들어줘")
 
-        chat_page.chatplus_plus_menu_click("presentation-screenIcon")
-        chat_page.chatplus_send_message("대한민국 독도 소개 PPT 만들어줘")
-
-        user_msg = wait.until(
+        user_msg = WebDriverWait(driver_browser, 30).until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "[data-step-type='user_message']"))
         )
         assert user_msg.is_displayed(), "❌ 메시지 전송 실패"
 
     def test_chatplus_ppt_cancel(self, driver_browser):
-        ppt_cancel = WebDriverWait(driver_browser, 10).until(
-            EC.element_to_be_clickable((By.XPATH, "//button[text()='취소']"))
-        )
-        driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", ppt_cancel)
-        ppt_cancel.click()
+        self.click_cancel_btn(driver_browser)
 
-        WebDriverWait(driver_browser, 10).until(
-            EC.invisibility_of_element_located((By.XPATH, "//button[text()='취소']"))
-        )
-        assert not driver_browser.find_elements(By.XPATH, "//button[text()='취소']"), "❌ 취소 버튼 클릭 실패"
+        canceled_buttons = driver_browser.find_elements(By.XPATH, "//button[text()='취소']")
+        assert len(canceled_buttons) == 0, "❌ 취소 버튼 클릭 실패"
 
     def test_chatplus_ppt_start(self, chat_page, driver_browser):
         self.test_chatplus_ppt(chat_page, driver_browser)
+        self.click_start_btn(driver_browser, "//button[contains(text(),'생성')]")
 
-        ppt_start_btn = WebDriverWait(driver_browser, 10).until(
-            EC.element_to_be_clickable((By.XPATH, "//button[contains(text(),'생성')]"))
-        )
-
-        driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", ppt_start_btn)
-        ppt_start_btn.click()
-
-        WebDriverWait(driver_browser, 10).until(
-            EC.invisibility_of_element_located((By.XPATH, "//button[contains(text(), '생성')]"))
-        )
         buttons = driver_browser.find_elements(By.XPATH, "//button[contains(text(),'생성')]")
         assert len(buttons) == 0, "❌ PPT 생성 버튼 유지됨"
