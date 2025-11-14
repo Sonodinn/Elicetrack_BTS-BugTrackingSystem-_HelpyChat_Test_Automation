@@ -46,7 +46,7 @@ class TestLoginPageCheck:
         except Exception as e:
             print(f"오류 발생{e}")
     
-    
+
     # TC-014
     def test_create_account_with_kakao_page(self):
         main_window_handle = self.driver.current_window_handle
@@ -189,10 +189,6 @@ class TestAccountFunctions:
     #         print("테스트 실패!")
     #         raise e
        
-
-        
-            
-        
 class TestAccountInfoSettings():
     # 테스트페이지: https://qaproject.elice.io/ai-helpy-chat
     @pytest.fixture(autouse="True")
@@ -210,7 +206,6 @@ class TestAccountInfoSettings():
                 self.driver.switch_to.window(handle)
                 if "account" in self.driver.current_url and handle != self.original_window:
                     self.driver.close()
-                    print(f"Teardown: URL에 'account'가 포함된 창({handle})을 닫았습니다.")
             
             self.driver.switch_to.window(self.original_window)
             self.driver.find_element(By.TAG_NAME, "body").click()
@@ -238,7 +233,7 @@ class TestAccountInfoSettings():
         self.account_tabs_set()
         try:
             assert test_url in self.driver.current_url, "❌ 페이지 검증 실패"
-            self.driver.close()
+            
             self.driver.switch_to.window(self.original_window)
             self.driver.find_element(By.TAG_NAME, "body").click()
         except Exception as e:
@@ -263,8 +258,6 @@ class TestAccountInfoSettings():
         ]
         SECTION_HEADERS = (By.XPATH, "//h2")
         self.account_tabs_set()
-        
-
         try:
             header_elements = self.wait.until(EC.presence_of_all_elements_located(SECTION_HEADERS))
             actual_headers = [e.text.strip() for e in header_elements if e.text.strip()]
@@ -454,7 +447,7 @@ class TestAccountInfoSettings():
     #     self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", btn)
     #     btn.click()
 
-    #     iframe = (By.CSS_SELECTOR, "iframe.imp-frame")
+    #     iframe = (By.ID, "ch-plugin-script_iframe")
     #     try:
     #         modal_iframe = self.wait.until(EC.visibility_of_element_located(iframe))
     #         assert modal_iframe.is_displayed() is True, "테스트 실패: 모달 창 팝업되지 않음"
@@ -566,10 +559,121 @@ class TestAccountInfoSettings():
     def test_link_microsoft_app(self):
         self.account_tabs_set()
         self._click_and_verify_popup("마이크로소프트")
-        
-        
-        
     
+    def switch_to_new_tab_and_verify(self, original_window_handles, expected_url_part, error_msg):
+        self.wait.until(EC.new_window_is_opened(original_window_handles))
+
+        all_handles = self.driver.window_handles
+        new_tab = [h for h in all_handles if h not in original_window_handles][0]
+        self.driver.switch_to.window(new_tab)
+        try:
+            assert expected_url_part in self.driver.current_url, error_msg
+            
+        finally:
+            self.driver.close()
+            self.driver.switch_to.window(original_window_handles[0])
+            self.wait.until(EC.number_of_windows_to_be(len(original_window_handles)))
+    
+    # TC-050
+    def test_org_qa_page_open(self):
+        self.account_tabs_set()
+        original_window_handles = self.driver.window_handles
+        try:
+            self.wait.until(EC.presence_of_element_located(locator.ACCOUNT_ORG_BTN)).click()
+            self.wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "a[href*='qaproject']"))).click()
+            self.switch_to_new_tab_and_verify(
+                original_window_handles,
+                "qaproject",
+                "테스트 실패: 사이트 정보가 다릅니다."
+            )
+        except Exception as e:
+            print(f"테스트 실패: 오류 발생{e}")
+            raise e
+    
+    # TC-053
+    def test_org_help_center_page_open(self):
+        self.account_tabs_set()
+        original_window_handles = self.driver.window_handles
+        try:
+            self.wait.until(EC.presence_of_element_located(locator.ACCOUNT_ORG_BTN)).click()
+            self.wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "a[href*='helpcenter']"))).click()
+            self.switch_to_new_tab_and_verify(
+                original_window_handles,
+                "helpcenter",
+                "테스트 실패: 사이트 정보가 다릅니다."
+            )
+        except Exception as e:
+            print(f"테스트 실패: 오류 발생{e}")
+            raise e
+    
+   
+   # TC-041
+    def test_promotion_toggle(self):
+        self.account_tabs_set()
+        try:
+            off = self.wait.until(EC.presence_of_element_located(locator.PROMOTION_BTN_OFF))
+            self.driver.execute_script("arguments[0].scrollIntoView(true);", off)
+            self.driver.execute_script("arguments[0].click();", off)
+            self.wait.until(EC.text_to_be_present_in_element_attribute(locator.PROMOTION_BTN_ON, "value", "true"))
+            on = self.wait.until(EC.presence_of_element_located(locator.PROMOTION_BTN_ON))
+            on.click()
+            self.wait.until(EC.text_to_be_present_in_element_attribute(locator.PROMOTION_BTN_OFF, "value", "false"))
+        except Exception as e:
+            print(f"테스트 실패: 오류 발생{e}")
+            raise e
+
+    def select_language_preference(self, language):
+        language_btn = self.wait.until(EC.element_to_be_clickable(locator.LANGUAGE_PREFERENCE_BTN))
+        self.driver.execute_script("arguments[0].scrollIntoView(true);", language_btn)
+        language_btn.click()
+        changed_lang = self.wait.until(EC.presence_of_element_located(language))
+        changed_lang.click()
+        assert changed_lang, "언어 선택 실패"
+        self.wait.until(EC.element_to_be_clickable(locator.LANGUAGE_PREFERENCE_BTN)).click()
+        self.wait.until(EC.element_to_be_clickable(locator.LANGUAGE_PREFERENCE_KR)).click()
+        self.wait.until(EC.text_to_be_present_in_element(locator.LANGUAGE_PREFERENCE_KR, "한국어 - 한국어(대한민국)"))
+        
+    def test_set_language_preference_to_kr(self):
+        self.account_tabs_set()
+        try:
+            self.select_language_preference(locator.LANGUAGE_PREFERENCE_KR)
+        except Exception as e:
+            print(f"테스트 실패: 오류 발생{e}")
+            raise e
+    
+    def test_set_language_preference_to_eng(self):
+        self.account_tabs_set()
+        try:
+            self.select_language_preference(locator.LANGUAGE_PREFERENCE_ENG)
+        except Exception as e:
+            print(f"테스트 실패: 오류 발생{e}")
+            raise e
+    
+    def test_set_language_preference_to_th(self):
+        self.account_tabs_set()
+        try:
+            self.select_language_preference(locator.LANGUAGE_PREFERENCE_TH)
+        except Exception as e:
+            print(f"테스트 실패: 오류 발생{e}")
+            raise e
+    
+    def test_set_language_preference_to_jp(self):
+        self.account_tabs_set()
+        try:
+            self.select_language_preference(locator.LANGUAGE_PREFERENCE_JP)
+        except Exception as e:
+            print(f"테스트 실패: 오류 발생{e}")
+            raise e
+    
+    def test_withdraw_btn(self):
+        self.account_tabs_set()
+        withdraw_form = self.wait.until(EC.element_to_be_clickable(locator.WITHDRAW_BUTTON))
+        self.driver.execute_script("arguments[0].scrollIntoView(true);", withdraw_form)
+        withdraw_form.click()
+        withdraw = self.wait.until(EC.element_to_be_clickable((By.NAME, "email")))
+        assert withdraw, "테스트 실패: 입력 폼 나타나지 않음"
+        self.wait.until(EC.element_to_be_clickable((By.XPATH, "//button[text()='취소']"))).click()
+
 
 class TestAccountLogOut:
     @pytest.fixture(autouse=True) 
