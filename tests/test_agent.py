@@ -65,21 +65,17 @@ class TestAgent:
         except Exception:
             assert False, "❌ 테스트 실패: 검색 결과 없음 요소를 찾지 못함" 
 
-        # 입력 내용 지우기(clear()를 안 쓴 이유 : 웹 환경에 따라 대기시간이 너무 증가하기 때문에)
         search_box = wait.until(EC.element_to_be_clickable(locator.SEARCH_INPUT_SELECTOR))
         search_box.send_keys(Keys.CONTROL + "a")
         search_box.send_keys(Keys.DELETE)
         wait.until(EC.text_to_be_present_in_element_value(locator.SEARCH_INPUT_SELECTOR, ""))
         print("🗑️ 입력 내용 삭제 완료")
         
-        
-        # 기존에 존재하는 에이전트 검색
         SEARCH_TERM_SUCCESS = "엘리스" 
         search_box.send_keys(SEARCH_TERM_SUCCESS)
         wait.until(EC.text_to_be_present_in_element_value(locator.SEARCH_INPUT_SELECTOR, SEARCH_TERM_SUCCESS))
         print("'엘리스' 입력 완료") 
 
-        # 검색 결과 목록이 표시되는지 검증
         try:
             wait.until(
             EC.text_to_be_present_in_element(locator.RESULT_TITLE_LOCATOR, SEARCH_TERM_SUCCESS)
@@ -88,7 +84,6 @@ class TestAgent:
             first_title_element = driver_browser.find_element(*locator.RESULT_TITLE_LOCATOR)
             first_title_text = first_title_element.text.strip()
             
-            # 3. Assertion: 검색어가 텍스트에 포함되어 있는지 확인
             assert SEARCH_TERM_SUCCESS in first_title_text, \
                 f"❌ 테스트 실패: 검색 결과 제목에 '{SEARCH_TERM_SUCCESS}' 텍스트가 없음. 실제 텍스트: {first_title_text[:50]}..."
             
@@ -97,7 +92,6 @@ class TestAgent:
         except TimeoutException:
             pytest.fail(f"❌ 테스트 실패: '{SEARCH_TERM_SUCCESS}' 텍스트가 포함된 제목 요소가 15초 내에 표시되지 않음")
         except Exception as e:
-            # 모든 예외를 다시 잡고, 어떤 오류 메시지인지 정확히 출력하도록 수정
             pytest.fail(f"❌ 테스트 실패: 검색 결과 제목 검증 중 오류 발생: {type(e).__name__} - {e}")
 
         search_box = wait.until(EC.element_to_be_clickable(locator.SEARCH_INPUT_SELECTOR))
@@ -221,7 +215,6 @@ class TestAgent:
         except TimeoutException:
             assert False, "❌ 테스트 실패: 만들기 버튼 클릭 불가."
 
-        #XPATH로 한 이유 : 상위 요소로 묶여있기 때문에 하위 요소로 이동하는 CSS Selector를 사용 할 수 없음
         try:
             click_btn = wait.until(EC.element_to_be_clickable(locator.CLICK_ORGANIZATION_BTN_LOCATOR))
             click_btn.click()
