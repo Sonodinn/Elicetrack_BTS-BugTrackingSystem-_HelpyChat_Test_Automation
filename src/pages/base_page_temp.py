@@ -5,7 +5,7 @@ from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver.common.by import By
 import time
 
-class BasePage:
+class BasePageTemp:
     def __init__(self, driver):
         self.driver = driver
         self.wait = WebDriverWait(driver, 15)

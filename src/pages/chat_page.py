@@ -4,11 +4,11 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from src.pages.base_page import BasePage
+from src.pages.base_page_temp import BasePageTemp
 import time
 
 
-class ChatPage(BasePage):
+class ChatPage(BasePageTemp):
 
     # 세션 + 메시지 관련
     def open_first_session(self):
