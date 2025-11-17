@@ -5,7 +5,6 @@ from selenium.webdriver.remote.webdriver import WebDriver
 
 # 기본 UI
 HOME_TEXT = (By.CSS_SELECTOR, "[class*='leading-7']")
-PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']") # 새 대화 + 버튼
 NEWCHAT_BTN = (By.CSS_SELECTOR, "svg[data-icon='pen-to-square']") # (By.XPATH, "//span[text()='새 대화']")
 SEARCH_BTN = (By.CSS_SELECTOR, "svg[data-icon='magnifying-glass']") # (By.XPATH, "//span[text()='검색']")
 
@@ -57,6 +56,9 @@ LOGIN_SHOW_MORE = (By.XPATH, "//p[text()='Show more']")
 ACCOUNT_SIGNUP_BTN = (By.CSS_SELECTOR, "a[href*='/accounts/signup']")
 SIGNUP_KAKAO_BTN = (By.CSS_SELECTOR, "button[aria-label='Kakao']")
 SIGNUP_EMAIL_BTN = (By.XPATH, "//button[text()='Create account with email']")
+
+# 채팅
+PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']") # 새 대화 + 버튼
 CHAT_TEXTAREA = (By.CSS_SELECTOR, 'textarea[placeholder="메시지를 입력하세요..." ]') #새 대화 메시지 입력 영역
 CHAT_SEND_BTN = (By.ID, "chat-submit") # 새 대화 메시지 전송 버튼
 HIDDEN_X_BTN = (By.CSS_SELECTOR, "[data-testid='xmarkIcon']") # 채팅 고급기능 취소 버튼
@@ -80,10 +82,10 @@ DESCRIPTION_LOCATOR = (By.CSS_SELECTOR, 'input[name="description"]')
 SYSTEM_PROMPT_LOCATOR = (By.CSS_SELECTOR, 'textarea[name="systemPrompt"]')
 CONVERSATION_LOCATOR = (By.CSS_SELECTOR, 'input[name="conversationStarters.0.value"]')
 MAKE_BTN_LOCATOR = (By.CSS_SELECTOR, "button.MuiButton-containedPrimary")
-SAVE_BTN_LOCATOR = (By.CSS_SELECTOR, 'button[form="publish-setting-form"]')
+SAVE_BTN_LOCATOR = (By.CSS_SELECTOR, 'button[form="publish-setting-form"]') # 중복
 PREVIEW_TEXT_LOCATOR = (By.CSS_SELECTOR, 'h6.MuiTypography-h6')
 CLICK_ORGANIZATION_BTN_LOCATOR = (By.XPATH, "//label[.//p[text()='기관 내 공유']]")
-CLICK_PUBLIC_BTN_LOCATOR = (By. XPATH, "//label[.//p[text()='나만 보기']]")
+CLICK_PUBLIC_BTN_LOCATOR = (By.XPATH, "//label[.//p[text()='나만 보기']]") #  By. 뒤에 띄어쓰기
 SAVE_BTN_LOCATOR = (By.CSS_SELECTOR, 'button[form="publish-setting-form"]')
 ERROR_NAME_MESSAGE_LOCATOR = (By. XPATH, "//p[text()='이름을 입력해주세요']")
 ERROR_SYSTEMPROMPT_MESSAGE_LOCATOR = (By. XPATH, "//p[text()='규칙을 입력해주세요']")
