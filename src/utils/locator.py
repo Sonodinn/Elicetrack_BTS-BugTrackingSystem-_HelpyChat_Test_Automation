@@ -112,3 +112,12 @@ PEN_BUTTON_XPATH = "./div[3]/button[1]"
 TRASH_BUTTON_XPATH = "./div[3]/button[2]"
 DELETE_BUTTON_LOCATOR = (By.XPATH, "//p[text()='삭제']")
 SEARCH_INPUT = (By.CSS_SELECTOR, "input[placeholder='대화 검색...']")
+
+#기본채팅
+LAST_ELEMENT_LOCATOR = (By.XPATH, '(//div[contains(@class, "overflow-y-auto")])[1]/*[last()]')
+CHAT_COPY_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-copy")]]')
+LIKE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-thumbs-up")]]')
+CLOSE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-x")]]')
+PUSH_BUTTON_LOCATOR = (By.XPATH, "//button[@id='submit-feedback']")
+TOAST_SUCCESS_LOCATOR = (By.XPATH, "//li[div/div[text()='피드백이 업데이트되었습니다']]")  
+DISLIKE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-thumbs-down")]]')
