@@ -76,7 +76,7 @@ class TestHistoryList:
     # TC-059: 히스토리 정렬
     def test_history_sort(self, driver_browser):
         page = HistoryPage(driver_browser)
-        msg = "sorting_test"
+        msg = "test"
 
         page.open_new_chat()
         page.send_message(msg)

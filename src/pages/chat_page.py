@@ -2,152 +2,132 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.action_chains import ActionChains
-from selenium.webdriver.support.wait import WebDriverWait
+from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from src.pages.base_page_temp import BasePageTemp
-import time
 
 
-class ChatPage(BasePageTemp):
+class ChatPage:
+    def __init__(self, driver):
+        self.driver = driver
+        self.wait = WebDriverWait(driver, 10)
 
-    # 세션 + 메시지 관련
-    def open_first_session(self):
-        wait = WebDriverWait(self.driver, 10)
+    def find(self, locator):
+        return self.driver.find_element(*locator)
 
-        # 사이드바 없으면 메뉴 버튼 클릭 (모바일 대응)
+    def finds(self, locator):
+        return self.driver.find_elements(*locator)
+
+    def safe_click(self, el):
         try:
-            sidebar = self.driver.find_element(By.CSS_SELECTOR, ".EliceLayoutSidenav-content")
-            if not sidebar.is_displayed():
-                raise Exception
+            el.click()
         except:
-            try:
-                btn = wait.until(
-                    EC.element_to_be_clickable((By.CSS_SELECTOR, "button.MuiIconButton-root"))
-                )
-                btn.click()
-            except:
-                pass
+            self.driver.execute_script(
+                "arguments[0].dispatchEvent(new MouseEvent('click', {bubbles:true}))",
+                el
+            )
 
-        # 세션 리스트 load
-        wait.until(EC.presence_of_element_located(
-            (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list']")
-        ))
-
-        first = wait.until(
-            EC.element_to_be_clickable((
-                By.CSS_SELECTOR,
-                "[data-testid='virtuoso-item-list'] a.MuiListItemButton-root"
-            ))
+    # 페이지 리스트에서 첫 번째 세션 열기
+    def open_first_session(self):
+        self.wait.until(
+            EC.presence_of_element_located(
+                (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list']")
+            )
         )
-
+        first = self.wait.until(
+            EC.element_to_be_clickable(
+                (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
+            )
+        )
         self.driver.execute_script("arguments[0].scrollIntoView(true);", first)
         first.click()
-        time.sleep(1)
 
-    def get_last_message(self):
-        wait = WebDriverWait(self.driver, 10)
-        msg = wait.until(
-            EC.presence_of_element_located((By.CSS_SELECTOR, "div[role='article']:last-child"))
+    # 메시지 버블 마지막 요소 반환
+    def get_last_bubble(self):
+        return self.wait.until(
+            EC.presence_of_element_located(
+                (By.CSS_SELECTOR, "div[role='article']:last-child")
+            )
         )
-        return msg.text.strip()
+
+    # 마지막 메시지 텍스트
+    def get_last_message(self):
+        last = self.get_last_bubble()
+        return last.text.strip()
 
     def last_message_contains(self, text):
-        wait = WebDriverWait(self.driver, 10)
-        wait.until(
+        self.wait.until(
             EC.text_to_be_present_in_element(
-                (By.CSS_SELECTOR, "div[role='article']:last-child"),
-                text
+                (By.CSS_SELECTOR, "div[role='article']:last-child"), text
             )
         )
         return True
 
-    # 메시지 수정 버튼
+    # 편집 버튼 클릭하여 수정 모드 진입
     def open_edit_mode(self):
-        wait = WebDriverWait(self.driver, 10)
-        msg = wait.until(
-            EC.presence_of_element_located((By.CSS_SELECTOR, "div[role='article']:last-child"))
+        last = self.get_last_bubble()
+        ActionChains(self.driver).move_to_element(last).perform()
+
+        edit_btn = self.wait.until(
+            EC.presence_of_element_located(
+                (By.CSS_SELECTOR, "button[data-testid='penIcon'], button.edit-message")
+            )
         )
-
-        # hover
-        ActionChains(self.driver).move_to_element(msg).perform()
-
-        # 버튼이 바로 안 뜨면 2번 시도
-        edit_btn = None
-        for _ in range(2):
-            try:
-                edit_btn = wait.until(
-                    EC.element_to_be_clickable((By.CSS_SELECTOR, "button.edit-message"))
-                )
-                break
-            except:
-                time.sleep(1)
-
-        if not edit_btn:
-            raise AssertionError("edit-message 버튼을 찾지 못함")
-
-        # display:none 제거
         self.driver.execute_script(
             "arguments[0].style.visibility='visible'; arguments[0].style.display='block';",
             edit_btn
         )
-        self.driver.execute_script("arguments[0].scrollIntoView(true);", edit_btn)
+        self.safe_click(edit_btn)
 
-        edit_btn.click()
+        # textarea가 실제로 나타날 때까지 기다림
+        self.wait.until(
+            EC.visibility_of_element_located((By.CSS_SELECTOR, "textarea#edit-chat-input"))
+        )
 
-    # Edit textarea
+    # 수정 모드의 textarea에 텍스트 추가
     def input_edit_text(self, text):
-        wait = WebDriverWait(self.driver, 10)
-        box = wait.until(
+        box = self.wait.until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "textarea#edit-chat-input"))
         )
         box.send_keys(text)
 
+    # textarea 텍스트 전체 교체
     def set_edit_text(self, text):
-        wait = WebDriverWait(self.driver, 10)
-        box = wait.until(
+        box = self.wait.until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "textarea#edit-chat-input"))
         )
-
-        # 전체 선택 → 삭제 → 입력
-        box.send_keys(Keys.CONTROL, 'a')
+        box.send_keys(Keys.CONTROL, "a")
         box.send_keys(Keys.DELETE)
         box.send_keys(text)
 
-    # 확인 / 취소 버튼
+    # 수정 취소
     def cancel_edit(self):
-        wait = WebDriverWait(self.driver, 10)
-
-        cancel_btn = wait.until(
+        cancel_btn = self.wait.until(
             EC.element_to_be_clickable(
-                (By.CSS_SELECTOR, "div.flex.justify-end.gap-4 > button:not(.confirm-edit)")
+                (
+                    By.CSS_SELECTOR,
+                    "button.cancel-edit, div.flex.justify-end.gap-4 > button:not(.confirm-edit)"
+                )
             )
         )
-
-        self.driver.execute_script("arguments[0].scrollIntoView(true);", cancel_btn)
-        self.driver.execute_script("arguments[0].click();", cancel_btn)
-
-        wait.until(
+        self.safe_click(cancel_btn)
+        self.wait.until(
             EC.invisibility_of_element_located((By.CSS_SELECTOR, "textarea#edit-chat-input"))
         )
 
+    # 수정 완료
     def confirm_edit(self):
-        wait = WebDriverWait(self.driver, 10)
-
-        confirm_btn = wait.until(
+        confirm_btn = self.wait.until(
             EC.element_to_be_clickable((By.CSS_SELECTOR, "button.confirm-edit"))
         )
-
-        self.driver.execute_script("arguments[0].scrollIntoView(true);", confirm_btn)
-        self.driver.execute_script("arguments[0].click();", confirm_btn)
-
-        wait.until(
+        self.safe_click(confirm_btn)
+        self.wait.until(
             EC.invisibility_of_element_located((By.CSS_SELECTOR, "textarea#edit-chat-input"))
         )
 
-    # 상태 체크
+    # 수정 모드인지 여부
     def is_edit_mode(self):
         try:
-            elem = self.driver.find_element(By.CSS_SELECTOR, "textarea#edit-chat-input")
-            return elem.is_displayed()
+            box = self.driver.find_element(By.CSS_SELECTOR, "textarea#edit-chat-input")
+            return box.is_displayed()
         except:
             return False
