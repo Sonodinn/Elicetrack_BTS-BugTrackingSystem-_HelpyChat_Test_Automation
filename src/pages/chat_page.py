@@ -10,10 +10,7 @@ import time
 
 class ChatPage(BasePage):
 
-    # ==========================
-    #   세션 + 메시지 관련
-    # ==========================
-
+    # 세션 + 메시지 관련
     def open_first_session(self):
         wait = WebDriverWait(self.driver, 10)
 
@@ -64,10 +61,7 @@ class ChatPage(BasePage):
         )
         return True
 
-    # ==========================
-    #   메시지 수정 버튼
-    # ==========================
-
+    # 메시지 수정 버튼
     def open_edit_mode(self):
         wait = WebDriverWait(self.driver, 10)
         msg = wait.until(
@@ -100,10 +94,7 @@ class ChatPage(BasePage):
 
         edit_btn.click()
 
-    # ==========================
-    #   Edit textarea
-    # ==========================
-
+    # Edit textarea
     def input_edit_text(self, text):
         wait = WebDriverWait(self.driver, 10)
         box = wait.until(
@@ -122,18 +113,16 @@ class ChatPage(BasePage):
         box.send_keys(Keys.DELETE)
         box.send_keys(text)
 
-    # ==========================
-    #   확인 / 취소 버튼
-    # ==========================
-
+    # 확인 / 취소 버튼
     def cancel_edit(self):
         wait = WebDriverWait(self.driver, 10)
 
         cancel_btn = wait.until(
             EC.element_to_be_clickable(
-                (By.XPATH, "(//button[span[text()='취소']])[last()]")
+                (By.CSS_SELECTOR, "div.flex.justify-end.gap-4 > button:not(.confirm-edit)")
             )
         )
+
         self.driver.execute_script("arguments[0].scrollIntoView(true);", cancel_btn)
         self.driver.execute_script("arguments[0].click();", cancel_btn)
 
@@ -147,6 +136,7 @@ class ChatPage(BasePage):
         confirm_btn = wait.until(
             EC.element_to_be_clickable((By.CSS_SELECTOR, "button.confirm-edit"))
         )
+
         self.driver.execute_script("arguments[0].scrollIntoView(true);", confirm_btn)
         self.driver.execute_script("arguments[0].click();", confirm_btn)
 
@@ -154,10 +144,7 @@ class ChatPage(BasePage):
             EC.invisibility_of_element_located((By.CSS_SELECTOR, "textarea#edit-chat-input"))
         )
 
-    # ==========================
-    #   상태 체크
-    # ==========================
-
+    # 상태 체크
     def is_edit_mode(self):
         try:
             elem = self.driver.find_element(By.CSS_SELECTOR, "textarea#edit-chat-input")
