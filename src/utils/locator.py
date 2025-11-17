@@ -5,7 +5,6 @@ from selenium.webdriver.remote.webdriver import WebDriver
 
 # 기본 UI
 HOME_TEXT = (By.CSS_SELECTOR, "[class*='leading-7']")
-PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']") # 새 대화 + 버튼
 NEWCHAT_BTN = (By.CSS_SELECTOR, "svg[data-icon='pen-to-square']") # (By.XPATH, "//span[text()='새 대화']")
 SEARCH_BTN = (By.CSS_SELECTOR, "svg[data-icon='magnifying-glass']") # (By.XPATH, "//span[text()='검색']")
 
@@ -16,7 +15,7 @@ BARS_BTN = (By.CSS_SELECTOR, "[data-testid='barsIcon']")
 PROFILE_BTN = (By.CSS_SELECTOR, "[class*='MuiAvatar']")
 
 # 계정
-ACCOUNT_MGMT = (By.CSS_SELECTOR ,"a[href*='accounts']")
+ACCOUNT_MGMT = (By.CSS_SELECTOR,"a[href*='accounts']")
 ACCOUNT_INFO_BTN = (By.CSS_SELECTOR, 'a[href*="/members/account"]')
 ACCOUNT_ORG_BTN = (By.XPATH, "//a[text()='내 기관']")
 ALL_INFO_EDIT_BUTTONS = (By.XPATH, "//table//button[./svg[@data-testid='EditOutlinedIcon']]")
@@ -66,16 +65,50 @@ ACCOUNT_SIGNUP_BTN = (By.CSS_SELECTOR, "a[href*='/accounts/signup']")
 SIGNUP_KAKAO_BTN = (By.XPATH, "//button[@aria-label='Kakao']")
 SIGNUP_EMAIL_BTN = (By.XPATH, "//button[text()='Create account with email']")
 SIGNUP_LOGIN_BTN = (By.LINK_TEXT, "Login")
+USAGE_LINK = (By.CSS_SELECTOR, "[href*='cluud/usage]")
+ORG_LINK = (By.CSS_SELECTOR, "[href*='admin/org]")
+
+# 채팅
+PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']") # 새 대화 + 버튼
 CHAT_TEXTAREA = (By.CSS_SELECTOR, 'textarea[placeholder="메시지를 입력하세요..." ]') #새 대화 메시지 입력 영역
 CHAT_SEND_BTN = (By.ID, "chat-submit") # 새 대화 메시지 전송 버튼
 HIDDEN_X_BTN = (By.CSS_SELECTOR, "[data-testid='xmarkIcon']") # 채팅 고급기능 취소 버튼
-USAGE_LINK = (By.CSS_SELECTOR, "[href*='cluud/usage]")
-ORG_LINK = (By.CSS_SELECTOR, "[href*='admin/org]")
 
 # 히스토리
 HISTORY_LIST = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list']") # 히스토리 리스트 루트
 HISTORY_ITEM = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a") # 히스토리 아이템
 HISTORY_ITEM_TITLE = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a p") # 히스토리 아이템 타이틀
 
-# 검색창
+# 에이전트
+FIND_AGENT_BUTTON_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
+SEARCH_INPUT_SELECTOR = (By.CSS_SELECTOR, 'input[placeholder="AI 에이전트 검색"]')
+NO_RESULT_LOCATOR = (By.CSS_SELECTOR, "h6.MuiTypography-subtitle1")
+RESULT_TITLE_LOCATOR = (By.CSS_SELECTOR, ".MuiContainer-maxWidthLg .MuiGrid-container .MuiGrid-item p.MuiTypography-body1")
+BUILD_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent/builder"]')
+NAME_LOCATOR = (By.NAME, "name")
+DESCRIPTION_LOCATOR = (By.CSS_SELECTOR, 'input[name="description"]')
+SYSTEM_PROMPT_LOCATOR = (By.CSS_SELECTOR, 'textarea[name="systemPrompt"]')
+CONVERSATION_LOCATOR = (By.CSS_SELECTOR, 'input[name="conversationStarters.0.value"]')
+MAKE_BTN_LOCATOR = (By.CSS_SELECTOR, "button.MuiButton-containedPrimary")
+SAVE_BTN_LOCATOR = (By.CSS_SELECTOR, 'button[form="publish-setting-form"]')
+PREVIEW_TEXT_LOCATOR = (By.CSS_SELECTOR, 'h6.MuiTypography-h6')
+CLICK_ORGANIZATION_BTN_LOCATOR = (By.XPATH, "//label[.//p[text()='기관 내 공유']]")
+CLICK_PUBLIC_BTN_LOCATOR = (By.XPATH, "//label[.//p[text()='나만 보기']]")
+ERROR_NAME_MESSAGE_LOCATOR = (By.XPATH, "//p[text()='이름을 입력해주세요']")
+ERROR_SYSTEMPROMPT_MESSAGE_LOCATOR = (By.XPATH, "//p[text()='규칙을 입력해주세요']")
+CHAT_START_BUTTON_LOCATOR = (By.XPATH, "//button[text()='채팅 시작하기']") #팝업창에 나오는 '채팅 시작하기'
+ALL_SCROLL_CONTAINERS_LOCATOR = (By.CSS_SELECTOR, 'div[data-testid="virtuoso-scroller"]')
+RIGHT_CONTENT_CONTAINER = (By.CSS_SELECTOR, 'div.MuiContainer-root.MuiContainer-maxWidthLg')
+AGENT_CARD_LOCATOR = (By.XPATH, "//a[.//p[text()='가사로 노래찾기']]")
+HAMBURGER_LOCATOR_RELATIVE = (By.XPATH, ".//button[@aria-label='menu']")
+EDIT_BUTTON_LOCATOR = (By.XPATH, "//li[contains(., '편집')]")
+UPDATE_BTN_LOCATOR = (By.CSS_SELECTOR, "button.MuiButton-containedPrimary")
+CANCEL_BUTTON_LOCATOR = (By.XPATH, "//button[text()='취소']")
+FINAL_DELETE_BUTTON_LOCATOR = (By.XPATH, "//button[text()='삭제']")
+MY_AGENT_LOCATOR = (By.XPATH, "//a[text()='내 에이전트']")
+LIST_CONTAINER_LOCATOR = (By.CSS_SELECTOR, "div.MuiContainer-root.MuiContainer-maxWidthLg.css-irgchr")
+MY_AGENT_CARD_LOCATOR = (By.CSS_SELECTOR, "a.MuiCard-root")
+PEN_BUTTON_XPATH = "./div[3]/button[1]"
+TRASH_BUTTON_XPATH = "./div[3]/button[2]"
+DELETE_BUTTON_LOCATOR = (By.XPATH, "//p[text()='삭제']")
 SEARCH_INPUT = (By.CSS_SELECTOR, "input[placeholder='대화 검색...']")

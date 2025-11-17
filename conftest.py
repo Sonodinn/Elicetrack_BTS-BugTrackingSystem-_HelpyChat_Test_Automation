@@ -28,13 +28,6 @@ def browser():
     driver.implicitly_wait(5)
 
     yield driver
-<<<<<<< HEAD
-    time.sleep(10)
-=======
-
-    # time.sleep(3)
-
->>>>>>> main
     driver.quit()
 
 @pytest.fixture(scope="class")
