@@ -12,8 +12,9 @@ from src.pages.agent_page import AgentPage
 from selenium.webdriver.common.action_chains import ActionChains
 from src.utils import locator
 
-# TC_109: 에이전트 버튼 탐색
+
 class TestAgent:
+# TC_109: 에이전트 버튼 탐색
     def test_agent_find(self, driver_browser): 
 
         wait = WebDriverWait(driver_browser, 15)
@@ -136,7 +137,6 @@ class TestAgent:
 
         print("✅ 에이전트 생성 완료 및 테스트 종료")
 
-
 # TC_112: 에이전트 미리보기 기능 테스트
     def test_agent_preview(self, driver_browser): 
 
@@ -174,7 +174,6 @@ class TestAgent:
         except TimeoutException as e:
             assert False, "❌ 테스트 실패: 미리보기에 반영되지 않음"
       
-
 # TC_113: 에이전트 공개설정 기능 테스트
     def test_agent_publicsetting(self, driver_browser): 
         
