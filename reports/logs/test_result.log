@@ -1182,3 +1182,15 @@
 251117-15:27:28 | ✅ 성공 | test_edit_cancel
 251117-15:27:34 | ✅ 성공 | test_edit_confirm
 251117-15:27:36 | ✅ 성공 | test_edit_mode_display
+251117-15:29:16 | ✅ 성공 | test_history_create
+251117-15:29:16 | ✅ 성공 | test_history_load
+251117-15:29:36 | ✅ 성공 | test_search_keyword
+251117-15:29:37 | ✅ 성공 | test_search_blank
+251117-15:29:38 | ✅ 성공 | test_search_no_keyword
+251117-15:29:58 | ✅ 성공 | test_history_sort
+251117-15:29:59 | ✅ 성공 | test_history_scroll
+251117-15:30:23 | ✅ 성공 | test_rename_cancel
+251117-15:30:30 | ✅ 성공 | test_rename
+251117-15:30:36 | ✅ 성공 | test_delete_cancel
+251117-15:30:42 | ✅ 성공 | test_delete
+251117-15:31:01 | ✅ 성공 | test_session_load
