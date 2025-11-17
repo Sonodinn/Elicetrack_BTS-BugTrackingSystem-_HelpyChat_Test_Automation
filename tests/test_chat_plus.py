@@ -27,10 +27,8 @@ class TestPlusMenuCancel:
             EC.element_to_be_clickable((By.XPATH, f'//span[contains(text(),"{menu_text}")]'))
         )
         driver_browser.execute_script("arguments[0].click();", menu_item)
-            # time.sleep(0.3)
-            # menu_item.click()
+
         selected_menu = wait.until(
-                # EC.presence_of_element_located((By.CLASS_NAME, "css-1b181kx"))
             EC.visibility_of_element_located((By.CLASS_NAME, "css-1b181kx"))
         )
         assert selected_menu.is_displayed(), f"❌ 메뉴 '{menu_text}' 선택 후 표시되지 않음"
@@ -47,14 +45,8 @@ class TestPlusMenuCancel:
         #     chat_page.chatplus_plus_btn_click()
 
 # TC-081 ~ TC-084
-@pytest.mark.parametrize("file_name, should_error",
-    [
-        ("test_zip.zip", True),
-        ("test_upload_file.txt", False)
-    ]
-)
+@pytest.mark.parametrize("file_name, should_error", [("test_zip.zip", True), ("test_upload_file.txt", False)])
 class TestPlusFileUpload:
-
     def test_chatplus_upload(self, chat_page, driver_browser, file_name, should_error):
 
         base_dir = os.path.dirname(__file__)
@@ -74,7 +66,6 @@ class TestPlusFileUpload:
             msg = chat_page.wait_error_toast()
             assert msg is not None, "❌ 에러 토스트가 표시되지 않았습니다."
             assert "File type must be one of" in msg
-            print("ZIP 업로드 에러 메시지 확인:", msg)
             # 이후 txt 파일 send_keys 시, zip 파일을 같이 입력하기 떄문에 초기화
             driver_browser.execute_script("arguments[0].value = '';", file_input)
             return
@@ -124,7 +115,7 @@ class TestPlusCreateImage:
         last_img.click()
 
         close_btn = wait.until(
-            EC.presence_of_element_located((By.CSS_SELECTOR, "[aria-label*='Close']"))
+            EC.visibility_of_element_located((By.CSS_SELECTOR, "[aria-label*='Close']"))
         )
         assert close_btn.is_displayed(), "❌ 이미지 상세 화면 이동 안됨"
 
@@ -170,7 +161,6 @@ class TestPlusCreateImage:
         deep_start_btn = wait.until(
             EC.element_to_be_clickable((By.CLASS_NAME, "bg-primary"))
         )
-        # ((By.XPATH, "//button[contains(text(),'시작')]"))
         driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", deep_start_btn)
         deep_start_btn.click()
 
@@ -183,15 +173,14 @@ class TestPlusCreateImage:
 # class TestPlusGoogleSearch:
     def test_chatplus_googlesearch(self, chat_page, driver_browser):
         wait = WebDriverWait(driver_browser, 30)
-
-        # chat_page.chatplus_plus_menu_click()
+        
         chat_page.chatplus_plus_btn_click()
         google_search_btn = wait.until(
             EC.element_to_be_clickable((By.XPATH, "//span[text()='구글 검색']"))
         )
         google_search_btn.click()
 
-        chat_page.chatplus_send_message("서울 겨울 여행 코스 검색해줘 한글로")
+        chat_page.chatplus_send_message("하코다테 5박 6일 여행 일정 만들어줘 한글로")
 
         user_msg = wait.until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "[data-step-type='user_message']"))
@@ -228,7 +217,7 @@ class TestPlusCreateImage:
         chat_page.chatplus_send_message(message)
 
     # 취소 버튼 클릭
-    def click_cancel_btn(self, driver_browser, btn_text="취소", wait_time=10):
+    def click_cancel_btn(self, driver_browser, btn_text="취소", wait_time=15):
         wait = WebDriverWait(driver_browser, wait_time)
         cancel_btn = wait.until(
             EC.element_to_be_clickable((By.XPATH, f"//button[text()='{btn_text}']"))
@@ -238,7 +227,7 @@ class TestPlusCreateImage:
         wait.until(EC.invisibility_of_element_located((By.XPATH, f"//button[text()='{btn_text}']")))
 
     #생성 버튼 클릭
-    def click_start_btn(self, driver_browser, btn_text_xpath, wait_time=10):
+    def click_start_btn(self, driver_browser, btn_text_xpath, wait_time=15):
         wait = WebDriverWait(driver_browser, wait_time)
         start_btn = wait.until(
             EC.element_to_be_clickable((By.XPATH, btn_text_xpath))
