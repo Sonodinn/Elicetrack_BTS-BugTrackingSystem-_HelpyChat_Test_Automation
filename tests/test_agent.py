@@ -12,8 +12,9 @@ from src.pages.agent_page import AgentPage
 from selenium.webdriver.common.action_chains import ActionChains
 from src.utils import locator
 
-# TC_109: 에이전트 버튼 탐색
+
 class TestAgent:
+# TC_109: 에이전트 버튼 탐색
     def test_agent_find(self, driver_browser): 
 
         wait = WebDriverWait(driver_browser, 15)
