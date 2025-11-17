@@ -15,7 +15,7 @@ BARS_BTN = (By.CSS_SELECTOR, "[data-testid='barsIcon']")
 PROFILE_BTN = (By.CSS_SELECTOR, "[class*='MuiAvatar']")
 
 # 계정
-ACCOUNT_MGMT = (By.CSS_SELECTOR ,"a[href*='accounts']")
+ACCOUNT_MGMT = (By.CSS_SELECTOR,"a[href*='accounts']")
 ACCOUNT_INFO_BTN = (By.CSS_SELECTOR, 'a[href*="/members/account"]')
 ACCOUNT_ORG_BTN = (By.XPATH, "//a[text()='내 기관']")
 ALL_INFO_EDIT_BUTTONS = (By.XPATH, "//table//button[./svg[@data-testid='EditOutlinedIcon']]")
