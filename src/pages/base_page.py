@@ -35,7 +35,7 @@ class BasePage:
 
     def wait_attrb_include(self, by_locator, attribute: str, timeout=None):
         wait = self._get_wait_object(timeout)
-        return wait.until(EC.element_attribute_to_include(by_locator))
+        return wait.until(EC.element_attribute_to_include(by_locator, attribute))
 
     def wait_frame_and_switch(self, by_frame, timeout=None):
         wait = self._get_wait_object(timeout)
@@ -62,10 +62,10 @@ class BasePage:
         return wait.until(EC.invisibility_of_element_located(by_locator))
     
     def find_element(self, by_locator):
-        return self.driver.find_element(by_locator)
+        return self.driver.find_element(*by_locator)
     
     def find_elements(self, by_locator):
-        return self.driver.find_elements(by_locator)
+        return self.driver.find_elements(*by_locator)
     
     def wait_dom_stable(self, timeout=3, interval=0.1):
         wait = WebDriverWait(self.driver, timeout, poll_frequency=interval)
