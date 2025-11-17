@@ -9,23 +9,23 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from src.utils import locator
 from selenium.webdriver import ActionChains
-from selenium.common.exceptions import TimeoutException
-from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import TimeoutException, StaleElementReferenceException
+from src.pages.base_page import BasePage
+from src.pages.account_page import AccountPage
 
 class TestLoginPageCheck:
     #테스트 페이지 : https://accounts.elice.io/accounts/
     skip_test = True
-    
     @pytest.fixture(autouse=True) 
     def setup(self, driver_browser): 
         self.driver = driver_browser 
         self.wait = WebDriverWait(self.driver, 20)
         self.actions = ActionChains(self.driver)
+        self.account_page = AccountPage(self.driver)
         self.driver.get("https://accounts.elice.io/accounts/")
     
     def test_login_page_info(self):
-        self.wait.until(
-                EC.presence_of_element_located(locator.LOGIN_LOGO_IMG))
+        self.account_page.wait_presence(locator.LOGIN_LOGO_IMG)
         element_locators = [
             locator.LOGIN_EMAIL_FORM,
             locator.LOGIN_PW_FORM,
@@ -50,7 +50,7 @@ class TestLoginPageCheck:
     def test_create_account_page_info(self):
         self.wait.until(EC.element_to_be_clickable(locator. ACCOUNT_SIGNUP_BTN)).click()
         element_locator = [
-            locator.LOGIN_KAKAO,
+            locator.SIGNUP_KAKAO_BTN,
             locator.SIGNUP_EMAIL_BTN,
             locator.SIGNUP_LOGIN_BTN,
             locator.LOGIN_SHOW_MORE
@@ -74,7 +74,7 @@ class TestLoginPageCheck:
         new_tab = None
 
         try:
-            self.wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "a[href*='accounts/signup']"))).click()
+            self.wait.until(EC.element_to_be_clickable(locator.ACCOUNT_SIGNUP_BTN)).click()
             self.wait.until(EC.url_contains("signup"))
             initial_handles = self.driver.window_handles 
             self.wait.until(EC.element_to_be_clickable(locator.SIGNUP_KAKAO_BTN)).click()
@@ -99,7 +99,6 @@ class TestLoginPageCheck:
 
     # TC-015
     def test_create_account_with_email_page(self):
-    
         try:
             self.wait.until(EC.element_to_be_clickable(locator.ACCOUNT_SIGNUP_BTN)).click()
             self.wait.until(EC.url_contains("signup"))
@@ -156,22 +155,53 @@ class TestAccountFunctions:
             print("테스트 실패!")
             raise e
 
+
+    def click_stale_safe(self, by_locator, attempts=3):
+        for i in range(attempts):
+            try:
+                element = self.wait.until(EC.element_to_be_clickable(by_locator))
+                self.driver.execute_script("arguments[0].click();", element)
+                return True 
+            except StaleElementReferenceException:
+                if i < attempts - 1:
+                    print(f"⚠️ Stale Element 발생, {i+1}/{attempts} 재시도...")
+                    self.wait.until(lambda driver: False, timeout=0.5) 
+                    try:
+                        WebDriverWait(self.driver, 3).until(lambda driver: False)
+                    except:
+                        pass
+                else:
+                    raise 
+
     ### 언어설정 테스트 후, 한국어 랜딩페이지로 다시 전환
     def start_lang_test_set(self, lang, test_credit, test: str):
-        self.wait.until(EC.element_to_be_clickable(locator.PROFILE_BTN)).click()
-        lang_btn = self.wait.until(EC.element_to_be_clickable(locator.LANGUAGES_BTN))
-        self.driver.execute_script("arguments[0].click();", lang_btn)
-        languages_btn = self.wait.until(EC.element_to_be_clickable(lang))
-        self.driver.execute_script("arguments[0].click();", languages_btn)
+        self.click_stale_safe(locator.PROFILE_BTN)
+        
+        self.wait.until(EC.presence_of_element_located(locator.LANGUAGES_BTN)) 
+        self.click_stale_safe(locator.LANGUAGES_BTN)
+        
+        self.wait.until(EC.presence_of_element_located(lang))
+        self.click_stale_safe(lang)
+        
         self.wait.until(EC.text_to_be_present_in_element(test_credit, test))
     
     def reset_lang_to_kr(self):
         try:
-            self.wait.until(EC.element_to_be_clickable(locator.PROFILE_BTN)).click()
-            self.wait.until(EC.element_to_be_clickable(locator.LANGUAGES_BTN)).click()
+            profile_back = self.wait.until(EC.element_to_be_clickable(locator.PROFILE_BTN))
+            self.driver.execute_script("arguments[0].click();", profile_back)
+
+            self.wait.until(EC.presence_of_element_located(locator.LANGUAGES_BTN)) 
+
+            lang_list = self.wait.until(EC.element_to_be_clickable(locator.LANGUAGES_BTN))
+            self.driver.execute_script("arguments[0].click();", lang_list)
+
+            self.wait.until(EC.presence_of_element_located(locator.LANGUAGES_KR)) 
+
             kr_btn = self.wait.until(EC.element_to_be_clickable(locator.LANGUAGES_KR))
             self.driver.execute_script("arguments[0].click();", kr_btn)
+ 
             self.wait.until(EC.text_to_be_present_in_element(locator.CREDIT_BTN_KR, "크레딧"))
+            
         except Exception as e:
             print(f"❌언어 초기화 실패")
             raise e
@@ -189,7 +219,6 @@ class TestAccountFunctions:
     def test_language_change_kr(self):
         try:
             self.start_lang_test_set(locator.LANGUAGES_KR, locator.CREDIT_BTN_KR, "크레딧")
-            self.reset_lang_to_kr()
         except Exception as e:
             print(f"테스트 실패: 오류 발생{e}")
             raise e
@@ -213,13 +242,28 @@ class TestAccountFunctions:
             raise e
     
        
-class TestAccountInfoSettings():
+class TestAccountInfoSettings:
     # 테스트페이지: https://qaproject.elice.io/ai-helpy-chat
-    @pytest.fixture(autouse="True")
-    def setup(self, driver_browser): 
+    @pytest.fixture(autouse=True)
+    def setup_account_page(self, driver_browser): 
         self.driver = driver_browser 
         self.wait = WebDriverWait(self.driver, 15)
         self.actions = ActionChains(self.driver)
+        page = AccountPage(self.driver)
+
+        
+        test_url = "https://accounts.elice.io/"
+        new_accout_page = set(self.driver.window_handles)
+        self.original_window = self.driver.current_window_handle
+
+        ### 계정페이지 이동
+        self.wait.until(EC.presence_of_element_located(locator.PROFILE_BTN)).click()
+        self.wait.until(EC.element_to_be_clickable(locator.ACCOUNT_MGMT)).click()
+        self.wait.until(EC.new_window_is_opened(new_accout_page))
+        all_tabs = self.driver.window_handles
+        new_tab = [w for w in all_tabs if w != self.original_window][0]
+        self.driver.switch_to.window(new_tab)
+        self.wait.until(EC.url_contains(test_url))
 
         yield
 
@@ -237,23 +281,12 @@ class TestAccountInfoSettings():
         except Exception as e:
             print(f"Teardown 과정에서 오류 발생: {e}")
 
-    def account_tabs_set(self):
-        test_url = "https://accounts.elice.io/"
-        new_accout_page = set(self.driver.window_handles)
-        self.original_window = self.driver.current_window_handle
-        
-        self.wait.until(EC.presence_of_element_located(locator.PROFILE_BTN)).click()
-        self.wait.until(EC.element_to_be_clickable(locator.ACCOUNT_MGMT)).click()
-        self.wait.until(EC.new_window_is_opened(new_accout_page))
-        all_tabs = self.driver.window_handles
-        new_tab = [w for w in all_tabs if w != self.original_window][0]
-        self.driver.switch_to.window(new_tab)
-        self.wait.until(EC.url_contains(test_url))
+    
 
     # TC-021
-    def test_account_mgmt_page(self):
+    def test_account_mgmt_page(self,):
         test_url = "https://accounts.elice.io/"
-        self.account_tabs_set()
+        
         try:
             assert test_url in self.driver.current_url, "❌ 페이지 검증 실패"
             
@@ -279,7 +312,7 @@ class TestAccountInfoSettings():
             "계정 탈퇴"
         ]
         SECTION_HEADERS = (By.XPATH, "//h2")
-        self.account_tabs_set()
+        
         try:
             header_elements = self.wait.until(EC.presence_of_all_elements_located(SECTION_HEADERS))
             actual_headers = [e.text.strip() for e in header_elements if e.text.strip()]
@@ -291,23 +324,43 @@ class TestAccountInfoSettings():
             self.driver.switch_to.window(self.original_window)
             self.driver.find_element(By.TAG_NAME, "body").click()
     
-
+    def get_stale_safe_texts(self, locator, attempts=3, timeout=5):
+        for i in range(attempts):
+            try:
+                header_elements = self.wait.until(EC.presence_of_all_elements_located(locator))
+   
+                actual_headers = [e.text.strip() for e in header_elements if e.text.strip()]
+                
+                return actual_headers
+            
+            except StaleElementReferenceException:
+                if i < attempts - 1:
+                    print(f"⚠️ 텍스트 추출 중 Stale Element 발생! {i + 1}/{attempts} 재시도.")
+                    try:
+                        WebDriverWait(self.driver, 0.1).until(lambda driver: False) 
+                    except:
+                        pass
+                else:
+                    raise
+        return []
+    
     # TC-023
     def test_account_mgmt_page_org(self):
-        self.account_tabs_set()
-        
         self.wait.until(EC.presence_of_element_located(locator.ACCOUNT_ORG_BTN)).click()
         EXPECTED_LIST = [
             "내 기관",
             "헬프 센터",
         ]
-        SECTION_HEADERS = (By.XPATH, "//h2")
+        SECTION_HEADERS = (By.CSS_SELECTOR, "h2")
         try:
-            header_elements = self.wait.until(EC.presence_of_all_elements_located(SECTION_HEADERS))
-            actual_headers = [e.text.strip() for e in header_elements if e.text.strip()]
-            assert all(s in actual_headers for s in EXPECTED_LIST), "일부 섹션 누락"
-        except TimeoutException:
-            raise AssertionError ("목록 로딩 시간 초과")
+            actual_headers = self.get_stale_safe_texts(SECTION_HEADERS)
+            if not actual_headers:
+                raise Exception("섹션 헤더 텍스트 추출에 실패했습니다 (모든 재시도에서 Stale/Timeout 발생).")
+            assert sorted(actual_headers) == sorted(EXPECTED_LIST), f"헤더 불일치. 예상: {EXPECTED_LIST}, 실제: {actual_headers}"
+            
+        except Exception as e:
+            print(f"테스트 실패: 오류 발생{e}")
+            raise e
         finally:
             self.driver.close()
             self.driver.switch_to.window(self.original_window)
@@ -315,7 +368,6 @@ class TestAccountInfoSettings():
     
     # TC-024
     def test_verify_all_basic_info_texts(self):
-        self.account_tabs_set()
         EXPECTED_BASIC_INFO = [
             "기본 정보", 
             "이름",
@@ -356,7 +408,7 @@ class TestAccountInfoSettings():
         
     # TC-025
     def test_name_info_edit_to_other_name(self):
-        self.account_tabs_set()
+        
         all_btn = self.driver.find_elements(By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
 
         try:
@@ -389,7 +441,7 @@ class TestAccountInfoSettings():
     
     # TC-026
     def test_name_info_edit_cancel(self):
-        self.account_tabs_set()
+        
         all_btn = self.driver.find_elements(By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
         try:
             if len(all_btn) > 0:
@@ -408,7 +460,7 @@ class TestAccountInfoSettings():
     
     # TC-027
     def test_email_info_edit_cancel(self):
-        self.account_tabs_set()
+        
         all_btn = self.driver.find_elements(By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
         try:
             if len(all_btn) > 0:
@@ -426,7 +478,7 @@ class TestAccountInfoSettings():
             pytest.fail(f"동작을 정상적으로 실행하지 않음 {e}")
     
     def test_phone_number_info_edit_cancel(self):
-        self.account_tabs_set()
+        
         all_btn = self.driver.find_elements(By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
         try:
             if len(all_btn) > 0:
@@ -444,7 +496,7 @@ class TestAccountInfoSettings():
             pytest.fail(f"동작을 정상적으로 실행하지 않음 {e}")
 
     def test_pw_info_edit_cancel(self):
-        self.account_tabs_set()
+        
         all_btn = self.driver.find_elements(By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
         try:
             if len(all_btn) > 0:
@@ -463,40 +515,29 @@ class TestAccountInfoSettings():
     
     # TC-031
     def test_phone_verification_modal(self):
-        self.account_tabs_set()
+        
         btn = self.wait.until(EC.element_to_be_clickable((By.XPATH, "//button[text()='휴대폰 인증']")))
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", btn)
         btn.click()
         modal_container_locator = (By.CSS_SELECTOR, 'div.imp-dialog.certification-danal')
 
         try:
-            # 2. 모달 컨테이너가 팝업되어 나타날 때까지 대기
             self.wait.until(EC.visibility_of_element_located(modal_container_locator))
             print("모달 컨테이너 팝업 확인.")
-            
-            # 3. 메인 문서(<iframe> 밖)에 있는 닫기 버튼 찾기 및 클릭
-            # .imp-close는 modal_container 내부에 있습니다.
             close_btn_locator = (By.CSS_SELECTOR, f'{modal_container_locator[1]} .imp-close')
             close_btn = self.wait.until(EC.element_to_be_clickable(close_btn_locator))
             close_btn.click()
-            
-            # 4. 모달 창이 닫힐 때까지 대기
             self.wait.until(EC.invisibility_of_element_located(modal_container_locator))
             print("모달 창 닫기 성공 및 사라짐 확인.")
         
         except TimeoutException as e:
-                # 이 예외는 요소가 나타나지 않거나 사라지지 않을 때 발생합니다.
                 print(f"테스트 실패: 모달 컨테이너나 닫기 버튼을 찾지 못했거나 모달이 닫히지 않았습니다. 오류: {e}")
                 raise e
 
         finally:
-                # <iframe> 모달의 경우, 프레임 전환을 하지 않았으므로 default_content()는 불필요하지만,
-                # 안전을 위해 항상 호출한다고 가정하고 추가할 수 있습니다.
-                # self.driver.switch_to.default_content() 
             pass
     # TC - 032
     def test_digital_certificate_pop_up(self):
-        self.account_tabs_set()
         main_window_handle = self.driver.window_handles
         btn = self.wait.until(EC.element_to_be_clickable((By.XPATH, "//button[text()='공동인증서 인증']")))
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'})", btn)
@@ -520,7 +561,7 @@ class TestAccountInfoSettings():
     
     # TC-033
     def test_account_link_other_apps_list(self):
-        self.account_tabs_set()
+        
 
         # 1. 로케이터(튜플 형태)만 정의합니다. (요소를 찾지 않습니다.)
         APP_LIST_LOCATOR = (By.CSS_SELECTOR, ".MuiBox-root li[class*='css-']")
@@ -532,7 +573,7 @@ class TestAccountInfoSettings():
             assert "연결하기" or "Connect" in text, f"테스트 실패: 항목 '{text}'에서 '연결하기' 텍스트를 찾을 수 없습니다."
     
     def _click_and_verify_popup(self, service_name):
-        self.account_tabs_set()
+        
         original_windows = self.driver.window_handles
         
         li_locator = (By.XPATH, f"//p[text()='{service_name}']/ancestor::li[1]")
@@ -596,7 +637,7 @@ class TestAccountInfoSettings():
     
     # TC-050
     def test_org_qa_page_open(self):
-        self.account_tabs_set()
+        
         original_window_handles = self.driver.window_handles
         try:
             self.wait.until(EC.presence_of_element_located(locator.ACCOUNT_ORG_BTN)).click()
@@ -612,7 +653,7 @@ class TestAccountInfoSettings():
     
     # TC-053
     def test_org_help_center_page_open(self):
-        self.account_tabs_set()
+        
         original_window_handles = self.driver.window_handles
         try:
             self.wait.until(EC.presence_of_element_located(locator.ACCOUNT_ORG_BTN)).click()
@@ -629,7 +670,6 @@ class TestAccountInfoSettings():
    
    # TC-041
     def test_promotion_toggle(self):
-        self.account_tabs_set()
         try:
             off = self.wait.until(EC.presence_of_element_located(locator.PROMOTION_BTN_OFF))
             self.driver.execute_script("arguments[0].scrollIntoView(true);", off)
@@ -642,19 +682,29 @@ class TestAccountInfoSettings():
             print(f"테스트 실패: 오류 발생{e}")
             raise e
 
+    def click_stale_safe(self, by_locator, attempts=3):
+        for i in range(attempts):
+            try:
+                self.wait.until(EC.element_to_be_clickable(by_locator))
+                element = self.driver.find_element(*by_locator)
+                element.click()
+                return True 
+            except StaleElementReferenceException:
+                if i < attempts - 1:
+                    self.wait.until(lambda driver: False, timeout=0.5) 
+                    print(f"⚠️ Stale Element 발생, {i+1}번째 재시도...")
+                    continue
+                else:
+                    raise 
+
     def select_language_preference(self, language):
-        self.account_tabs_set()
         try:
-            language_btn = self.wait.until(EC.element_to_be_clickable(locator.LANGUAGE_PREFERENCE_BTN))
-            self.driver.execute_script("arguments[0].scrollIntoView(true);", language_btn)
-            self.driver.execute_script("arguments[0].click();", language_btn)
-            changed_lang = self.wait.until(EC.element_to_be_clickable(language))
-            self.driver.execute_script("arguments[0].click();", changed_lang)
-            assert changed_lang, "언어 선택 실패"
-            lang_list_btn = self.wait.until(EC.element_to_be_clickable(locator.LANGUAGE_PREFERENCE_BTN))
-            self.driver.execute_script("arguments[0].click();", lang_list_btn)
-            lang_btn = self.wait.until(EC.element_to_be_clickable(locator.LANGUAGE_PREFERENCE_KR))
-            self.driver.execute_script("arguments[0].click();", lang_btn)
+            lang_prefer = self.wait.until(EC.presence_of_element_located(locator.LANGUAGE_PREFERENCE_BTN))
+            self.driver.execute_script("arguments[0].scrollIntoView(true);", lang_prefer)
+            self.click_stale_safe(locator.LANGUAGE_PREFERENCE_BTN)
+            self.click_stale_safe(language)
+            self.click_stale_safe(locator.LANGUAGE_PREFERENCE_BTN)
+            self.click_stale_safe(locator.LANGUAGE_PREFERENCE_KR)
             self.wait.until(EC.text_to_be_present_in_element(locator.LANGUAGE_PREFERENCE_KR, "한국어 - 한국어(대한민국)"))
         except Exception as e:
             print(f"테스트 실패: 오류 발생{e}")
@@ -666,17 +716,13 @@ class TestAccountInfoSettings():
     def test_set_language_preference_to_eng(self):
             self.select_language_preference(locator.LANGUAGE_PREFERENCE_ENG)
        
-    
     def test_set_language_preference_to_th(self):
             self.select_language_preference(locator.LANGUAGE_PREFERENCE_TH)
 
-    
     def test_set_language_preference_to_jp(self):
             self.select_language_preference(locator.LANGUAGE_PREFERENCE_JP)
        
-    
     def test_withdraw_btn(self):
-        self.account_tabs_set()
         withdraw_form = self.wait.until(EC.element_to_be_clickable(locator.WITHDRAW_BUTTON))
         self.driver.execute_script("arguments[0].scrollIntoView(true);", withdraw_form)
         withdraw_form.click()
@@ -693,7 +739,6 @@ class TestAccountLogOut:
         self.actions = ActionChains(self.driver)
         
         # TC-011
-    
     def test_account_logout(self):
         self.wait.until(EC.element_to_be_clickable(locator.PROFILE_BTN)).click()
         logout = self.wait.until(EC.visibility_of_element_located(locator.LOGOUT_BTN))
