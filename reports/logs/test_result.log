@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 251113-08:44:04 | ✅ 성공 | test_create_chat
 251113-08:44:07 | ✅ 성공 | test_chat_sort
 251113-08:44:23 | ✅ 성공 | test_keyword_search
@@ -1194,3 +1195,5 @@
 251117-15:30:36 | ✅ 성공 | test_delete_cancel
 251117-15:30:42 | ✅ 성공 | test_delete
 251117-15:31:01 | ✅ 성공 | test_session_load
+=======
+>>>>>>> main

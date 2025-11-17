@@ -19,8 +19,16 @@ PROFILE_BTN = (By.CSS_SELECTOR, "[class*='MuiAvatar']")
 ACCOUNT_MGMT = (By.CSS_SELECTOR ,"a[href*='accounts']")
 ACCOUNT_INFO_BTN = (By.CSS_SELECTOR, 'a[href*="/members/account"]')
 ACCOUNT_ORG_BTN = (By.XPATH, "//a[text()='내 기관']")
-
 ALL_INFO_EDIT_BUTTONS = (By.XPATH, "//table//button[./svg[@data-testid='EditOutlinedIcon']]")
+PROMOTION_BTN_OFF = (By.CSS_SELECTOR, 'input[value="false"][class*="input MuiSwitch"]')
+PROMOTION_BTN_ON = (By.CSS_SELECTOR, 'input[value="true"][class*="input MuiSwitch"]')
+WITHDRAW_BUTTON = (By.CSS_SELECTOR, 'button.MuiButton-outlinedError.MuiButton-sizeSmall')
+LANGUAGE_PREFERENCE_BTN = (By.ID, "mui-component-select-locale")
+LANGUAGE_PREFERENCE_KR = (By.CSS_SELECTOR, "[data-value='ko-KR']")
+LANGUAGE_PREFERENCE_ENG = (By.CSS_SELECTOR, "[data-value='en-US']")
+LANGUAGE_PREFERENCE_TH = (By.CSS_SELECTOR, "[data-value='th-TH']")
+LANGUAGE_PREFERENCE_JP = (By.CSS_SELECTOR, "[data-value='ja-JP']")
+
 # NAME_EDIT_BTN = (By.XPATH, "//td[text()='이름']/following-sibling::td//button")
 # EMAIL_EDIT_BTN = (By.XPATH, "//td[text()='이메일']/following-sibling::td//button")
 # PASSWORD_EDIT_BTN = (By.XPATH, "//td[text()='비밀번호']/following-sibling::td//button")
@@ -42,23 +50,27 @@ LANGUAGES_TH = (By.XPATH, "//p[text()='ไทย (ไทย)']")
 # 고객 센터
 CS_CONTAINER = (By.ID, "ch-plugin-script-iframe")
 CS_BTN = (By.XPATH, "//p[text()='고객 센터']")
-CS_X_BTN = (By.CSS_SELECTOR, "[data-ch-testid='launcher']")
-CS_CARD = (By.CSS_SELECTOR, "[class*='HomeCard']")
-
-# 로그인
+CS_X_BTN = (By.CSS_SELECTOR, "div[data-ch-testid='minimize-button']")
+CS_CARD = (By.CSS_SELECTOR, "a[class*='Homestyled_']")
+CS_CHAT_BTN = (By.CSS_SELECTOR, "a[data-ch-testid='new-chat-button']")
+CS_HEADER = (By.CSS_SELECTOR, "[class*='HomeHeaderstyled_']")
+CS_MESSAGE_FORM = (By.ID, "message_input")
 LOGOUT_BTN = (By.XPATH, "//p[text()='로그아웃']")
-LOGIN_LOGO_IMG = (By.XPATH, "//img[@alt='header_logo']")
-LOGIN_EMAIL_FORM = (By.NAME, "loginID")
-LOGIN_PW_FORM = (By.NAME, "password")
-LOGIN_BTN = (By.ID, ":r3:")
-LOGIN_KAKAO = (By.XPATH, "//tagname[aria-label@='kakao']")
+LOGIN_LOGO_IMG = (By.CSS_SELECTOR, "[alt='header_logo']")
+LOGIN_EMAIL_FORM = (By.CSS_SELECTOR, "[placeholder='Email']")
+LOGIN_PW_FORM = (By.CSS_SELECTOR, "[id*='PasswordTextField']")
+LOGIN_BTN = (By.CSS_SELECTOR, "[class*='css-1je5uli']")
+LOGIN_KAKAO = (By.CSS_SELECTOR, "[aria-label='Kakao']")
 LOGIN_SHOW_MORE = (By.XPATH, "//p[text()='Show more']")
-ACCOUNT_SIGNUP_BTN = (By.CSS_SELECTOR, "a[href*='/accounts/signup?']")
-
-# 채팅 입력
-CHAT_TEXTAREA = (By.CSS_SELECTOR, "#message-composer textarea") # 새 대화 메시지 입력 영역 # (By.CSS_SELECTOR, 'textarea[placeholder="메시지를 입력하세요..." ]')
+ACCOUNT_SIGNUP_BTN = (By.CSS_SELECTOR, "a[href*='/accounts/signup']")
+SIGNUP_KAKAO_BTN = (By.XPATH, "//button[@aria-label='Kakao']")
+SIGNUP_EMAIL_BTN = (By.XPATH, "//button[text()='Create account with email']")
+SIGNUP_LOGIN_BTN = (By.LINK_TEXT, "Login")
+CHAT_TEXTAREA = (By.CSS_SELECTOR, 'textarea[placeholder="메시지를 입력하세요..." ]') #새 대화 메시지 입력 영역
 CHAT_SEND_BTN = (By.ID, "chat-submit") # 새 대화 메시지 전송 버튼
 HIDDEN_X_BTN = (By.CSS_SELECTOR, "[data-testid='xmarkIcon']") # 채팅 고급기능 취소 버튼
+USAGE_LINK = (By.CSS_SELECTOR, "[href*='cluud/usage]")
+ORG_LINK = (By.CSS_SELECTOR, "[href*='admin/org]")
 
 # 히스토리
 HISTORY_LIST = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list']") # 히스토리 리스트 루트
