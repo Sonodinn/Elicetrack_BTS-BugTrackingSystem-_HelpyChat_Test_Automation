@@ -25,7 +25,7 @@ logger.setLevel(logging.INFO)
 def browser():
     # ## 함수 실행시에 새로운 브라우저 불러옵니다.
     chrome_options = Options()
-    
+    driver.set_window_size(1920, 1080)
     is_ci_mode = os.environ.get("CI_MODE") == "true"
     
     if is_ci_mode:

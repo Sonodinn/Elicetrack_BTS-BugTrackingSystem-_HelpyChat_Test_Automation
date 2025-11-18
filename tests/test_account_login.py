@@ -36,7 +36,7 @@ class TestLoginPageCheck:
         try:
             for elements in element_locators:
                 print(f"DEBUG: 찾는 요소 로케이터: {elements}")
-                element_objects = self.account.wait_presence(elements)
+                element_objects = self.account.wait_visibility_element(elements)
                 assert element_objects is not None, f"요소가 없습니다.{element_objects}"
             
         except Exception as e:
@@ -55,7 +55,7 @@ class TestLoginPageCheck:
         try:
             for elements in element_locator:
                 print(f"DEBUG: 찾는 요소 로케이터: {elements}")
-                element_object = self.account.wait_presence(elements)
+                element_object = self.account.wait_visibility_element(elements)
                 assert element_object is not None, f"테스트 실패"
             self.driver.back()
         except Exception as e:
