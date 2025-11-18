@@ -3,6 +3,7 @@ pipeline {
 
     environment {
         VENV_DIR = '.venv'
+        VIRTUAL_DISPLAY_ARGS = '-screen 0 1920x1080x24'
     }
 
     stages {
@@ -14,7 +15,7 @@ pipeline {
                     
                     git url: 'https://kdt-gitlab.elice.io/qa_track/class_02/qa-project1/team_1/bts_team1.git', 
                         branch: branchToCheckout,
-                        credentialsId: '332ea6af-197d-464a-be8f-3385c224d2b6' 
+                        credentialsId: 'fd47e6c0-3fa5-480e-81e0-5bf681800e21' 
                 }
             }
         } // stage('Checkout') 닫기
@@ -34,11 +35,13 @@ pipeline {
         stage('Run Tests') {
             steps {
                 echo "테스트 실행 중..."
-                sh '''
+                withEnv(['CI_MODE=true']) {
+                    sh '''
                     . $VENV_DIR/bin/activate
-                    
-                    pytest tests/test_account_login.py --maxfail=3 --disable-warnings -v --junitxml=test_results.xml
-                '''
+                    xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
+                        pytest tests/test_account_login.py --maxfail=3 --disable-warnings -v --junitxml=test_results.xml
+                    '''
+                }
             }
             post {
                 always {
