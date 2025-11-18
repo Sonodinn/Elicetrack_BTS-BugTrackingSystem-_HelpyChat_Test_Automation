@@ -113,6 +113,8 @@ TRASH_BUTTON_XPATH = "./div[3]/button[2]"
 DELETE_BUTTON_LOCATOR = (By.XPATH, "//p[text()='삭제']")
 SEARCH_INPUT = (By.CSS_SELECTOR, "input[placeholder='대화 검색...']")
 
+CHAT_COPY_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-copy")]]')
+
 # 메시지 편집
 LAST_BUBBLE = (By.CSS_SELECTOR, "div[role='article']:last-child")
 EDIT_ICON = (By.CSS_SELECTOR, "[data-testid='penIcon']")
