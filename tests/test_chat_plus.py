@@ -130,7 +130,6 @@ class TestPlusCreateImage:
         self.deep_dive(chat_plus_page, driver_browser)
 
     def test_chatplus_deep_cancel(self, chat_plus_page, driver_browser):
-        self.deep_dive(chat_plus_page, driver_browser)
         deep_cancel = chat_plus_page.wait_visibility_element((locator.CANCEL_BUTTON_LOCATOR))
         driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", deep_cancel)
         deep_cancel.click()
