@@ -68,6 +68,7 @@ SIGNUP_LOGIN_BTN = (By.LINK_TEXT, "Login")
 USAGE_LINK = (By.CSS_SELECTOR, "[href*='cluud/usage]")
 ORG_LINK = (By.CSS_SELECTOR, "[href*='admin/org]")
 AC_EDIT_BTN = (By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
+PROFILE_DROPDOWN = (By.CSS_SELECTOR, "[class*='MuiMenu-paper']")
 
 # 채팅
 PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']") # 새 대화 + 버튼
@@ -130,3 +131,6 @@ EDIT_ICON = (By.CSS_SELECTOR, "button[data-testid='penIcon'], button.edit-messag
 EDIT_TEXTAREA = (By.CSS_SELECTOR, "textarea#edit-chat-input") # EDIT_TEXTAREA = (By.CSS_SELECTOR, "textarea#edit-chat-input")
 EDIT_CANCEL_BTN = (By.CSS_SELECTOR, "div.flex.justify-end.gap-4 > button:not(.confirm-edit)") # EDIT_CANCEL_BTN = (By.CSS_SELECTOR, "button.cancel-edit")
 EDIT_CONFIRM_BTN = (By.CSS_SELECTOR, "button.confirm-edit")
+
+CHAT_IMAGE_X_BTN = (By.CSS_SELECTOR, "[aria-label*='Close']")
+CHAT_DEEP_START_BTN = (By.CLASS_NAME, "bg-primary")
