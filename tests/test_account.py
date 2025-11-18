@@ -356,7 +356,7 @@ class TestAccountInfoSettings:
                 print("이름 수정 버튼이 보이지 않습니다.")
             
             self.account.wait_clickable((By.NAME, "fullname"))
-            self.account.wait_presence((By.XPATH, "//button[text()='취소']")).click()
+            self.account.wait_presence(locator.CANCEL_BUTTON_LOCATOR).click()
             original_name = self.account.wait_text_in_element((By.XPATH, "//p[text()='team1a']"), "team1a")
             assert original_name is True, "테스트 실패: 취소되지 않음"
             
@@ -374,7 +374,7 @@ class TestAccountInfoSettings:
                 print("이메일 수정 버튼이 보이지 않습니다.")
             
             self.account.wait_clickable((By.NAME, "to"))
-            self.account.wait_presence((By.XPATH, "//button[text()='취소']")).click()
+            self.account.wait_presence(locator.CANCEL_BUTTON_LOCATOR).click()
             original_email = self.account.wait_text_in_element((By.XPATH, "//p[text()='team1@elice.com']"), "team1@elice.com")
             assert original_email is True, "테스트 실패: 취소되지 않음"
             
@@ -391,7 +391,7 @@ class TestAccountInfoSettings:
                 print("이메일 수정 버튼이 보이지 않습니다.")
             
             self.account.wait_clickable((By.NAME, "to"))
-            self.account.wait_presence((By.XPATH, "//button[text()='취소']")).click()
+            self.account.wait_presence(locator.CANCEL_BUTTON_LOCATOR).click()
             original_email = self.account.wait_text_in_element((By.XPATH, "//p[text()='휴대폰 번호를 등록해주세요.']"), "휴대폰 번호를 등록해주세요.")
             assert original_email is True, "테스트 실패: 취소되지 않음"
             
@@ -408,7 +408,7 @@ class TestAccountInfoSettings:
                 print("이메일 수정 버튼이 보이지 않습니다.")
             
             self.account.wait_clickable((By.NAME, "password"))
-            self.account.wait_presence((By.XPATH, "//button[text()='취소']")).click()
+            self.account.wait_presence(locator.CANCEL_BUTTON_LOCATOR).click()
             original_email = self.account.wait_text_in_element((By.XPATH, "//p[text()='********']"), "********")
             assert original_email is True, "테스트 실패: 취소되지 않음"
             
