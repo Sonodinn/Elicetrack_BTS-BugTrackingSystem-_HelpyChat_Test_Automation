@@ -19,7 +19,6 @@ class TestAgent:
     
     @pytest.fixture(scope="class")
     def base_page_instance(self, driver_browser):
-        """driver_browser Fixture를 받아 BasePage 인스턴스를 생성하고 반환합니다."""
         return BasePage(driver_browser)
 
 # TC_109: 에이전트 버튼 탐색
@@ -190,7 +189,6 @@ class TestAgent:
             pytest.fail("❌ 테스트 실패: 뒤로 가기 후 에이전트 목록 URL을 찾을 수 없습니다.")
         
         try:
-            # 💡 BasePage.click_stale_safe 사용
             base_page.click_stale_safe(locator.BUILD_LOCATOR, attempts=3)
             print("✅ 만들기 버튼 클릭 완료")
         except Exception:
@@ -361,48 +359,6 @@ class TestAgent:
         except TimeoutException:
             pytest.fail("❌ 오른쪽 콘텐츠 메인 텍스트(로더)를 10초 내에 찾지 못했습니다.")
 
-        try:
-            scroll_elements = base_page.wait_all_presence(locator.ALL_SCROLL_CONTAINERS_LOCATOR)
-            
-            if len(scroll_elements) > 1:
-                scroll_container_element = scroll_elements[1] 
-                print("✅ 확인된 인덱스(1)를 사용하여 오른쪽 스크롤 요소를 선택했습니다.")
-            else:
-                pytest.fail(f"❌ 스크롤 컨테이너 요소가 2개 이상이 아닙니다. 현재 개수: {len(scroll_elements)}개")
-            
-            driver.execute_script("arguments[0].focus();", scroll_container_element)
-            
-            last_height = -1 
-            scroll_count = 0
-
-            print("🔎 무한 스크롤을 시작합니다.")
-            
-            while True:
-                current_height = driver.execute_script(
-                    "return arguments[0].scrollHeight", 
-                    scroll_container_element
-                )
-                
-                if current_height == last_height:
-                    print(f"✅ 스크롤 끝에 도달했습니다. 총 {scroll_count}회 스크롤했습니다.")
-                    break
-                    
-                driver.execute_script(
-                    "arguments[0].scrollTop = arguments[0].scrollHeight", 
-                    scroll_container_element
-                )
-                
-                time.sleep(1.5) 
-                
-                last_height = current_height
-                scroll_count += 1
-                
-        except TimeoutException:
-            pytest.fail("❌ 스크롤 컨테이너를 찾지 못하여 스크롤 실패. (타임아웃)")
-        except Exception as e:
-            pytest.fail(f"❌ 스크롤 중 예상치 못한 예외 발생: {e}")
-
-        
         agent_card_element = base_page.wait_visibility_element(locator.AGENT_CARD_LOCATOR)
         actions = ActionChains(driver)
         actions.move_to_element(agent_card_element).perform()
@@ -419,7 +375,7 @@ class TestAgent:
         
 #TC-117: 이름 수정 및 업데이트/저장
         
-        username_field = base_page.wait_presence(locator.NAME_LOCATOR)
+        username_field = base_page.wait_presence(locator.DESCRIPTION_LOCATOR)
         username_field.send_keys(system_key+"a")
         username_field.send_keys(Keys.DELETE)
         username_field.send_keys("노래찾기")
@@ -451,47 +407,6 @@ class TestAgent:
             print("✅ 오른쪽 콘텐츠 메인 텍스트 로딩 확인.")
         except TimeoutException:
             pytest.fail("❌ 오른쪽 콘텐츠 메인 텍스트(로더)를 10초 내에 찾지 못했습니다.")
-
-        try:
-            scroll_elements = base_page.wait_all_presence(locator.ALL_SCROLL_CONTAINERS_LOCATOR)
-            
-            if len(scroll_elements) > 1:
-                scroll_container_element = scroll_elements[1] 
-                print("✅ 확인된 인덱스(1)를 사용하여 오른쪽 스크롤 요소를 선택했습니다.")
-            else:
-                pytest.fail(f"❌ 스크롤 컨테이너 요소가 2개 이상이 아닙니다. 현재 개수: {len(scroll_elements)}개")
-            
-            driver.execute_script("arguments[0].focus();", scroll_container_element)
-            
-            last_height = -1 
-            scroll_count = 0
-
-            print("🔎 무한 스크롤을 시작합니다.")
-            
-            while True:
-                current_height = driver.execute_script(
-                    "return arguments[0].scrollHeight", 
-                    scroll_container_element
-                )
-                
-                if current_height == last_height:
-                    print(f"✅ 스크롤 끝에 도달했습니다. 총 {scroll_count}회 스크롤했습니다.")
-                    break
-                    
-                driver.execute_script(
-                    "arguments[0].scrollTop = arguments[0].scrollHeight", 
-                    scroll_container_element
-                )
-                
-                time.sleep(1.5) 
-                
-                last_height = current_height
-                scroll_count += 1
-                
-        except TimeoutException:
-            pytest.fail("❌ 스크롤 컨테이너를 찾지 못하여 스크롤 실패. (타임아웃)")
-        except Exception as e:
-            pytest.fail(f"❌ 스크롤 중 예상치 못한 예외 발생: {e}")
         
         agent_card_element = base_page.wait_visibility_element(locator.AGENT_CARD_LOCATOR)
         

@@ -67,14 +67,20 @@ class AgentPage:
         print("✅ 시작 대화 입력 완료")
 
     def save_and_publish_agent(self):
-        
         try:
             make_btn = self.wait.until(EC.element_to_be_clickable(locator.MAKE_BTN_LOCATOR))
             make_btn.click()
             print("✅ 폼 제출 '만들기' 버튼 클릭 완료")
         except TimeoutException:
             raise AssertionError("❌ 폼 제출용 '만들기' 버튼을 찾지 못함")
-            
+        
+        try:
+            org_btn = self.wait.until(EC.element_to_be_clickable(locator.CLICK_ORGANIZATION_BTN_LOCATOR))
+            org_btn.click()
+            print("✅ 기관내 공유 버튼 클릭 완료")
+        except TimeoutException:
+            raise AssertionError("❌ 기관내 공유 버튼을 찾지 못함")    
+        
         try:
             save_btn = self.wait.until(EC.element_to_be_clickable(locator.SAVE_BTN_LOCATOR))
             save_btn.click()
