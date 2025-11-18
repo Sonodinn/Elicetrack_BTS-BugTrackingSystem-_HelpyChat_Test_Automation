@@ -1,20 +1,23 @@
-# src/pages/history_page.py
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
 from src.utils import locator
+from src.pages.base_page import BasePage
 import pytest
 import platform
 
 
-class HistoryPage:
+class HistoryPage(BasePage):
     def __init__(self, driver):
+        super().__init__(driver)
         self.driver = driver
         self.wait = WebDriverWait(driver, 10)
 
-    # 공통 안전 유틸
+    def select_all_key(self):
+        return Keys.COMMAND if platform.system() == "Darwin" else Keys.CONTROL
+
     def safe_click(self, element):
         try:
             element.click()
@@ -39,28 +42,23 @@ class HistoryPage:
                 continue
         return []
 
-    # 기능
     def open_new_chat(self):
         icon = self.wait.until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "svg[data-icon='pen-to-square']"))
         )
-
         btn = self.driver.execute_script(
             "return arguments[0].closest('div[role=button]');",
             icon
         )
         if not btn:
             raise Exception("새 대화 버튼을 찾지 못함")
-
         self.safe_click(btn)
         self.wait.until(EC.element_to_be_clickable(locator.CHAT_TEXTAREA))
 
     def open_first_menu(self):
         item = self.safe_find(locator.HISTORY_ITEM)
-
         menu_btn = item.find_element(By.CSS_SELECTOR, "[data-testid='barsIcon']")
         self.safe_click(menu_btn)
-
         return item
 
     def send_message(self, msg):
@@ -75,8 +73,10 @@ class HistoryPage:
         return first
 
     def wait_message_rendered(self, msg):
+
         def _check(_):
-            bubbles = self.driver.find_elements(By.CSS_SELECTOR, "div[role='article']")
+            bubbles = self.driver.find_elements(*locator.ALL_BUBBLES)
+
             if not bubbles:
                 return False
             try:
@@ -91,8 +91,7 @@ class HistoryPage:
             titles = self.safe_get_texts(locator.HISTORY_ITEM_TITLE)
             if not any(msg in t for t in titles):
                 return False
-            return titles[0] == msg  # 최신순 정렬 확인
-
+            return titles[0] == msg
         WebDriverWait(self.driver, 20).until(_check)
 
     def get_titles(self):
@@ -102,10 +101,19 @@ class HistoryPage:
         btn = self.safe_find(locator.SEARCH_BTN)
         self.safe_click(btn)
 
-        box = self.safe_find(locator.SEARCH_INPUT)
-        box.send_keys(Keys.CONTROL, "a")
-        box.send_keys(Keys.BACKSPACE)
-        return box
+        key = self.select_all_key()
+        self.wait.until(EC.presence_of_element_located(locator.SEARCH_INPUT))
+
+        for _ in range(2):
+            try:
+                box = self.driver.find_element(*locator.SEARCH_INPUT)
+                box.send_keys(key, "a")
+                box.send_keys(Keys.BACKSPACE)
+                return box
+            except StaleElementReferenceException:
+                continue
+
+        return self.driver.find_element(*locator.SEARCH_INPUT)
 
     def get_scroller(self, timeout=10):
         wait = WebDriverWait(self.driver, timeout, poll_frequency=0.2)
@@ -131,27 +139,28 @@ class HistoryPage:
             pytest.skip("스크롤러 없음 → 스킵")
 
     def scroll_to_bottom(self):
-        # Virtuoso 리스트 → a 태그를 직접 선택
         items = self.driver.find_elements(
             By.CSS_SELECTOR,
             "[data-testid='virtuoso-item-list'] a"
         )
         if not items:
             raise Exception("히스토리 없음")
-
         last = items[-1]
         self.driver.execute_script("arguments[0].scrollIntoView(true);", last)
-
         WebDriverWait(self.driver, 5).until(
             lambda d: d.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
         )
 
-class MenuPage:
+
+class MenuPage(BasePage):
     def __init__(self, driver):
+        super().__init__(driver)
         self.driver = driver
         self.wait = WebDriverWait(driver, 10)
 
-    # 공통 안전 유틸
+    def select_all_key(self):
+        return Keys.COMMAND if platform.system() == "Darwin" else Keys.CONTROL
+
     def safe_click(self, el):
         try:
             el.click()
@@ -167,9 +176,7 @@ class MenuPage:
     def safe_finds(self, loc):
         return self.driver.find_elements(*loc)
 
-    # 기능 구현
     def open_first_menu(self):
-        # fresh element
         def _find_item():
             items = self.driver.find_elements(*locator.HISTORY_ITEM)
             return items[0] if items else None
@@ -194,9 +201,8 @@ class MenuPage:
                 return False
 
         WebDriverWait(self.driver, 5, poll_frequency=0.2).until(lambda _: _click_btn())
-
-        fresh_item = WebDriverWait(self.driver, 5).until(lambda _: _find_item())
-        return fresh_item
+        fresh = WebDriverWait(self.driver, 5).until(lambda _: _find_item())
+        return fresh
 
     def click(self, by_locator):
         el = self.driver.find_element(*by_locator)
@@ -209,10 +215,7 @@ class MenuPage:
             )
 
     def select_all(self, element):
-        if platform.system() == "Darwin":
-            element.send_keys(Keys.COMMAND, "a")
-        else:
-            element.send_keys(Keys.CONTROL, "a")
+        element.send_keys(self.select_all_key(), "a")
 
     def rename(self, new_title):
         input_box = self.safe_find((By.CSS_SELECTOR, "input[type='text']"))
@@ -245,6 +248,7 @@ class MenuPage:
                 return True
             except:
                 return False
+
         WebDriverWait(self.driver, 5).until(lambda _: _del())
         self.wait_dialog_closed()
 
@@ -269,7 +273,6 @@ class MenuPage:
         )
 
     def wait_history_stable(self):
-        # '새로 생성한 히스토리가 리스트의 첫 번째 위치'에 올라갈 때까지 대기
         WebDriverWait(self.driver, 10).until(
             lambda d: len(d.find_elements(
                 By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a"
