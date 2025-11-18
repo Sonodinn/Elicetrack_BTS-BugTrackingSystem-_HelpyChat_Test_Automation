@@ -34,6 +34,7 @@ def browser():
         chrome_options.add_argument("--disable-dev-shm-usage")
         chrome_options.add_argument("--window-size=1920,1080")
         chrome_options.add_argument("--disable-gpu")
+        chrome_options.page_load_strategy = 'eager'
     else:
         print("로컬 환경에서 테스트 실행")
     
