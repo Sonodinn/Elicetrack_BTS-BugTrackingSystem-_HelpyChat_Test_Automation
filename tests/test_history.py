@@ -1,4 +1,4 @@
-# tests/test_history_s.py
+# tests/test_history.py
 import pytest
 import time
 from selenium.webdriver.common.by import By
@@ -17,7 +17,7 @@ class TestHistoryNew:
     # TC-054: 히스토리 생성
     def test_history_create(self, driver_browser):
         page = HistoryPage(driver_browser)
-        msg = "test"
+        msg = "제주도 여행 3박 4일 일정 추천"
 
         page.open_new_chat()
         page.send_message(msg)
@@ -42,7 +42,7 @@ class TestHistorySearch:
     def test_search_keyword(self, driver_browser):
         page = HistoryPage(driver_browser)
         box = page.open_search()
-        box.send_keys("test")
+        box.send_keys("제주도")
 
         items = driver_browser.find_elements(By.CSS_SELECTOR, "[cmdk-item]")
         assert items is not None and len(items) > 0, "❌ 테스트 실패: 해당 키워드 결과가 없음"
@@ -61,7 +61,7 @@ class TestHistorySearch:
 
         page = HistoryPage(driver_browser)
         box = page.open_search()
-        box.send_keys("zz99")
+        box.send_keys("zz99(없는 키워드)")
 
         WebDriverWait(driver_browser, 10).until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "[cmdk-empty]"))
@@ -76,7 +76,7 @@ class TestHistoryList:
     # TC-059: 히스토리 정렬
     def test_history_sort(self, driver_browser):
         page = HistoryPage(driver_browser)
-        msg = "test"
+        msg = "히스토리 정렬"
 
         page.open_new_chat()
         page.send_message(msg)
