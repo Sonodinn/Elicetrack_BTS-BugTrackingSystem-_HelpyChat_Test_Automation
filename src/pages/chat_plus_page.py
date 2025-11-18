@@ -6,7 +6,7 @@ from src.pages.base_page import BasePage
 from src.utils import locator
 import time
 
-class ChatPage(BasePage):
+class ChatPlusPage(BasePage):
     def __init__(self, driver_browser):
         self.driver = driver_browser
         self.wait = WebDriverWait(driver_browser, 20)
