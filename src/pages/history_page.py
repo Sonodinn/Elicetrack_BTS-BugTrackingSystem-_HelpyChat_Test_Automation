@@ -6,13 +6,13 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import StaleElementReferenceException
 from selenium.common.exceptions import TimeoutException
-from .base_page import BasePage
+from .base_page_temp import BasePageTemp
 from src.utils import locator
 import platform
 import pytest
 
 
-class HistoryPage(BasePage):
+class HistoryPage(BasePageTemp):
 
     # 새 대화 열기
     def open_new_chat(self):
@@ -164,12 +164,7 @@ class HistoryPage(BasePage):
         except TimeoutException:
             pytest.skip("스크롤러를 찾을 수 없어 테스트를 건너뜀")
 
-
-
-# ---------------------------------------------------------
-# 메뉴 페이지 (이름 변경 / 삭제 안정화 완성)
-# ---------------------------------------------------------
-class MenuPage(BasePage):
+class MenuPage(BasePageTemp):
 
     # 히스토리 첫 번째 항목 메뉴 열기
     def open_first_menu(self):

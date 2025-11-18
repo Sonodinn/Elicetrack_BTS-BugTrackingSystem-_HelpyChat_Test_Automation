@@ -62,10 +62,10 @@ class BasePage:
         return wait.until(EC.invisibility_of_element_located(by_locator))
     
     def find_element(self, by_locator):
-        return self.driver.find_element(by_locator)
+        return self.driver.find_element(*by_locator)
     
     def find_elements(self, by_locator):
-        return self.driver.find_elements(by_locator)
+        return self.driver.find_elements(*by_locator)
     
     def wait_dom_stable(self, timeout=3, interval=0.1):
         wait = WebDriverWait(self.driver, timeout, poll_frequency=interval)
@@ -120,5 +120,3 @@ class BasePage:
                 else:
                     raise
         return []
-    
-    
