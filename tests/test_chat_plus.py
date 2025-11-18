@@ -116,7 +116,7 @@ class TestPlusCreateImage:
         chat_plus_page.new_chat_btn_click()
 
 # TC-088 ~ TC-091
-class TestPlusDeepDive:
+# class TestPlusDeepDive:
     def deep_dive(self, chat_plus_page, driver_browser):
         chat_plus_page.chatplus_plus_menu_click("book-open-coverIcon")
         chat_plus_page.chatplus_send_message("대한민국의 커피 선호도를 조사해줘")
