@@ -144,6 +144,7 @@ class TestAccountFunctions:
                     EC.presence_of_element_located((By.CSS_SELECTOR, x_btn_selector)))
                 x_btn.click()
             except:
+                self.driver.switch_to.default_content()
                 self.driver.find_element(By.TAG_NAME, "body").click()
 
         except Exception as e:
