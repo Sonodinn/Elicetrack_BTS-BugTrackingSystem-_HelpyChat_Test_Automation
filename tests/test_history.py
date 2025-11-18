@@ -1,4 +1,4 @@
-# tests/test_history_s.py
+# tests/test_history.py
 import pytest
 import time
 from selenium.webdriver.common.by import By
