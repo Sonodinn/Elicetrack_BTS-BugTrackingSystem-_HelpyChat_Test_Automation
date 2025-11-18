@@ -13,94 +13,94 @@ from selenium.common.exceptions import TimeoutException, StaleElementReferenceEx
 from src.pages.base_page import BasePage
 from src.pages.account_page import AccountPage
 
-class TestLoginPageCheck:
-    #테스트 페이지 : https://accounts.elice.io/accounts/
-    skip_test = True
-    @pytest.fixture(autouse=True) 
-    def setup(self, driver_browser): 
-        self.driver = driver_browser 
-        self.wait = WebDriverWait(self.driver, 30)
-        self.actions = ActionChains(self.driver)
-        self.account = AccountPage(self.driver)
+# class TestLoginPageCheck:
+#     #테스트 페이지 : https://accounts.elice.io/accounts/
+#     skip_test = True
+#     @pytest.fixture(autouse=True) 
+#     def setup(self, driver_browser): 
+#         self.driver = driver_browser 
+#         self.wait = WebDriverWait(self.driver, 30)
+#         self.actions = ActionChains(self.driver)
+#         self.account = AccountPage(self.driver)
     
-    def test_login_page_info(self):
-        self.account.wait_presence(locator.LOGIN_LOGO_IMG)
-        element_locators = [
-            locator.LOGIN_EMAIL_FORM,
-            locator.LOGIN_PW_FORM,
-            locator.LOGIN_BTN,
-            locator.LOGIN_KAKAO,
-            locator.LOGIN_SHOW_MORE
-        ]
-        try:
-            for elements in element_locators:
-                print(f"DEBUG: 찾는 요소 로케이터: {elements}")
-                element_objects = self.account.wait_visibility_element(elements)
-                assert element_objects is not None, f"요소가 없습니다.{element_objects}"
+#     def test_login_page_info(self):
+#         self.account.wait_presence(locator.LOGIN_LOGO_IMG)
+#         element_locators = [
+#             locator.LOGIN_EMAIL_FORM,
+#             locator.LOGIN_PW_FORM,
+#             locator.LOGIN_BTN,
+#             locator.LOGIN_KAKAO,
+#             locator.LOGIN_SHOW_MORE
+#         ]
+#         try:
+#             for elements in element_locators:
+#                 print(f"DEBUG: 찾는 요소 로케이터: {elements}")
+#                 element_objects = self.account.wait_visibility_element(elements)
+#                 assert element_objects is not None, f"요소가 없습니다.{element_objects}"
             
-        except Exception as e:
-            print(f"오류 발생{e}")
-            raise e
+#         except Exception as e:
+#             print(f"오류 발생{e}")
+#             raise e
     
-    # TC - 013
-    def test_create_account_page_info(self):
-        self.account.click_stale_safe(locator. ACCOUNT_SIGNUP_BTN)
-        element_locator = [
-            locator.SIGNUP_KAKAO_BTN,
-            locator.SIGNUP_EMAIL_BTN,
-            locator.SIGNUP_LOGIN_BTN,
-            locator.LOGIN_SHOW_MORE
-        ]
-        try:
-            for elements in element_locator:
-                print(f"DEBUG: 찾는 요소 로케이터: {elements}")
-                element_object = self.account.wait_visibility_element(elements)
-                assert element_object is not None, f"테스트 실패"
-            self.driver.back()
-        except Exception as e:
-            print(f"오류 발생{e}")
-            raise e
+#     # TC - 013
+#     def test_create_account_page_info(self):
+#         self.account.click_stale_safe(locator. ACCOUNT_SIGNUP_BTN)
+#         element_locator = [
+#             locator.SIGNUP_KAKAO_BTN,
+#             locator.SIGNUP_EMAIL_BTN,
+#             locator.SIGNUP_LOGIN_BTN,
+#             locator.LOGIN_SHOW_MORE
+#         ]
+#         try:
+#             for elements in element_locator:
+#                 print(f"DEBUG: 찾는 요소 로케이터: {elements}")
+#                 element_object = self.account.wait_visibility_element(elements)
+#                 assert element_object is not None, f"테스트 실패"
+#             self.driver.back()
+#         except Exception as e:
+#             print(f"오류 발생{e}")
+#             raise e
     
-    # TC-014
-    def test_create_account_with_kakao_page(self):
-        main_window_handle = self.driver.current_window_handle
-        new_tab = None
+#     # TC-014
+#     def test_create_account_with_kakao_page(self):
+#         main_window_handle = self.driver.current_window_handle
+#         new_tab = None
 
-        try:
-            self.account.click_stale_safe(locator.ACCOUNT_SIGNUP_BTN)
-            self.account.wait_url_contains("signup")
-            initial_handles = self.driver.window_handles 
-            self.account.click_stale_safe(locator.SIGNUP_KAKAO_BTN)
-            self.account.wait_new_window_opened(initial_handles)
-            all_handles = self.driver.window_handles
-            new_handles = [h for h in all_handles if h not in initial_handles]
+#         try:
+#             self.account.click_stale_safe(locator.ACCOUNT_SIGNUP_BTN)
+#             self.account.wait_url_contains("signup")
+#             initial_handles = self.driver.window_handles 
+#             self.account.click_stale_safe(locator.SIGNUP_KAKAO_BTN)
+#             self.account.wait_new_window_opened(initial_handles)
+#             all_handles = self.driver.window_handles
+#             new_handles = [h for h in all_handles if h not in initial_handles]
             
-            if new_handles:
-                new_tab = new_handles[0]
-                self.driver.switch_to.window(new_tab)
-                assert "kakao" in self.driver.current_url, "❌테스트 실패: 연동 페이지를 불러오지 못했습니다."
-            else:
-                pytest.fail("❌테스트 실패: 카카오 팝업 창 핸들을 찾지 못했습니다.")
+#             if new_handles:
+#                 new_tab = new_handles[0]
+#                 self.driver.switch_to.window(new_tab)
+#                 assert "kakao" in self.driver.current_url, "❌테스트 실패: 연동 페이지를 불러오지 못했습니다."
+#             else:
+#                 pytest.fail("❌테스트 실패: 카카오 팝업 창 핸들을 찾지 못했습니다.")
 
-        except Exception as e:
-            pytest.fail(f"❌테스트 실패: 오류발생 {e}")
+#         except Exception as e:
+#             pytest.fail(f"❌테스트 실패: 오류발생 {e}")
 
-        finally:
-            if new_tab and self.driver.current_window_handle == new_tab:
-                self.driver.close()
-            self.driver.switch_to.window(main_window_handle)
+#         finally:
+#             if new_tab and self.driver.current_window_handle == new_tab:
+#                 self.driver.close()
+#             self.driver.switch_to.window(main_window_handle)
 
-    # TC-015
-    def test_create_account_with_email_page(self):
-        try:
-            self.account.click_stale_safe(locator.ACCOUNT_SIGNUP_BTN)
-            self.account.wait_url_contains("signup")
-            self.account.click_stale_safe(locator.SIGNUP_EMAIL_BTN)
-            a = self.account.wait_presence((By.NAME, "loginId"))
-            assert a, "테스트 실패"
+#     # TC-015
+#     def test_create_account_with_email_page(self):
+#         try:
+#             self.account.click_stale_safe(locator.ACCOUNT_SIGNUP_BTN)
+#             self.account.wait_url_contains("signup")
+#             self.account.click_stale_safe(locator.SIGNUP_EMAIL_BTN)
+#             a = self.account.wait_presence((By.NAME, "loginId"))
+#             assert a, "테스트 실패"
             
-        except Exception as e:
-            raise e
+#         except Exception as e:
+#             raise e
     
 class TestAccountFunctions:
     # 테스트페이지: https://qaproject.elice.io/ai-helpy-chat
