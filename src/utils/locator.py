@@ -109,12 +109,19 @@ FINAL_DELETE_BUTTON_LOCATOR = (By.XPATH, "//button[text()='삭제']")
 MY_AGENT_LOCATOR = (By.XPATH, "//a[text()='내 에이전트']")
 LIST_CONTAINER_LOCATOR = (By.CSS_SELECTOR, "div.MuiContainer-root.MuiContainer-maxWidthLg.css-irgchr")
 MY_AGENT_CARD_LOCATOR = (By.CSS_SELECTOR, "a.MuiCard-root")
-PEN_BUTTON_XPATH = "./div[3]/button[1]"
-TRASH_BUTTON_XPATH = "./div[3]/button[2]"
+PEN_BUTTON_LOCATOR = (By.XPATH, "./div[3]/button[1]")
+TRASH_BUTTON_LOCATOR = (By.XPATH, "./div[3]/button[2]")
 DELETE_BUTTON_LOCATOR = (By.XPATH, "//p[text()='삭제']")
 SEARCH_INPUT = (By.CSS_SELECTOR, "input[placeholder='대화 검색...']")
 
+#기본채팅
+LAST_ELEMENT_LOCATOR = (By.XPATH, '(//div[contains(@class, "overflow-y-auto")])[1]/*[last()]')
 CHAT_COPY_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-copy")]]')
+LIKE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-thumbs-up")]]')
+CLOSE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-x")]]')
+PUSH_BUTTON_LOCATOR = (By.XPATH, "//button[@id='submit-feedback']")
+TOAST_SUCCESS_LOCATOR = (By.XPATH, "//li[div/div[text()='피드백이 업데이트되었습니다']]")  
+DISLIKE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-thumbs-down")]]')
 
 # 메시지 편집
 LAST_BUBBLE = (By.CSS_SELECTOR, "div[role='article']:last-child")

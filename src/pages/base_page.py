@@ -58,6 +58,10 @@ class BasePage:
         wait = self._get_wait_object(timeout)
         return wait.until(EC.text_to_be_present_in_element(by_locator, text))
 
+    def wait_text_in_element_value(self, by_locator, value_: str, timeout=None):
+        wait = self._get_wait_object(timeout)
+        return wait.until(EC.text_to_be_present_in_element_value(by_locator, value_))
+    
     def wait_url_contains(self, by_url: str, timeout=None):
         wait = self._get_wait_object(timeout)
         return wait.until(EC.url_contains(by_url))
