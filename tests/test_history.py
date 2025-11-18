@@ -1,4 +1,4 @@
-# tests/test_history_s.py
+# tests/test_history.py
 import pytest
 import time
 from selenium.webdriver.common.by import By
@@ -76,7 +76,7 @@ class TestHistoryList:
     # TC-059: 히스토리 정렬
     def test_history_sort(self, driver_browser):
         page = HistoryPage(driver_browser)
-        msg = "sorting_test"
+        msg = "test"
 
         page.open_new_chat()
         page.send_message(msg)
