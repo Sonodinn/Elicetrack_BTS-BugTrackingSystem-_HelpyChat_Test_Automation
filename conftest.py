@@ -28,7 +28,7 @@ def browser():
     is_ci_mode = os.environ.get("CI_MODE") == "true"
     
     if is_ci_mode:
-        print("CI환경에서 테스트 실행")
+    #     print("CI환경에서 테스트 실행")
         chrome_options.add_argument("--headless=new") 
         chrome_options.add_argument("--no-sandbox")
         chrome_options.add_argument("--disable-dev-shm-usage")

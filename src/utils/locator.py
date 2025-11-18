@@ -77,9 +77,9 @@ CHAT_SEND_BTN = (By.ID, "chat-submit") # 새 대화 메시지 전송 버튼
 HIDDEN_X_BTN = (By.CSS_SELECTOR, "[data-testid='xmarkIcon']") # 채팅 고급기능 취소 버튼
 
 # 히스토리
-HISTORY_LIST = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list']") # 히스토리 리스트 루트
-HISTORY_ITEM = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a") # 히스토리 아이템
-HISTORY_ITEM_TITLE = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a p") # 히스토리 아이템 타이틀
+HISTORY_LIST = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list']")
+HISTORY_ITEM = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] > a") # HISTORY_ITEM = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
+HISTORY_ITEM_TITLE = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] > a p") # HISTORY_ITEM_TITLE = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a p")
 
 # 에이전트
 FIND_AGENT_BUTTON_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
@@ -115,23 +115,22 @@ TRASH_BUTTON_LOCATOR = (By.XPATH, "./div[3]/button[2]")
 DELETE_BUTTON_LOCATOR = (By.XPATH, "//p[text()='삭제']")
 SEARCH_INPUT = (By.CSS_SELECTOR, "input[placeholder='대화 검색...']")
 
-#기본채팅
+# 기본 채팅
 LAST_ELEMENT_LOCATOR = (By.XPATH, '(//div[contains(@class, "overflow-y-auto")])[1]/*[last()]')
 CHAT_COPY_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-copy")]]')
-LIKE_BUTTON_LOCATOR = (By.CSS_SELECTOR, "button.positive-feedback-off")
+LIKE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-thumbs-up")]]')
 CLOSE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-x")]]')
 PUSH_BUTTON_LOCATOR = (By.XPATH, "//button[@id='submit-feedback']")
 TOAST_SUCCESS_LOCATOR = (By.XPATH, "//li[div/div[text()='피드백이 업데이트되었습니다']]")  
-DISLIKE_BUTTON_LOCATOR = (By.CSS_SELECTOR, "button.negative-feedback-off")
+DISLIKE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-thumbs-down")]]')
 
 # 메시지 편집
+ALL_BUBBLES = (By.CSS_SELECTOR, "div[role='article']")
 LAST_BUBBLE = (By.CSS_SELECTOR, "div[role='article']:last-child")
-EDIT_ICON = (By.CSS_SELECTOR, "[data-testid='penIcon']")
-EDIT_TEXTAREA = (By.CSS_SELECTOR, "textarea#edit-chat-input")
-EDIT_CANCEL_BTN = (By.CSS_SELECTOR, "button.cancel-edit")
+EDIT_ICON = (By.CSS_SELECTOR, "button[data-testid='penIcon'], button.edit-message") # EDIT_ICON = (By.CSS_SELECTOR, "[data-testid='penIcon']")
+EDIT_TEXTAREA = (By.CSS_SELECTOR, "textarea#edit-chat-input") # EDIT_TEXTAREA = (By.CSS_SELECTOR, "textarea#edit-chat-input")
+EDIT_CANCEL_BTN = (By.CSS_SELECTOR, "div.flex.justify-end.gap-4 > button:not(.confirm-edit)") # EDIT_CANCEL_BTN = (By.CSS_SELECTOR, "button.cancel-edit")
 EDIT_CONFIRM_BTN = (By.CSS_SELECTOR, "button.confirm-edit")
-
-
 
 CHAT_IMAGE_X_BTN = (By.CSS_SELECTOR, "[aria-label*='Close']")
 CHAT_DEEP_START_BTN = (By.CLASS_NAME, "bg-primary")
