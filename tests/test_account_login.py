@@ -22,10 +22,9 @@ class TestLoginPageCheck:
         self.wait = WebDriverWait(self.driver, 20)
         self.actions = ActionChains(self.driver)
         self.account = AccountPage(self.driver)
-        self.driver.get("https://accounts.elice.io/accounts/")
     
     def test_login_page_info(self):
-        self.account.wait_presence(locator.LOGIN_LOGO_IMG)
+        self.account.wait_presence(locator.LOGIN_EMAIL_FORM)
         element_locators = [
             locator.LOGIN_EMAIL_FORM,
             locator.LOGIN_PW_FORM,
