@@ -106,17 +106,17 @@ class TestPlusCreateImage:
 
         last_img.click()
 
-        close_btn = chat_plus_page.wait_visibility_element((By.CSS_SELECTOR, "[aria-label*='Close']"))
+        close_btn = chat_plus_page.wait_visibility_element((locator.CHAT_IMAGE_X_BTN))
         assert close_btn.is_displayed(), "❌ 이미지 상세 화면 이동 안됨"
 
         close_btn.click()
-        chat_plus_page.wait_invisibility_element((By.CSS_SELECTOR, "[aria-label*='Close']"))
+        chat_plus_page.wait_invisibility_element((locator.CHAT_IMAGE_X_BTN))
         assert not driver_browser.find_elements(By.CSS_SELECTOR, "[aria-label*='Close']"), "❌ 닫기 버튼 동작 안됨"
 
         chat_plus_page.new_chat_btn_click()
 
 # TC-088 ~ TC-091
-# class TestPlusDeepDive:
+class TestPlusDeepDive:
     def deep_dive(self, chat_plus_page, driver_browser):
         chat_plus_page.chatplus_plus_menu_click("book-open-coverIcon")
         chat_plus_page.chatplus_send_message("대한민국의 커피 선호도를 조사해줘")
@@ -140,17 +140,17 @@ class TestPlusCreateImage:
     def test_chatplus_deep_start(self, chat_plus_page, driver_browser):
         self.deep_dive(chat_plus_page, driver_browser)
 
-        deep_start_btn = chat_plus_page.wait_visibility_element((By.CLASS_NAME, "bg-primary"))
+        deep_start_btn = chat_plus_page.wait_visibility_element((locator.CHAT_DEEP_START_BTN))
         driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", deep_start_btn)
         deep_start_btn.click()
 
-        chat_plus_page.wait_invisibility_element((By.CLASS_NAME, "bg-primary"))
+        chat_plus_page.wait_invisibility_element((locator.CHAT_DEEP_START_BTN))
         assert not driver_browser.find_elements(By.CLASS_NAME, "bg-primary"), "❌ 시작 버튼 클릭 실패"
 
         chat_plus_page.new_chat_btn_click()
 
 # TC-092 ~ TC-094
-# class TestPlusGoogleSearch:
+class TestPlusGoogleSearch:
     def test_chatplus_googlesearch(self, chat_plus_page, driver_browser):        
         chat_plus_page.chatplus_plus_btn_click()
         google_search_btn = chat_plus_page.wait_clickable((By.XPATH, "//span[text()='구글 검색']"))
