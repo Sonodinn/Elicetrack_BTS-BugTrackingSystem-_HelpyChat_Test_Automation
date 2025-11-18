@@ -120,5 +120,3 @@ class BasePage:
                 else:
                     raise
         return []
-    
-    
