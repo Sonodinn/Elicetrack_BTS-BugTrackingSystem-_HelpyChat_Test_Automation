@@ -26,7 +26,7 @@ LANGUAGE_PREFERENCE_KR = (By.CSS_SELECTOR, "[data-value='ko-KR']")
 LANGUAGE_PREFERENCE_ENG = (By.CSS_SELECTOR, "[data-value='en-US']")
 LANGUAGE_PREFERENCE_TH = (By.CSS_SELECTOR, "[data-value='th-TH']")
 LANGUAGE_PREFERENCE_JP = (By.CSS_SELECTOR, "[data-value='ja-JP']")
-NAME_EDIT_CONFIRM = (By.XPATH, "//button[text()='확인']")
+NAME_EDIT_CONFIRM = (By.XPATH, "//button[text()='완료']")
 
 # NAME_EDIT_BTN = (By.XPATH, "//td[text()='이름']/following-sibling::td//button")
 # EMAIL_EDIT_BTN = (By.XPATH, "//td[text()='이메일']/following-sibling::td//button")
