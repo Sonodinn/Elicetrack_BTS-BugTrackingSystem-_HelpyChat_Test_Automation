@@ -118,11 +118,11 @@ SEARCH_INPUT = (By.CSS_SELECTOR, "input[placeholder='대화 검색...']")
 #기본채팅
 LAST_ELEMENT_LOCATOR = (By.XPATH, '(//div[contains(@class, "overflow-y-auto")])[1]/*[last()]')
 CHAT_COPY_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-copy")]]')
-LIKE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-thumbs-up")]]')
+LIKE_BUTTON_LOCATOR = (By.CSS_SELECTOR, "button.positive-feedback-off")
 CLOSE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-x")]]')
 PUSH_BUTTON_LOCATOR = (By.XPATH, "//button[@id='submit-feedback']")
 TOAST_SUCCESS_LOCATOR = (By.XPATH, "//li[div/div[text()='피드백이 업데이트되었습니다']]")  
-DISLIKE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-thumbs-down")]]')
+DISLIKE_BUTTON_LOCATOR = (By.CSS_SELECTOR, "button.negative-feedback-off")
 
 # 메시지 편집
 LAST_BUBBLE = (By.CSS_SELECTOR, "div[role='article']:last-child")
@@ -130,3 +130,8 @@ EDIT_ICON = (By.CSS_SELECTOR, "[data-testid='penIcon']")
 EDIT_TEXTAREA = (By.CSS_SELECTOR, "textarea#edit-chat-input")
 EDIT_CANCEL_BTN = (By.CSS_SELECTOR, "button.cancel-edit")
 EDIT_CONFIRM_BTN = (By.CSS_SELECTOR, "button.confirm-edit")
+
+
+
+CHAT_IMAGE_X_BTN = (By.CSS_SELECTOR, "[aria-label*='Close']")
+CHAT_DEEP_START_BTN = (By.CLASS_NAME, "bg-primary")
