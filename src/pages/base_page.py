@@ -6,7 +6,7 @@ from selenium.common.exceptions import TimeoutException, StaleElementReferenceEx
 
 class BasePage:
 
-    def __init__(self, driver, timeout=20):
+    def __init__(self, driver, timeout=30):
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout)
     
