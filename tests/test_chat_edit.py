@@ -5,6 +5,15 @@ from src.pages.chat_page import ChatPage
 
 class TestMessageEdit:
 
+    # TC-069 : 메시지 수정 모드 진입
+    def test_edit_mode_display(self, driver_browser):
+        chat = ChatPage(driver_browser)
+
+        chat.open_first_session()
+        chat.open_edit_mode()
+
+        assert chat.is_edit_mode(), "❌ 테스트 실패: 편집 textarea가 표시되지 않음"
+
     # TC-070 : 메시지 수정 취소
     def test_edit_cancel(self, driver_browser):
         chat = ChatPage(driver_browser)
@@ -31,12 +40,3 @@ class TestMessageEdit:
         chat.confirm_edit()
 
         assert chat.last_message_contains(new_text), "❌ 테스트 실패: 수정된 메시지가 반영되지 않음"
-
-    # TC-069 : 메시지 수정 모드 진입
-    def test_edit_mode_display(self, driver_browser):
-        chat = ChatPage(driver_browser)
-
-        chat.open_first_session()
-        chat.open_edit_mode()
-
-        assert chat.is_edit_mode(), "❌ 테스트 실패: 편집 textarea가 표시되지 않음"
