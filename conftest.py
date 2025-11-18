@@ -41,7 +41,7 @@ def browser():
         print("로컬 환경에서 테스트 실행")
     
     driver = webdriver.Chrome(options=chrome_options)
-    driver.implicitly_wait(5)
+
 
     yield driver
     driver.quit()
