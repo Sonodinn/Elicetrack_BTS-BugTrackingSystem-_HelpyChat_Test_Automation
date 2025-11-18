@@ -324,8 +324,7 @@ class TestAccountInfoSettings:
     
     # TC-025
     def test_name_info_edit_to_other_name(self):
-        all_btn = self.account.find_elements(locator.AC_EDIT_BTN)
-
+        all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
             if not all_btn:
                 pytest.fail("이름 수정 버튼이 보이지 않습니다.")
@@ -348,7 +347,7 @@ class TestAccountInfoSettings:
     
     # TC-026
     def test_name_info_edit_cancel(self):
-        all_btn = self.account.find_elements(locator.AC_EDIT_BTN)
+        all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[0]
