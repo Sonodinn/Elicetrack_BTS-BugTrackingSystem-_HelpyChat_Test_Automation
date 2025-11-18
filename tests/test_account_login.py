@@ -22,7 +22,6 @@ class TestLoginPageCheck:
         self.wait = WebDriverWait(self.driver, 20)
         self.actions = ActionChains(self.driver)
         self.account = AccountPage(self.driver)
-        self.driver.get("https://accounts.elice.io/accounts/")
     
     def test_login_page_info(self):
         self.account.wait_presence(locator.LOGIN_LOGO_IMG)
@@ -90,19 +89,21 @@ class TestLoginPageCheck:
             if new_tab and self.driver.current_window_handle == new_tab:
                 self.driver.close()
             self.driver.switch_to.window(main_window_handle)
+            self.driver.back()
 
     # TC-015
     def test_create_account_with_email_page(self):
         try:
             self.account.wait_clickable(locator.ACCOUNT_SIGNUP_BTN).click()
             self.account.wait_url_contains("signup")
-            self.account.wait_clickable(locator.SIGNUP_EMAIL_BTN).click()
-            a = self.account.wait_presence((By.NAME, "loginId"))
-            assert a, "테스트 실패"
+            self.account.click_stale_safe(locator.SIGNUP_EMAIL_BTN)
+            email_input_field = self.account.wait_presence((By.NAME, "loginId"))
+            assert email_input_field is not None, "❌테스트 실패: 이메일 입력 필드를 찾지 못함."
             
         except Exception as e:
             raise e
-    
+        finally:
+            self.driver.back()
 class TestAccountFunctions:
     # 테스트페이지: https://qaproject.elice.io/ai-helpy-chat
     @pytest.fixture(autouse=True) 
