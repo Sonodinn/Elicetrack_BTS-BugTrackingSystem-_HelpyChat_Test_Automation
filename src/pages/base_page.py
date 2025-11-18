@@ -99,7 +99,7 @@ class BasePage:
         for i in range(attempts):
             try:
                 self.wait_dom_stable()
-                element = self.wait_clickable(by_locator)
+                element = self.wait_visibility_element(by_locator)
                 try:
                     element.click()
                 except:

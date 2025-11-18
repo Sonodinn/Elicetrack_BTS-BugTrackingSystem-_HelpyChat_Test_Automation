@@ -95,3 +95,10 @@ class AccountPage(BasePage):
         except Exception as e:
             print(f"테스트 실패: 오류 발생{e}")
             raise e
+    
+    def open_profile_menu(self):
+        try:
+            profile_btn = self.wait_presence(locator.PROFILE_BTN)
+            self.driver.execute_script("arguments[0].click();", profile_btn)
+        except Exception as e:
+            raise Exception(f"버튼 클릭 실패 {e}")
