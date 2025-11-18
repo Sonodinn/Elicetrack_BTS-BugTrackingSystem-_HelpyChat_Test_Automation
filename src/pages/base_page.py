@@ -130,7 +130,6 @@ class BasePage:
                         pass
                 else:
                     raise
-<<<<<<< HEAD
             except Exception as e:
                 if i == attempts - 1:
                     raise e
@@ -139,6 +138,3 @@ class BasePage:
         return []
         
     
-=======
-        return []
->>>>>>> main
