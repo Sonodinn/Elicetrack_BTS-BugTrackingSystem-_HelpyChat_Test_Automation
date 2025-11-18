@@ -10,6 +10,7 @@ from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
 from src.pages.chat_plus_page import ChatPlusPage
 from src.utils import locator
+from selenium.webdriver.chrome.options import Options
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPORTS_DIR = os.path.join(ROOT_DIR, "reports")
@@ -22,10 +23,26 @@ logger.setLevel(logging.INFO)
 
 @pytest.fixture(scope="class")
 def browser():
-    ## 함수 실행시에 새로운 브라우저 불러옵니다.
+    # ## 함수 실행시에 새로운 브라우저 불러옵니다.
+    chrome_options = Options()
+    is_ci_mode = os.environ.get("CI_MODE") == "true"
     
-    driver = webdriver.Chrome()
-    driver.implicitly_wait(5)
+    if is_ci_mode:
+        print("CI환경에서 테스트 실행")
+        chrome_options.add_argument("--headless=new") 
+        chrome_options.add_argument("--no-sandbox")
+        chrome_options.add_argument("--disable-dev-shm-usage")
+        chrome_options.add_argument("--window-size=1920,1080")
+        chrome_options.add_argument("--disable-gpu")
+        chrome_options.page_load_strategy = 'eager'
+    else:
+        # 로컬 전체화면
+        chrome_options.add_argument("--start-maximized")
+        chrome_options.add_argument("--start-fullscreen")
+    
+    driver = webdriver.Chrome(options=chrome_options)
+    driver.set_window_position(0, 0)
+    driver.set_window_size(1920, 1080)
 
     yield driver
     driver.quit()
@@ -33,6 +50,7 @@ def browser():
 @pytest.fixture(scope="class")
 def driver_browser(browser, request):
     if getattr(request.cls, 'skip_test', False):
+        browser.get("https://qaproject.elice.io/ai-helpy-chat")
         print("'skip_test' 플래그 확인: 자동 로그인 픽스쳐를 건너뜁니다.")
         # 로그인을 건너뛰고 브라우저 드라이버만 반환
         yield browser

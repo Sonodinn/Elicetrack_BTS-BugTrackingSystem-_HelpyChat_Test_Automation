@@ -68,6 +68,7 @@ SIGNUP_LOGIN_BTN = (By.LINK_TEXT, "Login")
 USAGE_LINK = (By.CSS_SELECTOR, "[href*='cluud/usage]")
 ORG_LINK = (By.CSS_SELECTOR, "[href*='admin/org]")
 AC_EDIT_BTN = (By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
+PROFILE_DROPDOWN = (By.CSS_SELECTOR, "[class*='MuiMenu-paper']")
 
 # 채팅
 PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']") # 새 대화 + 버튼
