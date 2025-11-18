@@ -12,7 +12,7 @@ class TestMessageEdit:
         chat.open_first_session()
         chat.open_edit_mode()
 
-        assert chat.is_edit_mode(), "❌ 테스트 실패: 편집 textarea가 표시되지 않음"
+        assert chat.is_edit_mode(), "❌ 편집 textarea가 표시되지 않음"
 
     # TC-070 : 메시지 수정 취소
     def test_edit_cancel(self, driver_browser):
@@ -25,7 +25,7 @@ class TestMessageEdit:
         chat.input_edit_text(" (수정 중)")
         chat.cancel_edit()
 
-        assert chat.get_last_message() == old_text, "❌ 테스트 실패: 취소 후 메시지가 원래대로 복원되지 않음"
+        assert chat.get_last_message() == old_text, "❌ 취소 후 메시지가 원래대로 복원되지 않음"
 
     # TC-071 : 메시지 수정 완료
     def test_edit_confirm(self, driver_browser):
@@ -39,4 +39,4 @@ class TestMessageEdit:
         chat.set_edit_text(new_text)
         chat.confirm_edit()
 
-        assert chat.last_message_contains(new_text), "❌ 테스트 실패: 수정된 메시지가 반영되지 않음"
+        assert chat.last_message_contains(new_text), "❌ 수정된 메시지가 반영되지 않음"
