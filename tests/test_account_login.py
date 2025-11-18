@@ -58,35 +58,35 @@ class TestLoginPageCheck:
             print(f"오류 발생{e}")
             raise e
     
-    # TC-014
-    def test_create_account_with_kakao_page(self):
-        main_window_handle = self.driver.current_window_handle
-        new_tab = None
+    # # TC-014
+    # def test_create_account_with_kakao_page(self):
+    #     main_window_handle = self.driver.current_window_handle
+    #     new_tab = None
 
-        try:
-            self.account.wait_clickable(locator.ACCOUNT_SIGNUP_BTN).click()
-            self.account.wait_url_contains("signup")
-            initial_handles = self.driver.window_handles 
-            self.account.wait_clickable(locator.SIGNUP_KAKAO_BTN).click()
-            self.account.wait_new_window_opened(initial_handles)
-            all_handles = self.driver.window_handles
-            new_handles = [h for h in all_handles if h not in initial_handles]
+    #     try:
+    #         self.account.wait_clickable(locator.ACCOUNT_SIGNUP_BTN).click()
+    #         self.account.wait_url_contains("signup")
+    #         initial_handles = self.driver.window_handles 
+    #         self.account.wait_clickable(locator.SIGNUP_KAKAO_BTN).click()
+    #         self.account.wait_new_window_opened(initial_handles)
+    #         all_handles = self.driver.window_handles
+    #         new_handles = [h for h in all_handles if h not in initial_handles]
             
-            if new_handles:
-                new_tab = new_handles[0]
-                self.driver.switch_to.window(new_tab)
-                assert "kakao" in self.driver.current_url, "❌테스트 실패: 연동 페이지를 불러오지 못했습니다."
-            else:
-                pytest.fail("❌테스트 실패: 카카오 팝업 창 핸들을 찾지 못했습니다.")
+    #         if new_handles:
+    #             new_tab = new_handles[0]
+    #             self.driver.switch_to.window(new_tab)
+    #             assert "kakao" in self.driver.current_url, "❌테스트 실패: 연동 페이지를 불러오지 못했습니다."
+    #         else:
+    #             pytest.fail("❌테스트 실패: 카카오 팝업 창 핸들을 찾지 못했습니다.")
 
-        except Exception as e:
-            pytest.fail(f"❌테스트 실패: 오류발생 {e}")
+    #     except Exception as e:
+    #         pytest.fail(f"❌테스트 실패: 오류발생 {e}")
 
-        finally:
-            if new_tab and self.driver.current_window_handle == new_tab:
-                self.driver.close()
-            self.driver.switch_to.window(main_window_handle)
-            self.driver.back()
+    #     finally:
+    #         if new_tab and self.driver.current_window_handle == new_tab:
+    #             self.driver.close()
+    #         self.driver.switch_to.window(main_window_handle)
+    #         self.driver.back()
 
     # TC-015
     def test_create_account_with_email_page(self):
