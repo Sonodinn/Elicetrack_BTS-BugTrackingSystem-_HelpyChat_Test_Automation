@@ -37,6 +37,8 @@ class TestChat:
         except Exception:
             assert False, ("❌ 복사 버튼이 클릭 가능하지 않음")
 
+        time.sleep(2)
+
 #TC-073 기본 채팅 좋아요 피드백 버튼 테스트
     def test_chat_like_feedback(self, chat_plus_page, driver_browser):
         try:
@@ -46,6 +48,8 @@ class TestChat:
         except Exception:
             assert False, ("❌ 테스트 실패: 좋아요 버튼을 찾을 수 없음")
 
+        time.sleep(2)
+
         try:
             x_button_element = chat_plus_page.wait_clickable((locator.CLOSE_BUTTON_LOCATOR))
             x_button_element.click()
@@ -54,7 +58,10 @@ class TestChat:
             assert False, ("❌ 테스트 실패: 닫기 버튼을 찾을 수 없음")
 
 #TC-074 기본 채팅 좋아요 피드백 제출 테스트
-    def test_chat_push_like_feedback(self, chat_plus_page, driver_browser):        
+    def test_chat_push_like_feedback(self, chat_plus_page, driver_browser):    
+         
+        time.sleep(2)
+
         try:
             chat_like_element = chat_plus_page.wait_clickable(locator.LIKE_BUTTON_LOCATOR)
             chat_like_element.click()
@@ -80,6 +87,9 @@ class TestChat:
 
 #TC-075 기본 채팅 좋아요 피드백 되돌리기 테스트
     def test_chat_return_like_feedback(self, chat_plus_page, driver_browser):
+        
+        time.sleep(2)
+
         try:
             chat_like_element = chat_plus_page.wait_clickable(locator.LIKE_BUTTON_LOCATOR)
             chat_like_element.click()
@@ -89,12 +99,17 @@ class TestChat:
 
 #TC-076 기본 채팅 싫어요 피드백 버튼 테스트
     def test_chat_dislike_feedback(self, chat_plus_page, driver_browser):
+        
+        time.sleep(2)
+
         try:
             chat_dislike_element = chat_plus_page.wait_clickable(locator.DISLIKE_BUTTON_LOCATOR)
             chat_dislike_element.click()
             print("✅ 싫어요 버튼 클릭 완료")
         except Exception:
             assert False, ("❌ 테스트 실패: 싫어요 버튼을 찾을 수 없음")
+
+        time.sleep(2)
 
         try:
             x_button_element = chat_plus_page.wait_clickable(locator.CLOSE_BUTTON_LOCATOR)
@@ -105,6 +120,9 @@ class TestChat:
 
 #TC-077 기본 채팅 싫어요 피드백 제출 테스트
     def test_chat_push_dislike_feedback(self, chat_plus_page, driver_browser):
+
+        time.sleep(2)
+
         try:
             chat_dislike_element = chat_plus_page.wait_clickable(locator.DISLIKE_BUTTON_LOCATOR)
             chat_dislike_element.click()
@@ -130,6 +148,9 @@ class TestChat:
 
 #TC-078 기본 채팅 싫어요 피드백 되돌리기 테스트
     def test_chat_return_dislike_feedback(self, chat_plus_page, driver_browser):
+
+        time.sleep(2)
+        
         try:
             chat_dislike_element = chat_plus_page.wait_clickable(locator.DISLIKE_BUTTON_LOCATOR)
             chat_dislike_element.click()
