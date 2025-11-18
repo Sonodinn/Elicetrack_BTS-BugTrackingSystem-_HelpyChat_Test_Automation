@@ -365,7 +365,7 @@ class TestAccountInfoSettings:
     
     # TC-027
     def test_email_info_edit_cancel(self):
-        all_btn = self.driver.find_elements(*(locator.AC_EDIT_BTN))
+        all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[1]
@@ -382,7 +382,7 @@ class TestAccountInfoSettings:
             pytest.fail(f"동작을 정상적으로 실행하지 않음 {e}")
     
     def test_phone_number_info_edit_cancel(self):
-        all_btn = self.driver.find_elements(By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
+        all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[2]
@@ -399,8 +399,7 @@ class TestAccountInfoSettings:
             pytest.fail(f"동작을 정상적으로 실행하지 않음 {e}")
 
     def test_pw_info_edit_cancel(self):
-        
-        all_btn = self.driver.find_elements(By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
+        all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[3]
@@ -418,8 +417,7 @@ class TestAccountInfoSettings:
     
     # TC-031
     def test_phone_verification_modal(self):
-        
-        btn = self.account.wait_clickable((By.XPATH, "//button[text()='휴대폰 인증']"))
+        btn = self.account.wait_visibility_element((By.XPATH, "//button[text()='휴대폰 인증']"))
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", btn)
         btn.click()
         modal_container_locator = (By.CSS_SELECTOR, 'div.imp-dialog.certification-danal')
@@ -442,7 +440,7 @@ class TestAccountInfoSettings:
     # TC - 032
     def test_digital_certificate_pop_up(self):
         main_window_handle = self.driver.window_handles
-        btn = self.account.wait_clickable((By.XPATH, "//button[text()='공동인증서 인증']"))
+        btn = self.account.wait_visibility_element((By.XPATH, "//button[text()='공동인증서 인증']"))
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'})", btn)
         btn.click()
 
