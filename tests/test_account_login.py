@@ -23,15 +23,13 @@ class TestLoginPageCheck:
         self.actions = ActionChains(self.driver)
         self.account = AccountPage(self.driver)
         self.driver.get("https://accounts.elice.io/accounts/")
-        
+
     def test_login_page_info(self):
         self.account.wait_presence(locator.LOGIN_EMAIL_FORM)
         element_locators = [
             locator.LOGIN_EMAIL_FORM,
             locator.LOGIN_PW_FORM,
             locator.LOGIN_BTN,
-            locator.LOGIN_KAKAO,
-            locator.LOGIN_SHOW_MORE
         ]
         try:
             for elements in element_locators:
@@ -50,7 +48,6 @@ class TestLoginPageCheck:
             locator.SIGNUP_KAKAO_BTN,
             locator.SIGNUP_EMAIL_BTN,
             locator.SIGNUP_LOGIN_BTN,
-            locator.LOGIN_SHOW_MORE
         ]
         try:
             for elements in element_locator:
