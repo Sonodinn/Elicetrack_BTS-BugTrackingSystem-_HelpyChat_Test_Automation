@@ -10,6 +10,7 @@ from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
 from src.pages.chat_plus_page import ChatPlusPage
 from src.utils import locator
+from selenium.webdriver.chrome.options import Options
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPORTS_DIR = os.path.join(ROOT_DIR, "reports")
@@ -23,6 +24,17 @@ logger.setLevel(logging.INFO)
 @pytest.fixture(scope="class")
 def browser():
     ## 함수 실행시에 새로운 브라우저 불러옵니다.
+    chrome_options = Options()
+
+    is_ci_mode = os.environ.get("CI_MODE") == "true"
+    
+    if is_ci_mode:
+        print("CI환경에서 테스트 실행")
+        chrome_options.add_argument("--headless")
+        chrome_options.add_argument("--no-sandbox")
+        chrome_options.add_argument("--disable-dev-shm-usage")
+    else:
+        print("로컬 환경에서 테스트 실행")
     
     driver = webdriver.Chrome()
     driver.implicitly_wait(5)

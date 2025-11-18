@@ -34,11 +34,13 @@ pipeline {
         stage('Run Tests') {
             steps {
                 echo "테스트 실행 중..."
-                sh '''
+                withEnv(['CI_MODE=true']) {
+                    sh '''
                     . $VENV_DIR/bin/activate
                     
                     pytest tests/test_account_login.py --maxfail=3 --disable-warnings -v --junitxml=test_results.xml
                 '''
+                }
             }
             post {
                 always {
