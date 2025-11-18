@@ -8,19 +8,19 @@ from selenium.common.exceptions import StaleElementReferenceException, TimeoutEx
 from selenium.webdriver.common.keys import Keys
 from src.pages.login_page import LoginPage
 from src.pages.main_page import MainPage
-from src.pages.chat_plus_page import ChatPage
+from src.pages.chat_plus_page import ChatPlusPage
 from src.utils import locator
 
 #TC-072 : 기본 채팅 복사 기능 테스트
 
 class TestChat:
-    def test_chat_copy(self,chat_page, driver_browser):
+    def test_chat_copy(self,chat_plus_page, driver_browser):
         
         TIMEOUT = 15
         wait = WebDriverWait(driver_browser, TIMEOUT)
 
         try:            
-            chat_page.chatplus_send_message("안녕 엘리스")
+            chat_plus_page.chatplus_send_message("안녕 엘리스")
             print("✅ '안녕 엘리스' 입력 전송 완료")      
         except TimeoutException:
             assert False, ("❌ 채팅 입력 필드를 찾지 못함")
@@ -174,7 +174,7 @@ class TestChat:
             pytest.fail("❌ Assertion 실패: 토스트 알림 로케이터가 잘못되었습니다.")
 
 #TC-078 기본 채팅 싫어요 피드백 되돌리기 테스트
-    def test_chat_return_dislike_feedback(self, chat_page, driver_browser):
+    def test_chat_return_dislike_feedback(self, chat_plus_page, driver_browser):
 
         TIMEOUT = 15
         wait = WebDriverWait(driver_browser, TIMEOUT)
@@ -189,21 +189,21 @@ class TestChat:
         except Exception:
             assert False, ("❌ 테스트 실패: 싫어요 버튼을 찾을 수 없음")
 
-        chat_page.new_chat_btn_click()
+        chat_plus_page.new_chat_btn_click()
 
 #TC-079 최근 메시지로 이동하는 테스트
-    def test_chat_scroll_and_arrow(self, chat_page, driver_browser):
+    def test_chat_scroll_and_arrow(self, chat_plus_page, driver_browser):
         TIMEOUT = 15
         wait = WebDriverWait(driver_browser, TIMEOUT)
 
         try:
-            chat_page.chatplus_send_message("명언 11개 알려줘")
+            chat_plus_page.chatplus_send_message("명언 11개 알려줘")
             print("✅ 메시지 입력 및 전송 완료")
         except TimeoutException:
             pytest.fail("❌ 채팅 입력 필드를 찾지 못함")
 
         try:
-            wait.until(EC.element_to_be_clickable(locator.CHAT_COPY_LOCATOR))
+            chat_plus_page.wait_clickable((locator.CHAT_COPY_LOCATOR))
             print("✅ 챗봇 응답 완료: 복사 버튼 활성화 확인")
         except TimeoutException:
             pytest.fail("❌ 챗봇 응답 메시지가 표시되지 않거나 복사 버튼이 활성화되지 않음")
@@ -229,10 +229,8 @@ class TestChat:
             pytest.fail(f"❌ 메시지 스크롤 테스트 중 예외 발생: {e}")
 
         try:
-            arrow_down_button = wait.until(
-                EC.element_to_be_clickable(
-                    (By.CSS_SELECTOR, "div.absolute.bottom-4 button.rounded-full svg.lucide-arrow-down")
-                )
+            arrow_down_button = chat_plus_page.wait_clickable(
+                (By.CSS_SELECTOR, "div.absolute.bottom-4 button.rounded-full svg.lucide-arrow-down")
             )
 
             arrow_down_button_parent = arrow_down_button.find_element(By.XPATH, "..")
