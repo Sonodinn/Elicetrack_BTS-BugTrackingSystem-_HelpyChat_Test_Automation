@@ -7,7 +7,6 @@ from selenium.webdriver.remote.webdriver import WebDriver
 HOME_TEXT = (By.CSS_SELECTOR, "[class*='leading-7']")
 NEWCHAT_BTN = (By.CSS_SELECTOR, "svg[data-icon='pen-to-square']") # (By.XPATH, "//span[text()='새 대화']")
 SEARCH_BTN = (By.CSS_SELECTOR, "svg[data-icon='magnifying-glass']") # (By.XPATH, "//span[text()='검색']")
-
 MENU_COLLAPSE = (By.CSS_SELECTOR, "[data-testid='arrow-left-to-lineIcon']") # 메뉴 접기 버튼
 AGENT_BTN = (By.XPATH, "//span[text()='Agent Explorer']")
 OPTION_BTN = (By.CSS_SELECTOR, "[data-testid='gearIcon']")
@@ -27,6 +26,7 @@ LANGUAGE_PREFERENCE_KR = (By.CSS_SELECTOR, "[data-value='ko-KR']")
 LANGUAGE_PREFERENCE_ENG = (By.CSS_SELECTOR, "[data-value='en-US']")
 LANGUAGE_PREFERENCE_TH = (By.CSS_SELECTOR, "[data-value='th-TH']")
 LANGUAGE_PREFERENCE_JP = (By.CSS_SELECTOR, "[data-value='ja-JP']")
+NAME_EDIT_CONFIRM = (By.XPATH, "//button[text()='확인']")
 
 # NAME_EDIT_BTN = (By.XPATH, "//td[text()='이름']/following-sibling::td//button")
 # EMAIL_EDIT_BTN = (By.XPATH, "//td[text()='이메일']/following-sibling::td//button")
@@ -58,7 +58,7 @@ LOGOUT_BTN = (By.XPATH, "//p[text()='로그아웃']")
 LOGIN_LOGO_IMG = (By.CSS_SELECTOR, "[alt='header_logo']")
 LOGIN_EMAIL_FORM = (By.CSS_SELECTOR, "[placeholder='Email']")
 LOGIN_PW_FORM = (By.CSS_SELECTOR, "[id*='PasswordTextField']")
-LOGIN_BTN = (By.CSS_SELECTOR, "[class*='css-1je5uli']")
+LOGIN_BTN = (By.XPATH, "//button[text()='Login']")
 LOGIN_KAKAO = (By.CSS_SELECTOR, "[aria-label='Kakao']")
 LOGIN_SHOW_MORE = (By.XPATH, "//p[text()='Show more']")
 ACCOUNT_SIGNUP_BTN = (By.CSS_SELECTOR, "a[href*='/accounts/signup']")
@@ -67,6 +67,7 @@ SIGNUP_EMAIL_BTN = (By.XPATH, "//button[text()='Create account with email']")
 SIGNUP_LOGIN_BTN = (By.LINK_TEXT, "Login")
 USAGE_LINK = (By.CSS_SELECTOR, "[href*='cluud/usage]")
 ORG_LINK = (By.CSS_SELECTOR, "[href*='admin/org]")
+AC_EDIT_BTN = (By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
 
 # 채팅
 PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']") # 새 대화 + 버튼
