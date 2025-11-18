@@ -119,7 +119,7 @@ class TestAgent:
             assert False, "❌ 테스트 실패: 만들기 버튼을 찾지 못함"
         except StaleElementReferenceException:
             pytest.fail("❌ 테스트 실패: 만들기 버튼 클릭 중 모든 시도가 실패했습니다.")
-            
+        time.sleep(2)    
         try:
             agent_page.navigate_to_builder()
         except AssertionError as e:
@@ -401,6 +401,18 @@ class TestAgent:
         driver.back()
         
         base_page.wait_url_contains("/ai-helpy-chat/agent", timeout=15)
+
+        try:
+            base_page.click_stale_safe(locator.FIND_AGENT_BUTTON_LOCATOR, attempts=3)
+            print("✅ 테스트 성공: 에이전트 탐색 버튼 클릭 성공")
+        except TimeoutException as e:
+            print(f"❌ 버튼 클릭 시간 초과: {e}")
+            pytest.fail("에이전트 탐색 버튼을 찾거나 클릭할 수 없습니다.")
+        except StaleElementReferenceException as e:
+            print(f"❌ StaleElementReferenceException: {e}")
+            pytest.fail("버튼 클릭 중 모든 시도가 실패했습니다.")
+        except Exception as e:
+            raise e
         
         try:
             base_page.wait_presence(locator.RIGHT_CONTENT_CONTAINER, timeout=10)
@@ -463,7 +475,7 @@ class TestAgent:
         
         base_page = base_page_instance
         base_page.wait_url_contains("/ai-helpy-chat/agent", timeout=15) 
-
+        time.sleep(2)
         try:
             base_page.click_stale_safe(locator.MY_AGENT_LOCATOR, attempts=3)
             print("✅ '내 에이전트' 페이지 이동 완료")
