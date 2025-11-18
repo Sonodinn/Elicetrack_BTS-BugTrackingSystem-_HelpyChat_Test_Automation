@@ -50,7 +50,6 @@ def browser():
 @pytest.fixture(scope="class")
 def driver_browser(browser, request):
     if getattr(request.cls, 'skip_test', False):
-        browser.get("https://accounts.elice.io/accounts")
         print("'skip_test' 플래그 확인: 자동 로그인 픽스쳐를 건너뜁니다.")
         # 로그인을 건너뛰고 브라우저 드라이버만 반환
         yield browser
