@@ -11,9 +11,12 @@ import platform
 
 class HistoryPage(BasePage):
     def __init__(self, driver):
-        super().__init__(driver)         
+        super().__init__(driver)
         self.driver = driver
         self.wait = WebDriverWait(driver, 10)
+
+    def select_all_key(self):
+        return Keys.COMMAND if platform.system() == "Darwin" else Keys.CONTROL
 
     def safe_click(self, element):
         try:
@@ -98,20 +101,19 @@ class HistoryPage(BasePage):
         btn = self.safe_find(locator.SEARCH_BTN)
         self.safe_click(btn)
 
-        system_key = Keys.COMMAND if platform.system() == "Darwin" else Keys.CONTROL
+        key = self.select_all_key()
         self.wait.until(EC.presence_of_element_located(locator.SEARCH_INPUT))
 
         for _ in range(2):
             try:
                 box = self.driver.find_element(*locator.SEARCH_INPUT)
-                box.send_keys(system_key, "a")
+                box.send_keys(key, "a")
                 box.send_keys(Keys.BACKSPACE)
                 return box
             except StaleElementReferenceException:
                 continue
 
         return self.driver.find_element(*locator.SEARCH_INPUT)
-
 
     def get_scroller(self, timeout=10):
         wait = WebDriverWait(self.driver, timeout, poll_frequency=0.2)
@@ -155,6 +157,9 @@ class MenuPage(BasePage):
         super().__init__(driver)
         self.driver = driver
         self.wait = WebDriverWait(driver, 10)
+
+    def select_all_key(self):
+        return Keys.COMMAND if platform.system() == "Darwin" else Keys.CONTROL
 
     def safe_click(self, el):
         try:
@@ -210,10 +215,7 @@ class MenuPage(BasePage):
             )
 
     def select_all(self, element):
-        if platform.system() == "Darwin":
-            element.send_keys(Keys.COMMAND, "a")
-        else:
-            element.send_keys(Keys.CONTROL, "a")
+        element.send_keys(self.select_all_key(), "a")
 
     def rename(self, new_title):
         input_box = self.safe_find((By.CSS_SELECTOR, "input[type='text']"))
