@@ -27,7 +27,6 @@ class TestAgent:
         base_page = base_page_instance
         
         try:
-            # 💡 BasePage.click_stale_safe 사용
             base_page.click_stale_safe(locator.FIND_AGENT_BUTTON_LOCATOR, attempts=3)
             print("✅ 테스트 성공: 에이전트 탐색 버튼 클릭 성공")
             
@@ -39,8 +38,7 @@ class TestAgent:
             pytest.fail("버튼 클릭 중 모든 시도가 실패했습니다.")
         except Exception as e:
             raise e
-            
-        # 💡 BasePage.wait_url_contains 사용
+
         try:
             base_page.wait_url_contains("/ai-helpy-chat/agent", timeout=15)
         except TimeoutException:
