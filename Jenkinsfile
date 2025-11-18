@@ -14,7 +14,7 @@ pipeline {
                     
                     git url: 'https://kdt-gitlab.elice.io/qa_track/class_02/qa-project1/team_1/bts_team1.git', 
                         branch: branchToCheckout,
-                        credentialsId: '332ea6af-197d-464a-be8f-3385c224d2b6' 
+                        credentialsId: 'fd47e6c0-3fa5-480e-81e0-5bf681800e21' 
                 }
             }
         } // stage('Checkout') 닫기
