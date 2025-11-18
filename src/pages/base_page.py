@@ -7,7 +7,7 @@ from typing import Tuple, List, Any
 
 class BasePage:
 
-    def __init__(self, driver, timeout=20):
+    def __init__(self, driver, timeout=30):
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout)
     
@@ -36,11 +36,7 @@ class BasePage:
 
     def wait_attrb_include(self, by_locator, attribute: str, timeout=None):
         wait = self._get_wait_object(timeout)
-        return wait.until(EC.element_attribute_to_include(by_locator), attribute)
-    
-    def wait_text_in_attribute(self, by_locator, attribute1: str, attribute2: str, timeout=None):
-        wait = self._get_wait_object(timeout)
-        return wait.until(EC.text_to_be_present_in_element_attribute(by_locator, attribute1, attribute2))
+        return wait.until(EC.element_attribute_to_include(by_locator))
 
     def wait_frame_and_switch(self, by_frame, timeout=None):
         wait = self._get_wait_object(timeout)
@@ -136,5 +132,5 @@ class BasePage:
                 continue
 
         return []
-        
+    
     
