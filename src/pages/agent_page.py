@@ -34,11 +34,11 @@ class AgentPage:
                     time.sleep(1)
                     continue
                 else:
-                    # 최종 시도 실패 시 예외를 다시 발생시켜 테스트 실패 처리
                     raise
             except Exception as e:
                 print(f"❌ 버튼 클릭 또는 페이지 이동 중 예상치 못한 오류 발생: {e}")
                 raise
+
     def navigate_to_builder(self):
         """'만들기' 버튼을 클릭하여 에이전트 빌더 페이지로 이동합니다."""
         try:
@@ -46,16 +46,10 @@ class AgentPage:
             buildButton.click()
             print("✅ 만들기 버튼 클릭 완료")
         except TimeoutException:
-            # 테스트 코드에서 예외를 처리하도록 raise 처리
             raise AssertionError("❌ '만들기' 버튼을 찾지 못함")
-    def enter_agent_details(self, name: str, description: str, system_prompt: str, start_conversation: str):
-        """
-        에이전트 생성 페이지(Builder) 필드에 값을 입력합니다. 
-        WebDriverWait 객체(self.wait)를 이미 가지고 있으므로, 
-        외부에서 wait를 인수로 받을 필요 없이 self.wait을 사용합니다.
-        """
         
-        # 💡 self.wait 사용 및 locator 파일에서 로케이터 참조
+    def enter_agent_details(self, name: str, description: str, system_prompt: str, start_conversation: str):
+        
         name_field = self.wait.until(EC.element_to_be_clickable(locator.NAME_LOCATOR))
         name_field.send_keys(name)
         print(f"✅ 이름 입력 완료: '{name}'")
@@ -73,9 +67,7 @@ class AgentPage:
         print("✅ 시작 대화 입력 완료")
 
     def save_and_publish_agent(self):
-        """'만들기' 버튼, 그리고 최종 '저장/게시' 버튼을 순차적으로 클릭합니다."""
         
-        # 1. 폼 제출용 '만들기' 버튼 클릭
         try:
             make_btn = self.wait.until(EC.element_to_be_clickable(locator.MAKE_BTN_LOCATOR))
             make_btn.click()
@@ -83,7 +75,6 @@ class AgentPage:
         except TimeoutException:
             raise AssertionError("❌ 폼 제출용 '만들기' 버튼을 찾지 못함")
             
-        # 2. 최종 '저장/게시' 버튼 클릭 (팝업 또는 다음 화면의 버튼이라고 가정)
         try:
             save_btn = self.wait.until(EC.element_to_be_clickable(locator.SAVE_BTN_LOCATOR))
             save_btn.click()
