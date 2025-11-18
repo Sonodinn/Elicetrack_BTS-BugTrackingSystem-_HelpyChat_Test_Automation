@@ -131,8 +131,7 @@ class TestAccountFunctions:
             try:
                 self.account.click_stale_safe(cs_button)
                 self.account.wait_frame_and_switch(locator.CS_CONTAINER)
-                chat_btn = self.account.wait_clickable(locator.CS_CHAT_BTN)
-                chat_btn.click()
+                self.account.click_stale_safe(locator.CS_CHAT_BTN)
                 self.account.wait_invisibility_element(locator.CS_HEADER)
                 m = self.account.wait_visibility_element(locator.CS_MESSAGE_FORM)
                 assert m, "테스트 실패: 메시지창 보이지 않음"
