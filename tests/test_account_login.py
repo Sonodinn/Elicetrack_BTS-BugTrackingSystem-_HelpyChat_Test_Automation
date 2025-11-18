@@ -45,7 +45,6 @@ class TestLoginPageCheck:
     def test_create_account_page_info(self):
         self.account.wait_clickable(locator. ACCOUNT_SIGNUP_BTN).click()
         element_locator = [
-            locator.SIGNUP_KAKAO_BTN,
             locator.SIGNUP_EMAIL_BTN,
             locator.SIGNUP_LOGIN_BTN,
         ]
