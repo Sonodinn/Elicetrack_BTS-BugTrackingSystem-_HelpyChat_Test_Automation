@@ -4,13 +4,16 @@ USER root
 
 ### 필수 패키지 설치
 RUN apt-get update && \
-    ## Python, Git, 기타 도구 설치
     apt-get install -y \
     python3 python3-pip python3-venv \
     git \
     curl wget unzip gnupg2 ca-certificates \
+    libglib2.0-0 \
+    libnss3 \
+    ## Xvfb 설치 (가상 디스플레이)
+    xvfb \
+    xorg \
     --no-install-recommends && \
-    \
     ## Google Chrome 설치 로직 (저장소 추가)
     curl -fsSL https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /usr/share/keyrings/google-chrome-keyring.gpg && \
     echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome-keyring.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list && \
@@ -23,10 +26,6 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-## ----------------------------------------------------------------
-## 2. Chrome Driver 설치
-## ----------------------------------------------------------------
-## 이 로직은 설치된 Chrome 버전을 확인해야 하므로 별도 단계로 유지하는 것이 좋습니다.
 RUN CHROME_MAJOR_VERSION=$(google-chrome --version | cut -d ' ' -f 3 | cut -d '.' -f 1) && \
     ## 현재 설치된 Chrome의 주(Major) 버전을 확인합니다.
     CHROMEDRIVER_URL="https://googlechromelabs.github.io/chrome-for-testing/LATEST_RELEASE_${CHROME_MAJOR_VERSION}" && \

@@ -37,9 +37,9 @@ pipeline {
                 withEnv(['CI_MODE=true']) {
                     sh '''
                     . $VENV_DIR/bin/activate
-                    
-                    pytest tests/test_account_login.py --maxfail=3 --disable-warnings -v --junitxml=test_results.xml
-                '''
+                    xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
+                        pytest tests/test_account_login.py --maxfail=3 --disable-warnings -v --junitxml=test_results.xml
+                    '''
                 }
             }
             post {
