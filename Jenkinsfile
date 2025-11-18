@@ -3,6 +3,7 @@ pipeline {
 
     environment {
         VENV_DIR = '.venv'
+        VIRTUAL_DISPLAY_ARGS = '-screen 0 1920x1080x24'
     }
 
     stages {
