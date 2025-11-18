@@ -36,9 +36,12 @@ def browser():
         chrome_options.add_argument("--disable-gpu")
         chrome_options.page_load_strategy = 'eager'
     else:
-        print("로컬 환경에서 테스트 실행")
+        # 로컬 전체화면
+        chrome_options.add_argument("--start-maximized")
+        chrome_options.add_argument("--start-fullscreen")
     
     driver = webdriver.Chrome(options=chrome_options)
+    driver.set_window_position(0, 0)
     driver.set_window_size(1920, 1080)
 
     yield driver
