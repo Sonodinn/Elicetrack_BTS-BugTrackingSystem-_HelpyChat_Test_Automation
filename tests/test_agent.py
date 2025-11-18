@@ -119,7 +119,7 @@ class TestAgent:
             assert False, "❌ 테스트 실패: 만들기 버튼을 찾지 못함"
         except StaleElementReferenceException:
             pytest.fail("❌ 테스트 실패: 만들기 버튼 클릭 중 모든 시도가 실패했습니다.")
-        
+            
         try:
             agent_page.navigate_to_builder()
         except AssertionError as e:
