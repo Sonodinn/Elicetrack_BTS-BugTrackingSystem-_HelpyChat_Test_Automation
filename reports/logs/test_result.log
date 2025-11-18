@@ -1706,3 +1706,5 @@
 251118-15:01:46 | ✅ 성공 | test_rename
 251118-15:01:52 | ✅ 성공 | test_delete_cancel
 251118-15:01:58 | ✅ 성공 | test_delete
+251118-15:02:08 | ✅ 성공 | test_session_load
+251118-15:02:08 | ✅ 성공 | test_chat_scroll
