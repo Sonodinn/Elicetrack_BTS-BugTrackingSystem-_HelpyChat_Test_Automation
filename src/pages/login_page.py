@@ -1,13 +1,11 @@
+import os
+from dotenv import load_dotenv
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from src.pages.main_page import MainPage
+
 class LoginPage:
-    admin_email = "team1@elice.com"
-    admin_pw = "team1elice!@"
-    admin_email2 = "team1a@elice.com"
-    admin_pw2 = "team1aelice!@"
-    
     def __init__(self, driver, url='https://qaproject.elice.io/ai-helpy-chat'):
         self.driver = driver
         self.wait = WebDriverWait(driver, 10)
@@ -15,6 +13,12 @@ class LoginPage:
         self.password_Input = (By.NAME, "password")
         self.loginbtn = (By.XPATH, "//button[text()='Login']")
         self.url = url
+        load_dotenv()
+        self.admin_email = os.environ.get("admin_email")
+        self.admin_pw = os.environ.get("admin_pw")
+        self.admin_email2 = os.environ.get("admin_email2")
+        self.admin_pw2 = os.environ.get("admin_pw2")
+
     
     def navigate_to_login(self):
         self.driver.get(self.url)
