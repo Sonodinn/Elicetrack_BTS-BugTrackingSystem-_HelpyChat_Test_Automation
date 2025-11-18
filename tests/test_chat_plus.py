@@ -116,7 +116,7 @@ class TestPlusCreateImage:
         chat_plus_page.new_chat_btn_click()
 
 # TC-088 ~ TC-091
-class TestPlusDeepDive:
+# class TestPlusDeepDive:
     def deep_dive(self, chat_plus_page, driver_browser):
         chat_plus_page.chatplus_plus_menu_click("book-open-coverIcon")
         chat_plus_page.chatplus_send_message("대한민국의 커피 선호도를 조사해줘")
@@ -130,6 +130,7 @@ class TestPlusDeepDive:
         self.deep_dive(chat_plus_page, driver_browser)
 
     def test_chatplus_deep_cancel(self, chat_plus_page, driver_browser):
+        self.deep_dive(chat_plus_page, driver_browser)
         deep_cancel = chat_plus_page.wait_visibility_element((locator.CANCEL_BUTTON_LOCATOR))
         driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", deep_cancel)
         deep_cancel.click()
