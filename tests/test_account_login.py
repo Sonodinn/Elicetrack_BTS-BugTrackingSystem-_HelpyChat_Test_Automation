@@ -348,7 +348,7 @@ class TestAccountInfoSettings:
     
     # TC-026
     def test_name_info_edit_cancel(self):
-        all_btn = self.account.find_elements(*locator.AC_EDIT_BTN)
+        all_btn = self.account.find_elements(locator.AC_EDIT_BTN)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[0]
