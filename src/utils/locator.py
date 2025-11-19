@@ -88,8 +88,13 @@ HIDDEN_X_BTN = (By.CSS_SELECTOR, "[data-testid='xmarkIcon']") # 채팅 고급기
 
 # 히스토리
 HISTORY_LIST = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list']")
-HISTORY_ITEM = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] > a") # HISTORY_ITEM = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
-HISTORY_ITEM_TITLE = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] > a p") # HISTORY_ITEM_TITLE = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a p")
+HISTORY_ITEM = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] > a")
+HISTORY_ITEM_TITLE = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] > a p")
+SCROLL_CANDIDATES = (By.CSS_SELECTOR, "div.flex.flex-col.flex-grow.overflow-y-auto")
+SEARCH_RESULT_ITEM = (By.CSS_SELECTOR, "[cmdk-item]")
+SEARCH_RESULT_EMPTY = (By.CSS_SELECTOR, "[cmdk-empty]")
+MENU_RENAME_ITEM = (By.CSS_SELECTOR, "li[role='menuitem']:has([data-testid='penIcon'])")
+MENU_DELETE_ITEM = (By.CSS_SELECTOR, "li[role='menuitem']:has([data-testid='trashIcon'])")
 
 # 에이전트
 FIND_AGENT_BUTTON_LOCATOR = (By.CSS_SELECTOR, 'a[href="/ai-helpy-chat/agent"]')
@@ -127,7 +132,7 @@ SEARCH_INPUT = (By.CSS_SELECTOR, "input[placeholder='대화 검색...']")
 
 # 기본 채팅
 LAST_ELEMENT_LOCATOR = (By.XPATH, '(//div[contains(@class, "overflow-y-auto")])[1]/*[last()]')
-CHAT_COPY_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-copy")]]')
+CHAT_COPY_LOCATOR = (By.CSS_SELECTOR, "button:has(svg.lucide-copy)") # CHAT_COPY_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-copy")]]')
 LIKE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-thumbs-up")]]')
 CLOSE_BUTTON_LOCATOR = (By.XPATH, '//button[./*[name()="svg" and contains(@class, "lucide-x")]]')
 PUSH_BUTTON_LOCATOR = (By.XPATH, "//button[@id='submit-feedback']")
