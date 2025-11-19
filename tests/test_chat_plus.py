@@ -103,7 +103,7 @@ class TestPlusCreateImage:
 # class TestPlusDeepDive:
     def deep_dive(self, chat_plus_page, driver_browser):
         chat_plus_page.chatplus_plus_menu_click("book-open-coverIcon")
-        chat_plus_page.chatplus_send_message("대한민국의 커피 선호도를 조사해줘")
+        chat_plus_page.chatplus_send_message("대한민국의 아메리카노 vs 라떼 선호도를 조사해줘")
         chat_plus_page.wait_for_answer(min_length=20, timeout=60)
         
         deep_action_btn = chat_plus_page.wait_all_presence((By.XPATH, "//button[text()='취소' or text()='시작']"))
@@ -131,8 +131,6 @@ class TestPlusCreateImage:
 
         chat_plus_page.wait_invisibility_element(locator.CHAT_DEEP_START_BTN)
         assert not driver_browser.find_elements(By.CLASS_NAME, "bg-primary"), "❌ 시작 버튼 클릭 실패"
-
-        chat_plus_page.new_chat_btn_click()
 
 # TC-092 ~ TC-094
 # class TestPlusGoogleSearch:
@@ -166,9 +164,9 @@ class TestPlusCreateImage:
         chat_plus_page.new_chat_btn_click()
 
 # TC-098 ~ TC-101
-# class TestPlusPPT:
+class TestPlusPPT:
     def ppt(self, chat_plus_page, driver_browser):
-        chat_plus_page.new_chat_btn_click()
+        
         chat_plus_page.chatplus_plus_menu_click("presentation-screenIcon")
         chat_plus_page.chatplus_send_message("순창 고추장 소개 PPT 만들어줘")
         chat_plus_page.wait_for_answer(min_length=20, timeout=60)
