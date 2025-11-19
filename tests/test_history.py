@@ -14,7 +14,7 @@ class TestHistoryNew:
     # TC-043: 히스토리 생성
     def test_history_create(self, driver_browser):
         page = HistoryPage(driver_browser)
-        msg = "안녕하세요"
+        msg = "오늘 날씨 알려줘"
 
         page.open_new_chat()
         page.send_message(msg)
