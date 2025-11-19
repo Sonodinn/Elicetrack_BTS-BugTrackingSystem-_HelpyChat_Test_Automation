@@ -36,8 +36,9 @@ def browser():
         chrome_options.page_load_strategy = 'eager'
     else:
         # 로컬 전체화면
-        chrome_options.add_argument("--start-maximized")
-        chrome_options.add_argument("--start-fullscreen")
+        # chrome_options.add_argument("--start-maximized")
+        # chrome_options.add_argument("--start-fullscreen")
+        pass
     
     driver = webdriver.Chrome(options=chrome_options)
 
