@@ -5,6 +5,8 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from src.pages.main_page import MainPage
 
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+ENV_PATH = os.path.join(PROJECT_ROOT, '.env')
 class LoginPage:
     def __init__(self, driver, url='https://qaproject.elice.io/ai-helpy-chat'):
         self.driver = driver
@@ -13,7 +15,7 @@ class LoginPage:
         self.password_Input = (By.NAME, "password")
         self.loginbtn = (By.XPATH, "//button[text()='Login']")
         self.url = url
-        load_dotenv()
+        load_dotenv(ENV_PATH)
         self.admin_email = os.environ.get("admin_email")
         self.admin_pw = os.environ.get("admin_pw")
         self.admin_email2 = os.environ.get("admin_email2")
