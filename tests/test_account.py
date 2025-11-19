@@ -117,6 +117,7 @@ class TestAccountFunctions:
     # TC-010
     def test_cs_tab_check(self):
         try:
+            self.account.wait_invisibility_element((By.CSS_SELECTOR, ".MuiBackdrop-root.MuiModal-backdrop"))
             self.account.click_stale_safe(locator.PROFILE_BTN)
             cs_button = self.account.wait_clickable(locator.CS_BTN)
             
@@ -154,6 +155,7 @@ class TestAccountFunctions:
     
     # TC-005
     def test_languages_dropdown_check(self):
+        self.account.wait_invisibility_element((By.CSS_SELECTOR, ".MuiBackdrop-root.MuiModal-backdrop"))
         self.account.click_stale_safe(locator.PROFILE_BTN)
         self.account.click_stale_safe(locator.LANGUAGES_BTN)
         element_locators = [
