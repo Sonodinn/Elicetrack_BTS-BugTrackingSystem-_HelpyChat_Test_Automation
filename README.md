@@ -1,5 +1,8 @@
-# QA 자동화 프로젝트
-- Python, Selenium을 활용한 웹 어플리케이션 QA 자동화 테스트 학습을 위한 프로젝트입니다.
+# BTS(Bug Traking System)
+- Python, Selenium 기반 E2E 테스트를 진행하는 프로젝트 팀입니다.
+
+## 대상 서비스
+- Elice AI Helpy Chat
 
 ## 📌 프로젝트 목표
 - Python 기반 테스트 자동화 스킬 습득
@@ -13,7 +16,7 @@
 |테스트 프레임워크|![pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)|
 |웹 자동화|![selenium](https://img.shields.io/badge/selenium-0A9EDC?style=for-the-badge&logo=selenium&logoColor=white)|
 |협업 툴|![GitLab](https://img.shields.io/badge/GitLab-FC6D26?style=for-the-badge&logo=GitLab&logoColor=white)|
-|CI/CD 툴|![jenkins](https://img.shields.io/badge/jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)|
+|CI 툴|![jenkins](https://img.shields.io/badge/jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)|
 
 
 ## ⚙️ 주요 기능(생략 또는 요약 가능)

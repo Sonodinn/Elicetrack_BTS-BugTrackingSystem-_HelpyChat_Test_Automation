@@ -77,7 +77,7 @@ class TestPlusMenu:
 
         # 실제로 보이는 상태가 될 때까지 추가 대기
         last_img = images[-1]
-        for _ in range(15):  # 최대 30초 동안 폴링
+        for _ in range(15):  
             if last_img.is_displayed():
                 break
             time.sleep(0.5)
@@ -98,11 +98,10 @@ class TestPlusMenu:
         chat_plus_page.new_chat_btn_click()
 
 # TC-076 ~ TC-079
-# class TestPlusDeepDive:
     def _deep_dive(self, chat_plus_page, driver_browser):
         chat_plus_page.chatplus_plus_menu_click("book-open-coverIcon")
         chat_plus_page.chatplus_send_message("대한민국의 아메리카노 vs 라떼 선호도를 조사해줘")
-        chat_plus_page.wait_for_answer(min_length=20, timeout=60)
+        chat_plus_page.wait_for_answer(min_length=20, timeout=40)
         
         deep_action_btn = chat_plus_page.wait_all_presence((By.XPATH, "//button[text()='취소' or text()='시작']"))
         assert deep_action_btn, "❌ 심층 조사 답변 수신 실패 (취소/시작 버튼 없음)"
@@ -120,7 +119,8 @@ class TestPlusMenu:
         assert not driver_browser.find_elements(By.XPATH, "//button[text()='취소']"), "❌ 취소 버튼 클릭 실패"
     
     def test_chatplus_deep_start(self, chat_plus_page, driver_browser):
-        chat_plus_page.wait_clickable(locator.CHAT_COPY_LOCATOR)
+        chat_plus_page.new_chat_btn_click()   
+
         self._deep_dive(chat_plus_page, driver_browser)
 
         deep_start_btn = chat_plus_page.wait_visibility_element(locator.CHAT_DEEP_START_BTN)
@@ -129,11 +129,11 @@ class TestPlusMenu:
 
         chat_plus_page.wait_invisibility_element(locator.CHAT_DEEP_START_BTN)
         assert not driver_browser.find_elements(By.CLASS_NAME, "bg-primary"), "❌ 시작 버튼 클릭 실패"
-        chat_plus_page.chatplus_plus_btn_click()
 
 # TC-080 ~ TC-082
-# class TestPlusGoogleSearch:
-    def test_chatplus_googlesearch(self, chat_plus_page, driver_browser):        
+    def test_chatplus_googlesearch(self, chat_plus_page, driver_browser):  
+        chat_plus_page.new_chat_btn_click()      
+        chat_plus_page.chatplus_plus_btn_click()
         google_search_btn = chat_plus_page.wait_clickable((By.XPATH, "//span[text()='구글 검색']"))
         google_search_btn.click()
 
@@ -141,13 +141,12 @@ class TestPlusMenu:
 
         user_msg = chat_plus_page.wait_presence(locator.CHAT_USER_MSG)
         assert user_msg.is_displayed(), "❌ 메시지 전송 실패"
-        answer = chat_plus_page.wait_for_answer(min_length=20, timeout=60)
+        answer = chat_plus_page.wait_for_answer(min_length=20, timeout=40)
         assert len(answer) > 0, "❌ 구글 검색 응답 실패"
 
         chat_plus_page.new_chat_btn_click()
         
 # TC-083 ~ TC-085
-# class TestPlusQuiz:
     def test_chatplus_quiz(self, chat_plus_page, driver_browser): 
         chat_plus_page.chatplus_plus_menu_click("square-questionIcon")
         chat_plus_page.chatplus_send_message("유재석에 대한 퀴즈 만들어줘")
@@ -155,17 +154,16 @@ class TestPlusMenu:
         user_msg = chat_plus_page.wait_presence(locator.CHAT_USER_MSG)
         assert user_msg.is_displayed(), "❌ 메시지 전송 실패"
         
-        answer = chat_plus_page.wait_for_answer(min_length=20, timeout=60)
+        answer = chat_plus_page.wait_for_answer(min_length=20, timeout=40)
         assert len(answer) > 0, "❌ 퀴즈 답변 수신 실패"
-        
+
         chat_plus_page.new_chat_btn_click()
 
 # TC-086 ~ TC-89
-# class TestPlusPPT:
     def _ppt(self, chat_plus_page, driver_browser):
         chat_plus_page.chatplus_plus_menu_click("presentation-screenIcon")
         chat_plus_page.chatplus_send_message("순창 고추장 소개 PPT 만들어줘")
-        chat_plus_page.wait_for_answer(min_length=20, timeout=60)
+        chat_plus_page.wait_for_answer(min_length=20, timeout=40)
 
         ppt_action_btn = chat_plus_page.wait_all_presence((By.XPATH, "//button[text()='취소' or text()='시작']"))
         assert ppt_action_btn, "❌ ppt 답변 수신 실패 (취소/시작 버튼 없음)"
@@ -183,7 +181,7 @@ class TestPlusMenu:
         assert not driver_browser.find_elements(By.XPATH, "//button[text()='취소']"), "❌ 취소 버튼 클릭 실패"
     
     def test_chatplus_ppt_start(self, chat_plus_page, driver_browser):
-        chat_plus_page.wait_clickable(locator.CHAT_COPY_LOCATOR)
+        chat_plus_page.new_chat_btn_click()   
         self._ppt(chat_plus_page, driver_browser)
 
         ppt_start_btn = chat_plus_page.wait_visibility_element((By.XPATH, "//button[contains(text(),'생성')]"))
