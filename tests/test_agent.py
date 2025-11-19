@@ -1,14 +1,11 @@
 import pytest
 import time
 import platform
-from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from selenium.common.exceptions import StaleElementReferenceException, TimeoutException, NoSuchElementException
-from src.pages.login_page import LoginPage
-from src.pages.main_page import MainPage
 from src.pages.agent_page import AgentPage
 from selenium.webdriver.common.action_chains import ActionChains
 from src.utils import locator
@@ -119,11 +116,6 @@ class TestAgent:
             assert False, "❌ 테스트 실패: 만들기 버튼을 찾지 못함"
         except StaleElementReferenceException:
             pytest.fail("❌ 테스트 실패: 만들기 버튼 클릭 중 모든 시도가 실패했습니다.")
-        time.sleep(2)    
-        try:
-            agent_page.navigate_to_builder()
-        except AssertionError as e:
-            pytest.fail(f"{e}") 
         
         agent_page.enter_agent_details(
             name="가사로 노래찾기",
@@ -131,7 +123,6 @@ class TestAgent:
             system_prompt="가사를 입력하면 제목-가수이름을 출력, 정확하지 않은 가사여도 90% 비슷한 노래 가사를 찾아서 출력함",
             start_conversation="가사를 입력하세요"
         )
-        
         try:
             agent_page.save_and_publish_agent()
         except AssertionError as e:
@@ -180,7 +171,7 @@ class TestAgent:
     def test_agent_publicsetting(self, base_page_instance):
         
         base_page = base_page_instance
-
+        agent_page = AgentPage(base_page.driver)
         base_page.driver.back()
         
         try:
@@ -194,21 +185,12 @@ class TestAgent:
         except Exception:
             pytest.fail(f"❌ 테스트 실패: 만들기 버튼을 찾거나 클릭할 수 없습니다.")
 
-        username_field = base_page.wait_presence(locator.NAME_LOCATOR)
-        username_field.send_keys("가사로 노래찾기")
-        print("✅ 이름 입력 완료")
-
-        description_field = base_page.wait_presence(locator.DESCRIPTION_LOCATOR)
-        description_field.send_keys("가사를 입력하면 해당 노래를 찾아주는 에이전트입니다.")
-        print("✅ 설명 입력 완료")
-
-        systemPrompt_field = base_page.wait_presence(locator.SYSTEM_PROMPT_LOCATOR)
-        systemPrompt_field.send_keys("가사를 입력하면 제목-가수이름을 출력, 정확하지 않은 가사여도 90% 비슷한 노래 가사를 찾아서 출력함")
-        print("✅ 규칙 입력 완료")
-        
-        startConversation_field = base_page.wait_presence(locator.CONVERSATION_LOCATOR)
-        startConversation_field.send_keys("가사를 입력하세요")
-        print("✅ 시작 대화 입력 완료")
+        agent_page.enter_agent_details(
+            name="가사로 노래찾기",
+            description="가사를 입력하면 해당 노래를 찾아주는 에이전트입니다.",
+            system_prompt="가사를 입력하면 제목-가수이름을 출력, 정확하지 않은 가사여도 90% 비슷한 노래 가사를 찾아서 출력함",
+            start_conversation="가사를 입력하세요"
+        )
         
         try:
             base_page.click_stale_safe(locator.MAKE_BTN_LOCATOR, attempts=3)
@@ -475,7 +457,7 @@ class TestAgent:
         
         base_page = base_page_instance
         base_page.wait_url_contains("/ai-helpy-chat/agent", timeout=15) 
-        time.sleep(2)
+
         try:
             base_page.click_stale_safe(locator.MY_AGENT_LOCATOR, attempts=3)
             print("✅ '내 에이전트' 페이지 이동 완료")
