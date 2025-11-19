@@ -23,7 +23,6 @@ logger.setLevel(logging.INFO)
 
 @pytest.fixture(scope="class")
 def browser():
-    # ## 함수 실행시에 새로운 브라우저 불러옵니다.
     chrome_options = Options()
     is_ci_mode = os.environ.get("CI_MODE") == "true"
     
@@ -41,8 +40,9 @@ def browser():
         chrome_options.add_argument("--start-fullscreen")
     
     driver = webdriver.Chrome(options=chrome_options)
-    driver.set_window_position(0, 0)
-    driver.set_window_size(1920, 1080)
+
+    if is_ci_mode:
+        driver.set_window_size(1920, 1080)
 
     yield driver
     driver.quit()
