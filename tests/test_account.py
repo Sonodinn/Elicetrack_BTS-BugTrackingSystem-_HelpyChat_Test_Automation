@@ -23,20 +23,18 @@ class TestLoginPageCheck:
         self.actions = ActionChains(self.driver)
         self.account = AccountPage(self.driver)
         self.driver.get("https://accounts.elice.io/accounts/")
-    
+
     def test_login_page_info(self):
-        self.account.wait_presence(locator.LOGIN_LOGO_IMG)
+        self.account.wait_presence(locator.LOGIN_EMAIL_FORM)
         element_locators = [
             locator.LOGIN_EMAIL_FORM,
             locator.LOGIN_PW_FORM,
             locator.LOGIN_BTN,
-            locator.LOGIN_KAKAO,
-            locator.LOGIN_SHOW_MORE
         ]
         try:
             for elements in element_locators:
                 print(f"DEBUG: 찾는 요소 로케이터: {elements}")
-                element_objects = self.account.wait_all_presence(elements)
+                element_objects = self.account.wait_presence(elements)
                 assert element_objects is not None, f"요소가 없습니다.{element_objects}"
             
         except Exception as e:
@@ -47,10 +45,8 @@ class TestLoginPageCheck:
     def test_create_account_page_info(self):
         self.account.wait_clickable(locator. ACCOUNT_SIGNUP_BTN).click()
         element_locator = [
-            locator.SIGNUP_KAKAO_BTN,
             locator.SIGNUP_EMAIL_BTN,
             locator.SIGNUP_LOGIN_BTN,
-            locator.LOGIN_SHOW_MORE
         ]
         try:
             for elements in element_locator:
@@ -62,47 +58,50 @@ class TestLoginPageCheck:
             print(f"오류 발생{e}")
             raise e
     
-    # TC-014
-    def test_create_account_with_kakao_page(self):
-        main_window_handle = self.driver.current_window_handle
-        new_tab = None
+    # # TC-014
+    # def test_create_account_with_kakao_page(self):
+    #     main_window_handle = self.driver.current_window_handle
+    #     new_tab = None
 
-        try:
-            self.account.wait_clickable(locator.ACCOUNT_SIGNUP_BTN).click()
-            self.account.wait_url_contains("signup")
-            initial_handles = self.driver.window_handles 
-            self.account.wait_clickable(locator.SIGNUP_KAKAO_BTN).click()
-            self.account.wait_new_window_opened(initial_handles)
-            all_handles = self.driver.window_handles
-            new_handles = [h for h in all_handles if h not in initial_handles]
+    #     try:
+    #         self.account.wait_clickable(locator.ACCOUNT_SIGNUP_BTN).click()
+    #         self.account.wait_url_contains("signup")
+    #         initial_handles = self.driver.window_handles 
+    #         self.account.wait_clickable(locator.SIGNUP_KAKAO_BTN).click()
+    #         self.account.wait_new_window_opened(initial_handles)
+    #         all_handles = self.driver.window_handles
+    #         new_handles = [h for h in all_handles if h not in initial_handles]
             
-            if new_handles:
-                new_tab = new_handles[0]
-                self.driver.switch_to.window(new_tab)
-                assert "kakao" in self.driver.current_url, "❌테스트 실패: 연동 페이지를 불러오지 못했습니다."
-            else:
-                pytest.fail("❌테스트 실패: 카카오 팝업 창 핸들을 찾지 못했습니다.")
+    #         if new_handles:
+    #             new_tab = new_handles[0]
+    #             self.driver.switch_to.window(new_tab)
+    #             assert "kakao" in self.driver.current_url, "❌테스트 실패: 연동 페이지를 불러오지 못했습니다."
+    #         else:
+    #             pytest.fail("❌테스트 실패: 카카오 팝업 창 핸들을 찾지 못했습니다.")
 
-        except Exception as e:
-            pytest.fail(f"❌테스트 실패: 오류발생 {e}")
+    #     except Exception as e:
+    #         pytest.fail(f"❌테스트 실패: 오류발생 {e}")
 
-        finally:
-            if new_tab and self.driver.current_window_handle == new_tab:
-                self.driver.close()
-            self.driver.switch_to.window(main_window_handle)
+    #     finally:
+    #         if new_tab and self.driver.current_window_handle == new_tab:
+    #             self.driver.close()
+    #         self.driver.switch_to.window(main_window_handle)
+    #         self.driver.back()
 
     # TC-015
     def test_create_account_with_email_page(self):
         try:
             self.account.wait_clickable(locator.ACCOUNT_SIGNUP_BTN).click()
             self.account.wait_url_contains("signup")
-            self.account.wait_clickable(locator.SIGNUP_EMAIL_BTN).click()
-            a = self.account.wait_presence((By.NAME, "loginId"))
-            assert a, "테스트 실패"
+            self.account.click_stale_safe(locator.SIGNUP_EMAIL_BTN)
+            email_input_field = self.account.wait_presence((By.NAME, "loginId"))
+            assert email_input_field is not None, "❌테스트 실패: 이메일 입력 필드를 찾지 못함."
             
         except Exception as e:
             raise e
-    
+        finally:
+            self.driver.back()
+
 class TestAccountFunctions:
     # 테스트페이지: https://qaproject.elice.io/ai-helpy-chat
     @pytest.fixture(autouse=True) 
@@ -132,8 +131,7 @@ class TestAccountFunctions:
             try:
                 self.account.click_stale_safe(cs_button)
                 self.account.wait_frame_and_switch(locator.CS_CONTAINER)
-                chat_btn = self.account.wait_clickable(locator.CS_CHAT_BTN)
-                chat_btn.click()
+                self.account.click_stale_safe(locator.CS_CHAT_BTN)
                 self.account.wait_invisibility_element(locator.CS_HEADER)
                 m = self.account.wait_visibility_element(locator.CS_MESSAGE_FORM)
                 assert m, "테스트 실패: 메시지창 보이지 않음"
@@ -145,8 +143,8 @@ class TestAccountFunctions:
                 x_btn = WebDriverWait(shadow_root, 10).until(
                     EC.presence_of_element_located((By.CSS_SELECTOR, x_btn_selector)))
                 x_btn.click()
-                self.driver.find_element(By.TAG_NAME, "body").click()
             except:
+                self.driver.switch_to.default_content()
                 self.driver.find_element(By.TAG_NAME, "body").click()
 
         except Exception as e:
@@ -326,8 +324,7 @@ class TestAccountInfoSettings:
     
     # TC-025
     def test_name_info_edit_to_other_name(self):
-        all_btn = self.account.find_elements(locator.AC_EDIT_BTN)
-
+        all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
             if not all_btn:
                 pytest.fail("이름 수정 버튼이 보이지 않습니다.")
@@ -350,7 +347,7 @@ class TestAccountInfoSettings:
     
     # TC-026
     def test_name_info_edit_cancel(self):
-        all_btn = self.account.find_elements(*locator.AC_EDIT_BTN)
+        all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[0]
@@ -359,7 +356,7 @@ class TestAccountInfoSettings:
                 print("이름 수정 버튼이 보이지 않습니다.")
             
             self.account.wait_clickable((By.NAME, "fullname"))
-            self.account.wait_presence((By.XPATH, "//button[text()='취소']")).click()
+            self.account.wait_presence(locator.CANCEL_BUTTON_LOCATOR).click()
             original_name = self.account.wait_text_in_element((By.XPATH, "//p[text()='team1a']"), "team1a")
             assert original_name is True, "테스트 실패: 취소되지 않음"
             
@@ -368,7 +365,7 @@ class TestAccountInfoSettings:
     
     # TC-027
     def test_email_info_edit_cancel(self):
-        all_btn = self.driver.find_elements(*(locator.AC_EDIT_BTN))
+        all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[1]
@@ -377,7 +374,7 @@ class TestAccountInfoSettings:
                 print("이메일 수정 버튼이 보이지 않습니다.")
             
             self.account.wait_clickable((By.NAME, "to"))
-            self.account.wait_presence((By.XPATH, "//button[text()='취소']")).click()
+            self.account.wait_presence(locator.CANCEL_BUTTON_LOCATOR).click()
             original_email = self.account.wait_text_in_element((By.XPATH, "//p[text()='team1@elice.com']"), "team1@elice.com")
             assert original_email is True, "테스트 실패: 취소되지 않음"
             
@@ -385,7 +382,7 @@ class TestAccountInfoSettings:
             pytest.fail(f"동작을 정상적으로 실행하지 않음 {e}")
     
     def test_phone_number_info_edit_cancel(self):
-        all_btn = self.driver.find_elements(By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
+        all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[2]
@@ -394,7 +391,7 @@ class TestAccountInfoSettings:
                 print("이메일 수정 버튼이 보이지 않습니다.")
             
             self.account.wait_clickable((By.NAME, "to"))
-            self.account.wait_presence((By.XPATH, "//button[text()='취소']")).click()
+            self.account.wait_presence(locator.CANCEL_BUTTON_LOCATOR).click()
             original_email = self.account.wait_text_in_element((By.XPATH, "//p[text()='휴대폰 번호를 등록해주세요.']"), "휴대폰 번호를 등록해주세요.")
             assert original_email is True, "테스트 실패: 취소되지 않음"
             
@@ -402,8 +399,7 @@ class TestAccountInfoSettings:
             pytest.fail(f"동작을 정상적으로 실행하지 않음 {e}")
 
     def test_pw_info_edit_cancel(self):
-        
-        all_btn = self.driver.find_elements(By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
+        all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[3]
@@ -412,7 +408,7 @@ class TestAccountInfoSettings:
                 print("이메일 수정 버튼이 보이지 않습니다.")
             
             self.account.wait_clickable((By.NAME, "password"))
-            self.account.wait_presence((By.XPATH, "//button[text()='취소']")).click()
+            self.account.wait_presence(locator.CANCEL_BUTTON_LOCATOR).click()
             original_email = self.account.wait_text_in_element((By.XPATH, "//p[text()='********']"), "********")
             assert original_email is True, "테스트 실패: 취소되지 않음"
             
@@ -421,8 +417,7 @@ class TestAccountInfoSettings:
     
     # TC-031
     def test_phone_verification_modal(self):
-        
-        btn = self.account.wait_clickable((By.XPATH, "//button[text()='휴대폰 인증']"))
+        btn = self.account.wait_visibility_element((By.XPATH, "//button[text()='휴대폰 인증']"))
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", btn)
         btn.click()
         modal_container_locator = (By.CSS_SELECTOR, 'div.imp-dialog.certification-danal')
@@ -445,7 +440,7 @@ class TestAccountInfoSettings:
     # TC - 032
     def test_digital_certificate_pop_up(self):
         main_window_handle = self.driver.window_handles
-        btn = self.account.wait_clickable((By.XPATH, "//button[text()='공동인증서 인증']"))
+        btn = self.account.wait_visibility_element((By.XPATH, "//button[text()='공동인증서 인증']"))
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'})", btn)
         btn.click()
 

@@ -68,9 +68,18 @@ class HistoryPage(BasePage):
         textarea.send_keys(Keys.ENTER)
 
     def open_first_session(self):
-        first = self.safe_find(locator.HISTORY_ITEM)
+        WebDriverWait(self.driver, 10).until(
+            lambda d: len(d.find_elements(*locator.HISTORY_ITEM)) > 0
+        )
+
+        items = self.driver.find_elements(*locator.HISTORY_ITEM)
+        first = items[0]
+
         self.safe_click(first)
-        return first
+
+        WebDriverWait(self.driver, 10).until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "div[role='article']"))
+        )
 
     def wait_message_rendered(self, msg):
 
@@ -98,22 +107,18 @@ class HistoryPage(BasePage):
         return self.safe_get_texts(locator.HISTORY_ITEM_TITLE)
 
     def open_search(self):
-        btn = self.safe_find(locator.SEARCH_BTN)
-        self.safe_click(btn)
+        # 검색 버튼 클릭
+        self.safe_click(self.safe_find(locator.SEARCH_BTN))
 
-        key = self.select_all_key()
-        self.wait.until(EC.presence_of_element_located(locator.SEARCH_INPUT))
+        # 검색창이 나타날 때까지 대기
+        WebDriverWait(self.driver, 10).until(
+            EC.presence_of_element_located(locator.SEARCH_INPUT)
+        )
 
-        for _ in range(2):
-            try:
-                box = self.driver.find_element(*locator.SEARCH_INPUT)
-                box.send_keys(key, "a")
-                box.send_keys(Keys.BACKSPACE)
-                return box
-            except StaleElementReferenceException:
-                continue
-
-        return self.driver.find_element(*locator.SEARCH_INPUT)
+        # stale element 방지: 항상 fresh element를 반환
+        return WebDriverWait(self.driver, 5).until(
+            lambda d: d.find_element(*locator.SEARCH_INPUT)
+        )
 
     def get_scroller(self, timeout=10):
         wait = WebDriverWait(self.driver, timeout, poll_frequency=0.2)
