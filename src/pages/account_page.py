@@ -47,6 +47,12 @@ class AccountPage(BasePage):
             print(f"❌언어 초기화 실패")
             raise e
     
+    def _swith_to_new_window(self):
+        original_windows = self.driver.window_handles
+        all_handles = self.driver.window_handles
+        new_tab = [h for h in all_handles if h not in original_windows][0]
+        self.driver.switch_to.window(new_tab)
+
     def clear_and_type(self, element, text):
         element.click()
         for a in range(10):
@@ -95,16 +101,4 @@ class AccountPage(BasePage):
             print(f"테스트 실패: 오류 발생{e}")
             raise e
     
-    def switch_to_new_tab_and_verify(self, original_window_handles, expected_url_part, error_msg):
-        self.account.wait_new_window_opened(original_window_handles)
-
-        all_handles = self.driver.window_handles
-        new_tab = [h for h in all_handles if h not in original_window_handles][0]
-        self.driver.switch_to.window(new_tab)
-        try:
-            assert expected_url_part in self.driver.current_url, error_msg
-            
-        finally:
-            self.driver.close()
-            self.driver.switch_to.window(original_window_handles[0])
-            self.wait.until(EC.number_of_windows_to_be(len(original_window_handles)))
+    

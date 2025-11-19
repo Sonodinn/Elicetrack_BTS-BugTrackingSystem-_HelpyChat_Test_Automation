@@ -17,8 +17,8 @@ class TestLoginPageCheck:
         self.wait = WebDriverWait(self.driver, 20)
         self.actions = ActionChains(self.driver)
         self.account = AccountPage(self.driver)
-        self.driver.get("https://accounts.elice.io/accounts/")
 
+    
     def test_login_page_info(self):
         self.account.wait_presence(locator.LOGIN_EMAIL_FORM)
         element_locators = [
@@ -112,11 +112,32 @@ class TestAccountFunctions:
         assert credit_button, "❌테스트 실패"
         print("✅테스트 성공!")
 
-    # TC-002, TC-003
+    # TC-002, 
     def test_profile_check(self):
         check_profile = self.account.wait_presence(locator.PROFILE_BTN)
         assert check_profile, "❌테스트 실패"
         print("✅테스트 성공!")
+    
+    # TC-003
+    def test_profile_dropdown_check(self):
+        self.account.click_stale_safe(locator.PROFILE_BTN)
+        element_locators = [
+            locator.ACCOUNT_MGMT,
+            locator.PATMENTS_BTN,
+            locator.LANGUAGES_BTN,
+            locator.CS_BTN
+        ]
+        try:
+            for elements in element_locators:
+                print(f"DEBUG: 찾는 요소 로케이터: {elements}")
+                element_objects = self.account.wait_presence(elements)
+                assert element_objects is not None, f"요소가 없습니다.{element_objects}"
+                self.driver.switch_to.default_content()
+                self.driver.find_element(By.TAG_NAME, "body").click()
+        except Exception as e:
+            print(f"오류 발생{e}")
+            raise e
+
     
     # TC-010
     def test_cs_tab_check(self):
@@ -146,8 +167,27 @@ class TestAccountFunctions:
             print("테스트 실패!")
             raise e
 
-    ### 언어설정 테스트 후, 한국어 랜딩페이지로 다시 전환
-    # TC-005, TC-006
+    # TC-005
+    def test_languages_dropdown_check(self):
+        self.account.click_stale_safe(locator.PROFILE_BTN)
+        self.account.click_stale_safe(locator.LANGUAGES_BTN)
+        element_locators = [
+            locator.LANGUAGES_ENG,
+            locator.LANGUAGES_KR,
+            locator.LANGUAGES_TH,
+            locator.LANGUAGES_JP,
+        ]
+        try:
+            for elements in element_locators:
+                print(f"DEBUG: 찾는 요소 로케이터: {elements}")
+                element_objects = self.account.wait_presence(elements)
+                assert element_objects is not None, f"요소가 없습니다.{element_objects}"
+                self.driver.switch_to.default_content()
+                self.driver.find_element(By.TAG_NAME, "body").click()
+        except Exception as e:
+            print(f"오류 발생{e}")
+            raise e
+    # TC-006
     def test_language_change_eng(self):
         try:
             self.account.start_lang_test_set(locator.LANGUAGES_ENG, locator.CREDIT_BTN_ENG, "Credit")
@@ -252,9 +292,10 @@ class TestAccountInfoSettings:
         SECTION_HEADERS = (By.XPATH, "//h2")
         
         try:
-            header_elements = self.account.wait_all_presence(SECTION_HEADERS)
-            actual_headers = [e.text.strip() for e in header_elements if e.text.strip()]
-            assert all(s in actual_headers for s in EXPECTED_LIST), "일부 섹션 누락"
+            actual_headers = self.account.get_stale_safe_texts(SECTION_HEADERS)
+            if not actual_headers:
+                raise Exception
+            assert sorted(actual_headers) == sorted(EXPECTED_LIST), f"헤더 불일치. 예상: {EXPECTED_LIST}, 실제: {actual_headers}"
         except TimeoutException:
             raise AssertionError ("목록 로딩 시간 초과")
         finally:
@@ -463,6 +504,32 @@ class TestAccountInfoSettings:
             text = e.text
             assert "연결하기" or "Connect" in text, f"테스트 실패: 항목 '{text}'에서 '연결하기' 텍스트를 찾을 수 없습니다."
     
+
+    def _click_and_verify_popup(self, service_name):
+        
+        original_windows = self.driver.window_handles
+        
+        li_locator = (By.XPATH, f"//p[text()='{service_name}']/ancestor::li[1]")
+        
+        li_element = self.account.wait_presence(li_locator)
+        BUTTON_LOCATOR = ".//button[contains(text(), '연결하기')]"
+        try:
+            connect_button = li_element.find_element(By.XPATH, BUTTON_LOCATOR)
+            connect_button.click()
+            self.wait.until(EC.number_of_windows_to_be(len(original_windows) + 1))
+            
+            new_windows = self.driver.window_handles
+            assert len(new_windows) > len(original_windows), f"테스트 실패: '{service_name}' 클릭 후 새 창이 열리지 않았습니다."
+    
+            new_popup_handle = [w for w in new_windows if w not in original_windows][0]
+            self.driver.switch_to.window(new_popup_handle)
+
+            self.driver.close() # 새 창 닫기
+            self.driver.switch_to.window(original_windows[0])
+        except Exception as e:
+            assert False, f"테스트 실패"
+
+
     @pytest.mark.parametrize("app_name",[
         "카카오",
         "네이버",
@@ -475,14 +542,29 @@ class TestAccountInfoSettings:
         ])
     def test_social_apps(self, app_name):
         self.account._click_and_verify_popup(app_name)
+
+    def _switch_to_new_tab_and_verify(self, original_window_handles, expected_url_part, error_msg):
+        self.account.wait_new_window_opened(original_window_handles)
+
+        all_handles = self.driver.window_handles
+        new_tab = [h for h in all_handles if h not in original_window_handles][0]
+        self.driver.switch_to.window(new_tab)
+        try:
+            assert expected_url_part in self.driver.current_url, error_msg
+            
+        finally:
+            self.driver.close()
+            self.driver.switch_to.window(original_window_handles[0])
+            self.wait.until(EC.number_of_windows_to_be(len(original_window_handles)))
     
-    # TC-050
+    
+    #TC-050
     def test_org_qa_page_open(self):
         original_window_handles = self.driver.window_handles
         try:
             self.account.wait_presence(locator.ACCOUNT_ORG_BTN).click()
             self.account.wait_clickable((By.CSS_SELECTOR, "a[href*='qaproject']")).click()
-            self.account.switch_to_new_tab_and_verify(
+            self._switch_to_new_tab_and_verify(
                 original_window_handles,
                 "qaproject",
                 "테스트 실패: 사이트 정보가 다릅니다."
@@ -497,7 +579,7 @@ class TestAccountInfoSettings:
         try:
             self.account.wait_presence(locator.ACCOUNT_ORG_BTN).click()
             self.account.wait_clickable((By.CSS_SELECTOR, "a[href*='helpcenter']")).click()
-            self.account.switch_to_new_tab_and_verify(
+            self._switch_to_new_tab_and_verify(
                 original_window_handles,
                 "helpcenter",
                 "테스트 실패: 사이트 정보가 다릅니다."
@@ -553,11 +635,57 @@ class TestAccountInfoSettings:
         assert withdraw, "테스트 실패: 입력 폼 나타나지 않음"
         self.account.wait_clickable((By.XPATH, "//button[text()='취소']")).click()
 
+class TestPaymentsPages:
+    @pytest.fixture(autouse=True) 
+    def setup(self, driver_browser): 
+        self.driver = driver_browser 
+        self.wait = WebDriverWait(self.driver, 20)
+        self.actions = ActionChains(self.driver)
+        self.account = AccountPage(self.driver)
+    
+    def test_billing_page_open(self):
+        self.account.click_stale_safe(locator.OPTION_BTN)
+        self.account.wait_presence(locator.USAGE_LINK)
+        self.account.click_stale_safe(locator.USAGE_LINK)
+        self.account._swith_to_new_window
+        EXPECTED_LIST = [
+            "총 이용내역",
+            "서비스 별 이용내역",
+        ]
+        SECTION_HEADERS = (By.XPATH, "//h6")
+        try:
+            actual_headers = self.account.get_stale_safe_texts(SECTION_HEADERS)
+            if not actual_headers:
+                raise Exception
+            assert sorted(actual_headers) == sorted(EXPECTED_LIST), f"헤더 불일치. 예상: {EXPECTED_LIST}, 실제: {actual_headers}"
+        except TimeoutException:
+            raise AssertionError ("목록 로딩 시간 초과")
+        finally:
+            self.driver.close()
+            self.driver.switch_to.window(self.original_window)
+            self.driver.find_element(By.TAG_NAME, "body").click()
+    
+    def test_admin_org_invoice_page(self):
+        self.account.click_stale_safe(locator.OPTION_BTN)
+        self.account.wait_presence(locator.ADMIN_ORG_LINK)
+        self.account.click_stale_safe(locator.ADMIN_ORG_LINK)
+        self.account._swith_to_new_window
+        try:
+            self.account.click_stale_safe(locator.ADMIN_ORG_INVOICE)
+            invoice_box = self.account.wait_visibility_element(locator.INVOICE_BOX)
+            assert invoice_box, "테스트 실패: 청구내역이 보이지 않습니다."
+        except TimeoutException:
+            raise AssertionError ("목록 로딩 시간 초과")
+        finally:
+            self.driver.close()
+            self.driver.switch_to.window(self.original_window)
+            self.driver.find_element(By.TAG_NAME, "body").click()
+        
 class TestAccountLogOut:
     @pytest.fixture(autouse=True) 
     def setup(self, driver_browser): 
         self.driver = driver_browser 
-        self.wait = WebDriverWait(self.driver, 15)
+        self.wait = WebDriverWait(self.driver, 20)
         self.actions = ActionChains(self.driver)
         self.account = AccountPage(self.driver)
         

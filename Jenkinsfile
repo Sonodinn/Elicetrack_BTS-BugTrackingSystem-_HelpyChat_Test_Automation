@@ -7,6 +7,12 @@ pipeline {
     }
 
     stages {
+        stage('Clean Workspace') {
+            steps {
+                // 작업 공간의 모든 파일을 삭제합니다.
+                cleanWs() 
+            }
+        }
         stage('Checkout') {
             steps {
                 echo '코드 가져오는 중...'

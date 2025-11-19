@@ -20,7 +20,6 @@ SCREENSHOTS_DIR = os.path.join(REPORTS_DIR, "screenshots")
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
-
 @pytest.fixture(scope="class")
 def browser():
     # ## 함수 실행시에 새로운 브라우저 불러옵니다.
@@ -50,6 +49,7 @@ def browser():
 @pytest.fixture(scope="class")
 def driver_browser(browser, request):
     if getattr(request.cls, 'skip_test', False):
+        browser.get("https://qaproject.elice.io/ai-helpy-chat")
         print("'skip_test' 플래그 확인: 자동 로그인 픽스쳐를 건너뜁니다.")
         try:
             WebDriverWait(browser, 20).until(

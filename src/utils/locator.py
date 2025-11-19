@@ -29,6 +29,8 @@ LANGUAGE_PREFERENCE_JP = (By.CSS_SELECTOR, "[data-value='ja-JP']")
 NAME_EDIT_CONFIRM = (By.XPATH, "//button[text()='완료']")
 DIGITAL_CERTI_CLOSE = (By.CSS_SELECTOR, "a.btnCancel[href*='close']")
 DIGITAL_CERTI_CLOSE2 = (By.XPATH, "//a[text()='닫기']")
+PATMENTS_BTN = (By.CSS_SELECTOR, "[href*='payments']")
+
 
 # NAME_EDIT_BTN = (By.XPATH, "//td[text()='이름']/following-sibling::td//button")
 # EMAIL_EDIT_BTN = (By.XPATH, "//td[text()='이메일']/following-sibling::td//button")
@@ -67,8 +69,14 @@ ACCOUNT_SIGNUP_BTN = (By.CSS_SELECTOR, "a[href*='/accounts/signup']")
 SIGNUP_KAKAO_BTN = (By.XPATH, "//button[@aria-label='Kakao']")
 SIGNUP_EMAIL_BTN = (By.XPATH, "//button[text()='Create account with email']")
 SIGNUP_LOGIN_BTN = (By.LINK_TEXT, "Login")
-USAGE_LINK = (By.CSS_SELECTOR, "[href*='cluud/usage]")
-ORG_LINK = (By.CSS_SELECTOR, "[href*='admin/org]")
+USAGE_LINK = (By.CSS_SELECTOR, "a[role='menuitem'][href*='cloud/usage]")
+ADMIN_ORG_LINK = (By.CSS_SELECTOR, "a[href*='admin/org']")
+ADMIN_ORG_INVOICE = (By.CSS_SELECTOR, "a[href*='admin/org/billing/payments/invoice']")
+ADMIN_ORG_BILLING = (By.CSS_SELECTOR, "a[href*='admin/org/billing/payments/method']")
+ADMIN_ORG_CREDIT = (By.CSS_SELECTOR, "a[href*='admin/org/billing/payments/credit']")
+INVOICE_BOX = (By.CSS_SELECTOR, ".MuiPaper-root.MuiPaper-elevation.MuiPaper-rounded.MuiPaper-elevation0.MuiCard-root")
+
+
 AC_EDIT_BTN = (By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
 PROFILE_DROPDOWN = (By.CSS_SELECTOR, "[class*='MuiMenu-paper']")
 
