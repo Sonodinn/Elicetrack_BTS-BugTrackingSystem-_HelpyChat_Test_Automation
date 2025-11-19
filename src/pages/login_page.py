@@ -1,5 +1,4 @@
 import os
-from dotenv import load_dotenv
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -13,7 +12,6 @@ class LoginPage:
         self.password_Input = (By.NAME, "password")
         self.loginbtn = (By.XPATH, "//button[text()='Login']")
         self.url = url
-        load_dotenv()
         self.admin_email = os.environ.get("admin_email")
         self.admin_pw = os.environ.get("admin_pw")
         self.admin_email2 = os.environ.get("admin_email2")
