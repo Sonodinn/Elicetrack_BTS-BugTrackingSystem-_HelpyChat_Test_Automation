@@ -1,17 +1,18 @@
+import platform
 from selenium import webdriver
-from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, StaleElementReferenceException
-import time
-from typing import Tuple, List, Any
 
 class BasePage:
 
-    def __init__(self, driver, timeout=30):
+    def __init__(self, driver, timeout=20):
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout)
+
+    def select_all_key(self):
+        return Keys.COMMAND if platform.system() == "Darwin" else Keys.CONTROL
     
     def _get_wait_object(self, timeout):
         return WebDriverWait(self.driver, timeout) if timeout else self.wait
@@ -39,10 +40,6 @@ class BasePage:
     def wait_attrb_include(self, by_locator, attribute: str, timeout=None):
         wait = self._get_wait_object(timeout)
         return wait.until(EC.element_attribute_to_include(by_locator, attribute))
-    
-    def wait_text_in_attribute(self, by_locator, attribute1: str, attribute2: str, timeout=None):
-        wait = self._get_wait_object(timeout)
-        return wait.until(EC.text_to_be_present_in_element_attribute(by_locator, attribute1, attribute2))
 
     def wait_frame_and_switch(self, by_frame, timeout=None):
         wait = self._get_wait_object(timeout)
@@ -60,10 +57,6 @@ class BasePage:
         wait = self._get_wait_object(timeout)
         return wait.until(EC.text_to_be_present_in_element(by_locator, text))
 
-    def wait_text_in_element_value(self, by_locator, value_: str, timeout=None):
-        wait = self._get_wait_object(timeout)
-        return wait.until(EC.text_to_be_present_in_element_value(by_locator, value_))
-    
     def wait_url_contains(self, by_url: str, timeout=None):
         wait = self._get_wait_object(timeout)
         return wait.until(EC.url_contains(by_url))
@@ -111,34 +104,23 @@ class BasePage:
                 if i == attempts - 1:
                     raise
                 continue
+
     
-    def get_stale_safe_texts(driver: Any, locator: Tuple, attempts: int=3, timeout: int=5) -> List[str]:
+    def get_stale_safe_texts(driver, wait, locator, attempts=3, timeout=5):
         for i in range(attempts):
             try:
-                def find_elements_safe(d, loc):
-                    elements = d.find_elements(loc)
-                    return elements if elements else False
-
                 header_elements = WebDriverWait(driver, timeout).until(
-                    lambda d: find_elements_safe(d, locator)
+                    EC.presence_of_all_elements_located(locator)
                 )
-
                 actual_headers = [e.text.strip() for e in header_elements if e.text.strip()]
                 return actual_headers
-            
             except StaleElementReferenceException:
                 if i < attempts - 1:
-                    print(f"텍스트 추출 중 Stale Element 발생 {i + 1}/{attempts} 재시도.")
+                    print(f"⚠️ 텍스트 추출 중 Stale Element 발생! {i + 1}/{attempts} 재시도.")
                     try:
                         WebDriverWait(driver, 0.1).until(lambda d: False)
                     except:
                         pass
                 else:
                     raise
-            except Exception as e:
-                if i == attempts - 1:
-                    raise e
-                continue
-
         return []
-    
