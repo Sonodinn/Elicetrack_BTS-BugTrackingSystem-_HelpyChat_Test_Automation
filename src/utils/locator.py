@@ -77,8 +77,10 @@ ADMIN_ORG_CREDIT = (By.CSS_SELECTOR, "a[href*='admin/org/billing/payments/credit
 INVOICE_BOX = (By.CSS_SELECTOR, ".MuiPaper-root.MuiPaper-elevation.MuiPaper-rounded.MuiPaper-elevation0.MuiCard-root")
 
 
+
 AC_EDIT_BTN = (By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
-PROFILE_DROPDOWN = (By.CSS_SELECTOR, "[class*='MuiMenu-paper']")
+PROFILE_DROPDOWN = (By.CSS_SELECTOR, ".MuiBackdrop-root.MuiModal-backdrop")
+
 
 # 채팅
 PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']") # 새 대화 + 버튼
