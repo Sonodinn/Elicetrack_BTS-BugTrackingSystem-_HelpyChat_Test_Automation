@@ -19,7 +19,7 @@
 |CI 툴|![jenkins](https://img.shields.io/badge/jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)|
 
 
-## ⚙️ 주요 기능(생략 또는 요약 가능)
+## ⚙️ 주요 기능
 ### 1. 계정
 - 로그인/로그아웃
 - 마이페이지
@@ -54,6 +54,7 @@
 
 ## 🚀 시작하기
 ### 1. 필수 요구사항
+- Python 3.14+ (권장)
 - pip (Python 패키지 관리자)
 - 가상 환경(선택사항이지만 권장)
 

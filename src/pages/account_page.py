@@ -4,8 +4,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from src.utils import locator
-from selenium.webdriver import ActionChains
-from selenium.common.exceptions import TimeoutException , StaleElementReferenceException
+from selenium.common.exceptions import TimeoutException
 from src.pages.base_page import BasePage
 
 class AccountPage(BasePage):

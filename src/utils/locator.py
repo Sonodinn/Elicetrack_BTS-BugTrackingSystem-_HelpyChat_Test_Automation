@@ -1,7 +1,4 @@
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.remote.webdriver import WebDriver
 
 # 기본 UI
 HOME_TEXT = (By.CSS_SELECTOR, "[class*='leading-7']")
@@ -30,11 +27,6 @@ NAME_EDIT_CONFIRM = (By.XPATH, "//button[text()='완료']")
 DIGITAL_CERTI_CLOSE = (By.CSS_SELECTOR, "a.btnCancel[href*='close']")
 DIGITAL_CERTI_CLOSE2 = (By.XPATH, "//a[text()='닫기']")
 PATMENTS_BTN = (By.CSS_SELECTOR, "[href*='payments']")
-
-
-# NAME_EDIT_BTN = (By.XPATH, "//td[text()='이름']/following-sibling::td//button")
-# EMAIL_EDIT_BTN = (By.XPATH, "//td[text()='이메일']/following-sibling::td//button")
-# PASSWORD_EDIT_BTN = (By.XPATH, "//td[text()='비밀번호']/following-sibling::td//button")
 
 # 크레딧
 CREDIT_LINK = (By.CSS_SELECTOR, "a[href*='credit']")
@@ -76,17 +68,17 @@ ADMIN_ORG_BILLING = (By.CSS_SELECTOR, "a[href*='admin/org/billing/payments/metho
 ADMIN_ORG_CREDIT = (By.CSS_SELECTOR, "a[href*='admin/org/billing/payments/credit']")
 INVOICE_BOX = (By.CSS_SELECTOR, ".MuiPaper-root.MuiPaper-elevation.MuiPaper-rounded.MuiPaper-elevation0.MuiCard-root")
 
-
-
 AC_EDIT_BTN = (By.CSS_SELECTOR, "[data-testid='EditOutlinedIcon']")
 PROFILE_DROPDOWN = (By.CSS_SELECTOR, ".MuiBackdrop-root.MuiModal-backdrop")
-
 
 # 채팅
 PLUS_BTN = (By.CSS_SELECTOR, "[data-testid='plusIcon']") # 새 대화 + 버튼
 CHAT_TEXTAREA = (By.CSS_SELECTOR, 'textarea[placeholder="메시지를 입력하세요..." ]') #새 대화 메시지 입력 영역
 CHAT_SEND_BTN = (By.ID, "chat-submit") # 새 대화 메시지 전송 버튼
 HIDDEN_X_BTN = (By.CSS_SELECTOR, "[data-testid='xmarkIcon']") # 채팅 고급기능 취소 버튼
+CHAT_IMAGE_X_BTN = (By.CSS_SELECTOR, "[aria-label*='Close']")
+CHAT_DEEP_START_BTN = (By.CLASS_NAME, "bg-primary")
+CHAT_USER_MSG = (By.CSS_SELECTOR, "[data-step-type='user_message']")
 
 # 히스토리
 HISTORY_LIST = (By.CSS_SELECTOR, "[data-testid='virtuoso-item-list']")
@@ -148,7 +140,3 @@ EDIT_ICON = (By.CSS_SELECTOR, "button[data-testid='penIcon'], button.edit-messag
 EDIT_TEXTAREA = (By.CSS_SELECTOR, "textarea#edit-chat-input") # EDIT_TEXTAREA = (By.CSS_SELECTOR, "textarea#edit-chat-input")
 EDIT_CANCEL_BTN = (By.CSS_SELECTOR, "div.flex.justify-end.gap-4 > button:not(.confirm-edit)") # EDIT_CANCEL_BTN = (By.CSS_SELECTOR, "button.cancel-edit")
 EDIT_CONFIRM_BTN = (By.CSS_SELECTOR, "button.confirm-edit")
-
-CHAT_IMAGE_X_BTN = (By.CSS_SELECTOR, "[aria-label*='Close']")
-CHAT_DEEP_START_BTN = (By.CLASS_NAME, "bg-primary")
-CHAT_USER_MSG = (By.CSS_SELECTOR, "[data-step-type='user_message']")
