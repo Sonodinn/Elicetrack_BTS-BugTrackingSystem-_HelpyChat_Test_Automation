@@ -1,16 +1,8 @@
 import os
 import pytest
 import time
-from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.keys import Keys
-from pathlib import Path
-from src.pages.login_page import LoginPage
-from src.pages.main_page import MainPage
-from src.pages.chat_plus_page import ChatPlusPage
-from src.pages.base_page import BasePage
 from src.utils import locator
 # 테스트페이지: https://qaproject.elice.io/ai-helpy-chat
 
@@ -160,7 +152,7 @@ class TestPlusCreateImage:
 
         chat_plus_page.chatplus_send_message("하코다테 5박 6일 여행 일정 만들어줘 한글로")
 
-        user_msg = chat_plus_page.wait_presence((By.CSS_SELECTOR, "[data-step-type='user_message']"))
+        user_msg = chat_plus_page.wait_presence(locator.CHAT_USER_MSG)
         assert user_msg.is_displayed(), "❌ 메시지 전송 실패"
 
         answer = chat_plus_page.wait_for_answer()
@@ -174,7 +166,7 @@ class TestPlusCreateImage:
         chat_plus_page.chatplus_plus_menu_click("square-questionIcon")
         chat_plus_page.chatplus_send_message("유재석에 대한 퀴즈 만들어줘")
 
-        user_msg = chat_plus_page.wait_presence((By.CSS_SELECTOR, "[data-step-type='user_message']"))
+        user_msg = chat_plus_page.wait_presence(locator.CHAT_USER_MSG)
         assert user_msg.is_displayed(), "❌ 메시지 전송 실패"
         
         answer = chat_plus_page.wait_for_answer(min_length=10, timeout=30)
@@ -193,7 +185,7 @@ class TestPlusCreateImage:
         assert ppt_action_btn, "❌ ppt 답변 수신 실패 (취소/시작 버튼 없음)"
         return ppt_action_btn
 
-    def test_chatplus_ppt_send(self, chat_plus_page, driver_browser):
+    def test_chatplus_ppt_send(self, chat_plus_page, driver_browser): 
         self.ppt(chat_plus_page, driver_browser)
 
     def test_chatplus_ppt_cancel(self, chat_plus_page, driver_browser):
