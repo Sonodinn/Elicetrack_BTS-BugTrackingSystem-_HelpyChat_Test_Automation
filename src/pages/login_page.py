@@ -4,6 +4,10 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from src.pages.main_page import MainPage
+import logging
+
+logger = logging.getLogger('LoginPage')
+logger.setLevel(logging.INFO)
 
 CURRENT_FILE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(CURRENT_FILE_DIR, '..', '..', '..'))
