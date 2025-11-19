@@ -17,7 +17,7 @@ class TestHistoryNew:
     # TC-054: 히스토리 생성
     def test_history_create(self, driver_browser):
         page = HistoryPage(driver_browser)
-        msg = "제주도 여행 3박 4일 일정 추천"
+        msg = "히스토리 생성"
 
         page.open_new_chat()
         page.send_message(msg)
@@ -183,7 +183,6 @@ class TestHistoryView:
         page = HistoryPage(driver_browser)
         page.open_first_session()
 
-        # 세션 로드 확인: 첫 메시지 article 존재 여부로 판단
         first_msg = WebDriverWait(driver_browser, 10).until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "div[role='article']"))
         )
@@ -191,30 +190,26 @@ class TestHistoryView:
         assert first_msg is not None, "❌ 세션 로드 후 메시지가 표시되지 않음"
 
 
-    # TC-066: 본문 스크롤
     def test_chat_scroll(self, driver_browser):
         page = HistoryPage(driver_browser)
-        page.open_first_session()
+        page.open_new_chat()
+        page.send_message("제주도 여행 3박 4일 일정 추천")
+        page.wait_response_done()
 
-        scroll = page.get_scroller()
+        scroll = page.get_scroller(timeout=15)
 
-        # 스크롤 가능 여부 검사
         h = driver_browser.execute_script("return arguments[0].scrollHeight;", scroll)
         c = driver_browser.execute_script("return arguments[0].clientHeight;", scroll)
+        assert h > c, "❌ 스크롤바가 생성되지 않음"
 
-        if h <= c:
-            pytest.skip("⚠️ 테스트 스킵: 스크롤할 콘텐츠가 부족함")
-
-        # 아래 → 위 스크롤
-        driver_browser.execute_script(
-            "arguments[0].scrollTop = arguments[0].scrollHeight;", scroll
-        )
+        driver_browser.execute_script("arguments[0].scrollTop = arguments[0].scrollHeight;", scroll)
         driver_browser.execute_script("arguments[0].scrollTop = 0;", scroll)
 
-        WebDriverWait(driver_browser, 5, poll_frequency=0.1).until(
+        WebDriverWait(driver_browser, 5).until(
             lambda d: d.execute_script("return arguments[0].scrollTop;", scroll) == 0,
-            "❌ 스크롤이 최상단으로 이동하지 않음"
+            "❌ 스크롤이 최상단으로 이동하지 않음",
         )
 
-        top = driver_browser.execute_script("return arguments[0].scrollTop;", scroll)
-        assert top == 0, "❌ 최상단 위치 검증 실패"
+        assert driver_browser.execute_script(
+            "return arguments[0].scrollTop;", scroll
+        ) == 0
