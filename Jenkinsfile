@@ -45,7 +45,7 @@ pipeline {
                     sh '''
                     . $VENV_DIR/bin/activate
                     xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
-                        pytest tests/test_chat_plus.py --maxfail=3 --disable-warnings -v --junitxml=test_results.xml
+                        python -m pytest -v --maxfail=3 --disable-warnings -v --junitxml=test_results.xml
                     '''
                 }
             }
