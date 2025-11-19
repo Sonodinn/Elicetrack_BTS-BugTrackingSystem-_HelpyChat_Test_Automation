@@ -6,6 +6,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from src.utils import locator
 # 테스트페이지: https://qaproject.elice.io/ai-helpy-chat
 
+# TC-068, TC-074, TC-077, TC-081, TC-087
 @pytest.mark.parametrize("menu_text", ["이미지 생성", "심층 조사", "구글 검색", "퀴즈 생성", "PPT 생성"])
 class TestPlusMenuCancel:
     def test_chatplus_menu_cancel(self, chat_plus_page, driver_browser, menu_text):
@@ -24,7 +25,7 @@ class TestPlusMenuCancel:
         canceled = driver_browser.find_elements(By.CLASS_NAME, "css-1b181kx")
         assert len(canceled) == 0, f"❌ 메뉴 '{menu_text}' 취소 실패 (아직 화면에 남아 있음)"
 
-# TC-081 ~ TC-084
+# TC-069 ~ TC-072
 @pytest.mark.parametrize("file_name, should_error", [("test_zip.zip", True), ("test_upload_file.txt", False)])
 class TestPlusFileUpload:
     def test_chatplus_upload(self, chat_plus_page, driver_browser, file_name, should_error):
@@ -65,8 +66,8 @@ class TestPlusFileUpload:
             lambda d: len(d.find_elements(By.XPATH, f"//*[contains(text(), '{file_name}')]")) > 0
         )
 
-# TC-085 ~ TC-087
-# class TestPlusMenu:
+# TC-073 ~ TC-075
+class TestPlusMenu:
     def test_chatplus_click_image(self, chat_plus_page, driver_browser):
         chat_plus_page.chatplus_plus_menu_click("imageIcon")
         chat_plus_page.chatplus_send_message("아기 호랑이 그려줘")
@@ -96,7 +97,7 @@ class TestPlusFileUpload:
         assert not driver_browser.find_elements(By.CSS_SELECTOR, "[aria-label*='Close']"), "❌ 닫기 버튼 동작 안됨"
         chat_plus_page.new_chat_btn_click()
 
-# TC-088 ~ TC-091
+# TC-076 ~ TC-079
 # class TestPlusDeepDive:
     def _deep_dive(self, chat_plus_page, driver_browser):
         chat_plus_page.chatplus_plus_menu_click("book-open-coverIcon")
@@ -130,7 +131,7 @@ class TestPlusFileUpload:
         assert not driver_browser.find_elements(By.CLASS_NAME, "bg-primary"), "❌ 시작 버튼 클릭 실패"
         chat_plus_page.chatplus_plus_btn_click()
 
-# TC-092 ~ TC-094
+# TC-080 ~ TC-082
 # class TestPlusGoogleSearch:
     def test_chatplus_googlesearch(self, chat_plus_page, driver_browser):        
         google_search_btn = chat_plus_page.wait_clickable((By.XPATH, "//span[text()='구글 검색']"))
@@ -140,13 +141,12 @@ class TestPlusFileUpload:
 
         user_msg = chat_plus_page.wait_presence(locator.CHAT_USER_MSG)
         assert user_msg.is_displayed(), "❌ 메시지 전송 실패"
-
         answer = chat_plus_page.wait_for_answer(min_length=20, timeout=60)
         assert len(answer) > 0, "❌ 구글 검색 응답 실패"
-        # assert any(keyword in answer for keyword in ["하코다테", "여행", "추천"]), f"❌ 구글 검색 답변 잘못됨 : {answer[:100]}..."
+
         chat_plus_page.new_chat_btn_click()
         
-# TC-095 ~ TC-097
+# TC-083 ~ TC-085
 # class TestPlusQuiz:
     def test_chatplus_quiz(self, chat_plus_page, driver_browser): 
         chat_plus_page.chatplus_plus_menu_click("square-questionIcon")
@@ -157,10 +157,10 @@ class TestPlusFileUpload:
         
         answer = chat_plus_page.wait_for_answer(min_length=20, timeout=60)
         assert len(answer) > 0, "❌ 퀴즈 답변 수신 실패"
-        # assert any(keyword in answer for keyword in ["퀴즈", "해설"]), f"❌ 퀴즈 관련 응답 아님: {answer[:100]}..."
+        
         chat_plus_page.new_chat_btn_click()
 
-# TC-098 ~ TC-101
+# TC-086 ~ TC-89
 # class TestPlusPPT:
     def _ppt(self, chat_plus_page, driver_browser):
         chat_plus_page.chatplus_plus_menu_click("presentation-screenIcon")
