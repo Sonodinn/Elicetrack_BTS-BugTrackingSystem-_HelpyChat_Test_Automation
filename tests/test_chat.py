@@ -189,7 +189,7 @@ class TestChat:
         except Exception:
             assert False, ("❌ 테스트 실패: 싫어요 버튼을 찾을 수 없음")
 
-#TC-079 최근 메시지로 이동
+#TC-067 최근 메시지로 이동
     def test_chat_scroll_and_arrow(self, chat_plus_page, driver_browser):
         chat_plus_page.new_chat_btn_click()
 
