@@ -190,7 +190,7 @@ class TestHistoryView:
     def test_chat_scroll(self, driver_browser):
         page = HistoryPage(driver_browser)
         page.open_new_chat()
-        page.send_message("제주도 여행 3박 4일 일정 추천")
+        page.send_message("애국가 가사")
         page.wait_response_done()
 
         scroll = page.get_scroller(timeout=15)
