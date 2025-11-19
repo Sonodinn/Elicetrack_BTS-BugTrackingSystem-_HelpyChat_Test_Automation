@@ -193,7 +193,7 @@ class TestChat:
         chat_plus_page.new_chat_btn_click()
 
         try:
-            chat_plus_page.chatplus_send_message("명언 20개 알려줘")
+            chat_plus_page.chatplus_send_message("속담 7개 뜻이랑 함께 알려줘")
             print("✅ 메시지 입력 및 전송 완료")
         except TimeoutException:
             pytest.fail("❌ 채팅 입력 필드를 찾지 못함")

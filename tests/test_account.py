@@ -593,6 +593,7 @@ class TestAccountInfoSettings:
             lang_prefer = self.account.wait_presence(locator.LANGUAGE_PREFERENCE_BTN)
             self.driver.execute_script("arguments[0].scrollIntoView(true);", lang_prefer)
             self.account.click_stale_safe(locator.LANGUAGE_PREFERENCE_BTN)
+            self.account.wait_clickable(language)
             self.account.click_stale_safe(language)
             self.account.click_stale_safe(locator.LANGUAGE_PREFERENCE_BTN)
             self.account.click_stale_safe(locator.LANGUAGE_PREFERENCE_KR)

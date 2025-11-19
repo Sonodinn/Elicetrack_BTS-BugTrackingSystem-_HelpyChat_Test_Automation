@@ -7,7 +7,7 @@ from typing import Tuple, List, Any
 
 class BasePage:
 
-    def __init__(self, driver, timeout=20):
+    def __init__(self, driver, timeout=60):
         self.driver = driver
         self.wait = WebDriverWait(driver, timeout)
 

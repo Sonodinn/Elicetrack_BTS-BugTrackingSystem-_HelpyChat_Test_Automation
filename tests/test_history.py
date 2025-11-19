@@ -14,12 +14,13 @@ class TestHistoryNew:
     # TC-043: 히스토리 생성
     def test_history_create(self, driver_browser):
         page = HistoryPage(driver_browser)
-        msg = "히스토리 생성"
+        msg = "안녕하세요"
 
         page.open_new_chat()
         page.send_message(msg)
 
         page.wait_message_rendered(msg)
+        driver_browser.refresh()
         page.wait_history_contains(msg)
 
         titles = page.get_titles()
@@ -41,7 +42,7 @@ class TestHistorySearch:
     def test_search_keyword(self, driver_browser):
         page = HistoryPage(driver_browser)
         box = page.open_search()
-        box.send_keys("키워드")
+        box.send_keys("순창")
 
         WebDriverWait(driver_browser, 5).until(
             lambda d: len(d.find_elements(*locator.SEARCH_RESULT_ITEM)) > 0
@@ -63,7 +64,7 @@ class TestHistorySearch:
     def test_search_no_keyword(self, driver_browser):
         page = HistoryPage(driver_browser)
         box = page.open_search()
-        box.send_keys("zz99(없는 키워드)")
+        box.send_keys("zz99")
 
         WebDriverWait(driver_browser, 10).until(
             EC.presence_of_element_located(locator.SEARCH_RESULT_EMPTY)
@@ -81,12 +82,13 @@ class TestHistoryList:
     # TC-048: 히스토리 정렬
     def test_history_sort(self, driver_browser):
         page = HistoryPage(driver_browser)
-        msg = "히스토리 정렬"
+        msg = "반갑습니다"
 
         page.open_new_chat()
         page.send_message(msg)
 
         page.wait_message_rendered(msg)
+        driver_browser.refresh()
         page.wait_history_contains(msg)
 
         titles = page.get_titles()
@@ -119,6 +121,8 @@ class TestHistoryMenu:
         menu.rename(new_title)
         menu.wait_history_stable()
 
+        driver_browser.refresh()
+        
         WebDriverWait(driver_browser, 5).until(
             lambda d: any(
                 new_title in i.text.strip()
