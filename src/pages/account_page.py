@@ -47,11 +47,25 @@ class AccountPage(BasePage):
             print(f"❌언어 초기화 실패")
             raise e
     
-    def _swith_to_new_window(self):
-        original_windows = self.driver.window_handles
+    def _switch_to_new_window(self, timeout=20):
+        original_handles = set(self.driver.window_handles)
+        try:
+            WebDriverWait(self.driver, timeout).until(
+                lambda driver: set(driver.window_handles).difference(original_handles)
+            )
+        except TimeoutException:
+            raise TimeoutException("새 창 열기 시간 초과: 새 핸들이 감지되지 않았습니다.")
+    
         all_handles = self.driver.window_handles
-        new_tab = [h for h in all_handles if h not in original_windows][0]
-        self.driver.switch_to.window(new_tab)
+        
+        new_tabs = [h for h in all_handles if h not in original_handles]
+        
+        # 5. 첫 번째 새 핸들로 전환합니다.
+        if new_tabs:
+            self.driver.switch_to.window(new_tabs[0])
+        else:
+            # Wait가 성공했음에도 핸들을 찾지 못하는 예외 상황 대비
+            raise Exception
 
     def clear_and_type(self, element, text):
         element.click()
