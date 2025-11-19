@@ -10,6 +10,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.actions.wheel_input import ScrollOrigin
 from selenium.common.exceptions import StaleElementReferenceException
 from src.pages.chat_page import ChatPage
+from src.utils import locator
 
 
 class TestHistoryNew:
@@ -28,7 +29,6 @@ class TestHistoryNew:
         titles = page.get_titles()
         assert any(msg in t for t in titles), "❌ 제목에 메시지가 포함되지 않음"
 
-
     # TC-055: 히스토리 로드
     def test_history_load(self, driver_browser):
         page = HistoryPage(driver_browser)
@@ -42,7 +42,7 @@ class TestHistorySearch:
     def test_search_keyword(self, driver_browser):
         page = HistoryPage(driver_browser)
         box = page.open_search()
-        box.send_keys("제주도")
+        box.send_keys("키워드 검색")
 
         WebDriverWait(driver_browser, 5).until(
             lambda d: len(d.find_elements(By.CSS_SELECTOR, "[cmdk-item]")) > 0
@@ -50,7 +50,6 @@ class TestHistorySearch:
 
         items = driver_browser.find_elements(By.CSS_SELECTOR, "[cmdk-item]")
         assert len(items) > 0, "❌ 해당 키워드 결과가 없음"
-
 
     # TC-057: 공백 검색
     def test_search_blank(self, driver_browser):
@@ -66,7 +65,7 @@ class TestHistorySearch:
 
         page = HistoryPage(driver_browser)
         box = page.open_search()
-        box.send_keys("zz99(없는 키워드)")
+        box.send_keys("없는 키워드 검색")
 
         WebDriverWait(driver_browser, 10).until(
             EC.presence_of_element_located((By.CSS_SELECTOR, "[cmdk-empty]"))
@@ -144,7 +143,6 @@ class TestHistoryMenu:
 
         assert new_title in titles, "❌ 새 제목이 리스트에 없음"
 
-
     # TC-064: 히스토리 삭제 취소
     def test_delete_cancel(self, driver_browser):
         menu = MenuPage(driver_browser)
@@ -188,7 +186,6 @@ class TestHistoryView:
         )
 
         assert first_msg is not None, "❌ 세션 로드 후 메시지가 표시되지 않음"
-
 
     def test_chat_scroll(self, driver_browser):
         page = HistoryPage(driver_browser)
