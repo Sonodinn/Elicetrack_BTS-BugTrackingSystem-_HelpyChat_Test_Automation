@@ -1,7 +1,4 @@
 import pytest
-import platform
-import time
-from selenium import webdriver
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -9,12 +6,10 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.keys import Keys
 from src.utils import locator
 from selenium.webdriver import ActionChains
-from selenium.common.exceptions import TimeoutException, StaleElementReferenceException
-from src.pages.base_page import BasePage
+from selenium.common.exceptions import TimeoutException
 from src.pages.account_page import AccountPage
 
 class TestLoginPageCheck:
-    #테스트 페이지 : https://accounts.elice.io/accounts/
     skip_test = True
     @pytest.fixture(autouse=True) 
     def setup(self, driver_browser): 
@@ -451,19 +446,15 @@ class TestAccountInfoSettings:
             self.driver.switch_to.window(new_tab)
             assert "nice" in self.driver.current_url, "테스트 실패: 인증창을 불러오지 못했습니다."
             try:
-                self.account.wait_clickable(By.CSS_SELECTOR, "a.btnCancel[href*='close']").click()
+                self.account.click_stale_safe(locator.DIGITAL_CERTI_CLOSE)
             except:
-                self.account.wait_clickable((By.XPATH, "//a[text()='닫기']")).click()
+                self.account.click_stale_safe(locator.DIGITAL_CERTI_CLOSE2)
             self.wait.until(EC.number_of_windows_to_be(len(all_handles) - 1))
         except Exception as e:
             print(f"테스트 실패: 오류발생{e}")
         
-    
     # TC-033
     def test_account_link_other_apps_list(self):
-        
-
-        # 1. 로케이터(튜플 형태)만 정의합니다. (요소를 찾지 않습니다.)
         APP_LIST_LOCATOR = (By.CSS_SELECTOR, ".MuiBox-root li[class*='css-']")
         elements = self.account.wait_all_presence(APP_LIST_LOCATOR)
         assert len(elements) > 0, "테스트 실패: 연결 가능한 앱 목록을 찾지 못했습니다."
@@ -472,67 +463,18 @@ class TestAccountInfoSettings:
             text = e.text
             assert "연결하기" or "Connect" in text, f"테스트 실패: 항목 '{text}'에서 '연결하기' 텍스트를 찾을 수 없습니다."
     
-    def _click_and_verify_popup(self, service_name):
-        
-        original_windows = self.driver.window_handles
-        
-        li_locator = (By.XPATH, f"//p[text()='{service_name}']/ancestor::li[1]")
-        
-        li_element = self.account.wait_presence(li_locator)
-        BUTTON_LOCATOR = ".//button[contains(text(), '연결하기')]"
-        try:
-            connect_button = li_element.find_element(By.XPATH, BUTTON_LOCATOR)
-            connect_button.click()
-            self.wait.until(EC.number_of_windows_to_be(len(original_windows) + 1))
-            
-            new_windows = self.driver.window_handles
-            assert len(new_windows) > len(original_windows), f"테스트 실패: '{service_name}' 클릭 후 새 창이 열리지 않았습니다."
-    
-            new_popup_handle = [w for w in new_windows if w not in original_windows][0]
-            self.driver.switch_to.window(new_popup_handle)
-
-            self.driver.close() # 새 창 닫기
-            self.driver.switch_to.window(original_windows[0])
-        except Exception as e:
-            assert False, f"테스트 실패"
-
-    def test_link_kakao_app(self):
-        self._click_and_verify_popup("카카오")
-
-    def test_link_naver_app(self):
-        self._click_and_verify_popup("네이버")
-    
-    def test_link_google_app(self):
-        self._click_and_verify_popup("구글")
-   
-    def test_link_apple_app(self):
-        self._click_and_verify_popup("애플")
-      
-    def test_link_github_app(self):
-        self._click_and_verify_popup("깃허브")
-    
-    def test_link_facebook_app(self):
-        self._click_and_verify_popup("페이스북")
-  
-    def test_link_walespace_app(self):
-        self._click_and_verify_popup("웨일스페이스")
-
-    def test_link_microsoft_app(self):
-        self._click_and_verify_popup("마이크로소프트")
-    
-    def switch_to_new_tab_and_verify(self, original_window_handles, expected_url_part, error_msg):
-        self.account.wait_new_window_opened(original_window_handles)
-
-        all_handles = self.driver.window_handles
-        new_tab = [h for h in all_handles if h not in original_window_handles][0]
-        self.driver.switch_to.window(new_tab)
-        try:
-            assert expected_url_part in self.driver.current_url, error_msg
-            
-        finally:
-            self.driver.close()
-            self.driver.switch_to.window(original_window_handles[0])
-            self.wait.until(EC.number_of_windows_to_be(len(original_window_handles)))
+    @pytest.mark.parametrize("app_name",[
+        "카카오",
+        "네이버",
+        "구글",
+        "애플",
+        "깃허브",
+        "페이스북",
+        "웨일스페이스",
+        "마이크로소프트"
+        ])
+    def test_social_apps(self, app_name):
+        self.account._click_and_verify_popup(app_name)
     
     # TC-050
     def test_org_qa_page_open(self):
@@ -540,7 +482,7 @@ class TestAccountInfoSettings:
         try:
             self.account.wait_presence(locator.ACCOUNT_ORG_BTN).click()
             self.account.wait_clickable((By.CSS_SELECTOR, "a[href*='qaproject']")).click()
-            self.switch_to_new_tab_and_verify(
+            self.account.switch_to_new_tab_and_verify(
                 original_window_handles,
                 "qaproject",
                 "테스트 실패: 사이트 정보가 다릅니다."
@@ -555,7 +497,7 @@ class TestAccountInfoSettings:
         try:
             self.account.wait_presence(locator.ACCOUNT_ORG_BTN).click()
             self.account.wait_clickable((By.CSS_SELECTOR, "a[href*='helpcenter']")).click()
-            self.switch_to_new_tab_and_verify(
+            self.account.switch_to_new_tab_and_verify(
                 original_window_handles,
                 "helpcenter",
                 "테스트 실패: 사이트 정보가 다릅니다."

@@ -9,7 +9,6 @@ from selenium.common.exceptions import TimeoutException , StaleElementReferenceE
 from src.pages.base_page import BasePage
 
 class AccountPage(BasePage):
-
     def __init__(self, driver):
         super().__init__(driver)
 
@@ -96,9 +95,16 @@ class AccountPage(BasePage):
             print(f"테스트 실패: 오류 발생{e}")
             raise e
     
-    def open_profile_menu(self):
+    def switch_to_new_tab_and_verify(self, original_window_handles, expected_url_part, error_msg):
+        self.account.wait_new_window_opened(original_window_handles)
+
+        all_handles = self.driver.window_handles
+        new_tab = [h for h in all_handles if h not in original_window_handles][0]
+        self.driver.switch_to.window(new_tab)
         try:
-            profile_btn = self.wait_presence(locator.PROFILE_BTN)
-            self.driver.execute_script("arguments[0].click();", profile_btn)
-        except Exception as e:
-            raise Exception(f"버튼 클릭 실패 {e}")
+            assert expected_url_part in self.driver.current_url, error_msg
+            
+        finally:
+            self.driver.close()
+            self.driver.switch_to.window(original_window_handles[0])
+            self.wait.until(EC.number_of_windows_to_be(len(original_window_handles)))
