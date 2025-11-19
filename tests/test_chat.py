@@ -1,19 +1,50 @@
 # tests/test_chat.py
 import pytest
 import time
-from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import StaleElementReferenceException, TimeoutException, NoSuchElementException
-from selenium.webdriver.common.keys import Keys
-from src.pages.login_page import LoginPage
-from src.pages.main_page import MainPage
-from src.pages.chat_plus_page import ChatPlusPage
+from selenium.common.exceptions import TimeoutException, NoSuchElementException
+from src.pages.chat_page import ChatPage
 from src.utils import locator
 
-#TC-072 : 기본 채팅 복사 기능 테스트
+class TestMessageEdit:
 
+    # TC-069 : 메시지 수정 모드 진입
+    def test_edit_mode_display(self, driver_browser):
+        chat = ChatPage(driver_browser)
+
+        chat.open_first_session()
+        chat.open_edit_mode()
+
+        assert chat.is_edit_mode(), "❌ 테스트 실패: 편집 textarea가 표시되지 않음"
+
+    # TC-070 : 메시지 수정 취소
+    def test_edit_cancel(self, driver_browser):
+        chat = ChatPage(driver_browser)
+
+        chat.open_first_session()
+        old_text = chat.get_last_message()
+
+        chat.open_edit_mode()
+        chat.input_edit_text(" (수정 중)")
+        chat.cancel_edit()
+
+        assert chat.get_last_message() == old_text, "❌ 테스트 실패: 취소 후 메시지가 원래대로 복원되지 않음"
+
+    # TC-071 : 메시지 수정 완료
+    def test_edit_confirm(self, driver_browser):
+        chat = ChatPage(driver_browser)
+
+        chat.open_first_session()
+        before = chat.get_last_message()
+        new_text = f"{before}_edited"
+
+        chat.open_edit_mode()
+        chat.set_edit_text(new_text)
+        chat.confirm_edit()
+
+        assert chat.last_message_contains(new_text), "❌ 테스트 실패: 수정된 메시지가 반영되지 않음"
+
+#TC-072 : 기본 채팅 복사 기능 테스트
 class TestChat:
     def test_chat_copy(self, chat_plus_page, driver_browser):
 
@@ -158,12 +189,12 @@ class TestChat:
         except Exception:
             assert False, ("❌ 테스트 실패: 싫어요 버튼을 찾을 수 없음")
 
-#TC-079 최근 메시지로 이동하는 테스트
+#TC-079 최근 메시지로 이동
     def test_chat_scroll_and_arrow(self, chat_plus_page, driver_browser):
         chat_plus_page.new_chat_btn_click()
 
         try:
-            chat_plus_page.chatplus_send_message("명언 11개 알려줘")
+            chat_plus_page.chatplus_send_message("명언 20개 알려줘")
             print("✅ 메시지 입력 및 전송 완료")
         except TimeoutException:
             pytest.fail("❌ 채팅 입력 필드를 찾지 못함")

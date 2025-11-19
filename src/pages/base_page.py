@@ -1,8 +1,10 @@
 from selenium import webdriver
+from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, StaleElementReferenceException
+import time
 from typing import Tuple, List, Any
 
 class BasePage:
@@ -99,7 +101,7 @@ class BasePage:
         for i in range(attempts):
             try:
                 self.wait_dom_stable()
-                element = self.wait_visibility_element(by_locator)
+                element = self.wait_clickable(by_locator)
                 try:
                     element.click()
                 except:
@@ -109,7 +111,6 @@ class BasePage:
                 if i == attempts - 1:
                     raise
                 continue
-
     
     def get_stale_safe_texts(driver: Any, locator: Tuple, attempts: int=3, timeout: int=5) -> List[str]:
         for i in range(attempts):
@@ -140,5 +141,4 @@ class BasePage:
                 continue
 
         return []
-        
     
