@@ -370,7 +370,6 @@ class TestAccountInfoSettings:
     # TC-026
     def test_name_info_edit_cancel(self):
         all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
-        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", all_btn)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[0]
@@ -389,7 +388,6 @@ class TestAccountInfoSettings:
     # TC-027
     def test_email_info_edit_cancel(self):
         all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
-        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", all_btn)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[1]
@@ -407,7 +405,6 @@ class TestAccountInfoSettings:
     
     def test_phone_number_info_edit_cancel(self):
         all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
-        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", all_btn)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[2]
