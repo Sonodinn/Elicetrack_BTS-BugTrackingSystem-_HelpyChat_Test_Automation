@@ -7,8 +7,8 @@
 - pytest 프레임워크 활용
 
 ## 🛠️ 기술 스택 
-|항목|기술|  
-|:---:|:---:|
+| 항목 | 기술 |  
+|:---:|---|
 |언어|![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)|
 |테스트 프레임워크|![pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)|
 |웹 자동화|![selenium](https://img.shields.io/badge/selenium-0A9EDC?style=for-the-badge&logo=selenium&logoColor=white)|
@@ -17,8 +17,9 @@
 
 
 ## ⚙️ 주요 기능(생략 또는 요약 가능)
-### 1. 계정 & 빌링
+### 1. 계정
 - 로그인/로그아웃
+- 마이페이지
 
 ### 2. 채팅 히스토리
 - 새 채팅 시작
@@ -50,8 +51,8 @@
 
 ## 🚀 시작하기
 ### 1. 필수 요구사항
-- Python (ver) 이상
-- ~
+- pip (Python 패키지 관리자)
+- 가상 환경(선택사항이지만 권장)
 
 ### 2. 설치 및 실행 방법
 1) 사전 준비
