@@ -52,36 +52,6 @@ class TestLoginPageCheck:
         except Exception as e:
             print(f"오류 발생{e}")
             raise e
-    
-    # # TC-014
-    # def test_create_account_with_kakao_page(self):
-    #     main_window_handle = self.driver.current_window_handle
-    #     new_tab = None
-
-    #     try:
-    #         self.account.wait_clickable(locator.ACCOUNT_SIGNUP_BTN).click()
-    #         self.account.wait_url_contains("signup")
-    #         initial_handles = self.driver.window_handles 
-    #         self.account.wait_clickable(locator.SIGNUP_KAKAO_BTN).click()
-    #         self.account.wait_new_window_opened(initial_handles)
-    #         all_handles = self.driver.window_handles
-    #         new_handles = [h for h in all_handles if h not in initial_handles]
-            
-    #         if new_handles:
-    #             new_tab = new_handles[0]
-    #             self.driver.switch_to.window(new_tab)
-    #             assert "kakao" in self.driver.current_url, "❌테스트 실패: 연동 페이지를 불러오지 못했습니다."
-    #         else:
-    #             pytest.fail("❌테스트 실패: 카카오 팝업 창 핸들을 찾지 못했습니다.")
-
-    #     except Exception as e:
-    #         pytest.fail(f"❌테스트 실패: 오류발생 {e}")
-
-    #     finally:
-    #         if new_tab and self.driver.current_window_handle == new_tab:
-    #             self.driver.close()
-    #         self.driver.switch_to.window(main_window_handle)
-    #         self.driver.back()
 
     # TC-015
     def test_create_account_with_email_page(self):
@@ -142,6 +112,7 @@ class TestAccountFunctions:
         finally:
             self.driver.switch_to.default_content()
             self.driver.find_element(By.TAG_NAME, "body").click()
+            self.account.wait_invisibility_element((By.CSS_SELECTOR, ".MuiBackdrop-root.MuiModal-backdrop"))
 
     # TC-010
     def test_cs_tab_check(self):
@@ -202,13 +173,14 @@ class TestAccountFunctions:
             print(f"오류 발생{e}")
             raise e
     # TC-006
+    
     def test_language_change_eng(self):
         try:
             self.account.start_lang_test_set(locator.LANGUAGES_ENG, locator.CREDIT_BTN_ENG, "Credit")
             self.account.reset_lang_to_kr()
         except Exception as e:
             print(f"테스트 실패: 오류 발생{e}")
-            raise e
+            raise AssertionError
     
     # TC-007
     def test_language_change_kr(self):
@@ -216,7 +188,7 @@ class TestAccountFunctions:
             self.account.start_lang_test_set(locator.LANGUAGES_KR, locator.CREDIT_BTN_KR, "크레딧")
         except Exception as e:
             print(f"테스트 실패: 오류 발생{e}")
-            raise e
+            raise AssertionError
     
     # TC-008
     def test_language_change_th(self):
@@ -225,7 +197,7 @@ class TestAccountFunctions:
             self.account.reset_lang_to_kr()
         except Exception as e:
             print(f"테스트 실패: 오류 발생{e}")
-            raise e
+            raise AssertionError
 
     # TC-009
     def test_language_change_jp(self):
@@ -234,7 +206,7 @@ class TestAccountFunctions:
             self.account.reset_lang_to_kr()
         except Exception as e:
             print(f"테스트 실패: 오류 발생{e}")
-            raise e
+            raise AssertionError
     
        
 class TestAccountInfoSettings:
@@ -398,6 +370,7 @@ class TestAccountInfoSettings:
     # TC-026
     def test_name_info_edit_cancel(self):
         all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", all_btn)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[0]
@@ -416,6 +389,7 @@ class TestAccountInfoSettings:
     # TC-027
     def test_email_info_edit_cancel(self):
         all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", all_btn)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[1]
@@ -433,6 +407,7 @@ class TestAccountInfoSettings:
     
     def test_phone_number_info_edit_cancel(self):
         all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", all_btn)
         try:
             if len(all_btn) > 0:
                 name_button = all_btn[2]
@@ -649,61 +624,6 @@ class TestAccountInfoSettings:
         assert withdraw, "테스트 실패: 입력 폼 나타나지 않음"
         self.account.wait_clickable((By.XPATH, "//button[text()='취소']")).click()
 
-# class TestPaymentsPages:
-#     @pytest.fixture(autouse=True) 
-#     def setup(self, driver_browser): 
-#         self.driver = driver_browser 
-#         self.wait = WebDriverWait(self.driver, 20)
-#         self.actions = ActionChains(self.driver)
-#         self.account = AccountPage(self.driver)
-    
-#     def test_billing_page_open(self):
-#         original_windows = self.driver.window_handles
-#         self.account.click_stale_safe(locator.OPTION_BTN)
-#         self.account.wait_clickable(locator.USAGE_LINK)
-#         self.account.click_stale_safe(locator.USAGE_LINK)
-#         self.account._switch_to_new_window()
-#         EXPECTED_LIST = [
-#             "총 이용내역",
-#             "서비스 별 이용내역",
-#         ]
-#         SECTION_HEADERS = (By.XPATH, ".//h6")
-#         try:
-#             self.wait.until(EC.number_of_windows_to_be(len(original_windows) + 1))
-            
-#             new_windows = self.driver.window_handles
-#             assert len(new_windows) > len(original_windows), f"테스트 실패: 새 창이 열리지 않음."
-    
-#             new_popup_handle = [w for w in new_windows if w not in original_windows][0]
-#             self.driver.switch_to.window(new_popup_handle)
-#             actual_headers = self.account.get_stale_safe_texts(SECTION_HEADERS)
-#             if not actual_headers:
-#                 raise Exception
-#             assert sorted(actual_headers) == sorted(EXPECTED_LIST), f"헤더 불일치. 예상: {EXPECTED_LIST}, 실제: {actual_headers}"
-#         except TimeoutException:
-#             raise AssertionError ("목록 로딩 시간 초과")
-#         finally:
-#             self.driver.close()
-#             self.driver.switch_to.window(self.original_window)
-#             self.driver.find_element(By.TAG_NAME, "body").click()
-    
-#     def test_admin_org_invoice_page(self):
-#         self.account.click_stale_safe(locator.OPTION_BTN)
-#         self.account.wait_presence(locator.ADMIN_ORG_LINK)
-#         self.account.click_stale_safe(locator.ADMIN_ORG_LINK)
-#         self.account._switch_to_new_window()
-#         try:
-#             self.account.wait_clickable(locator.ADMIN_ORG_INVOICE)
-#             self.account.click_stale_safe(locator.ADMIN_ORG_INVOICE)
-#             invoice_box = self.account.wait_visibility_element(locator.INVOICE_BOX)
-#             assert invoice_box, "테스트 실패: 청구내역이 보이지 않습니다."
-#         except TimeoutException:
-#             raise AssertionError ("목록 로딩 시간 초과")
-#         finally:
-#             self.driver.close()
-#             self.driver.switch_to.window(self.original_window)
-#             self.driver.find_element(By.TAG_NAME, "body").click()
-        
 class TestAccountLogOut:
     @pytest.fixture(autouse=True) 
     def setup(self, driver_browser): 
