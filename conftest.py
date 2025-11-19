@@ -1,15 +1,10 @@
 import pytest
-import time
 import os
 import logging
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from datetime import datetime
 from selenium import webdriver
 from src.pages.login_page import LoginPage
-from src.pages.main_page import MainPage
 from src.pages.chat_plus_page import ChatPlusPage
-from src.utils import locator
 from selenium.webdriver.chrome.options import Options
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
