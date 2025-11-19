@@ -9,7 +9,6 @@ from selenium.common.exceptions import TimeoutException , StaleElementReferenceE
 from src.pages.base_page import BasePage
 
 class AccountPage(BasePage):
-
     def __init__(self, driver):
         super().__init__(driver)
 
@@ -48,6 +47,12 @@ class AccountPage(BasePage):
             print(f"❌언어 초기화 실패")
             raise e
     
+    def _swith_to_new_window(self):
+        original_windows = self.driver.window_handles
+        all_handles = self.driver.window_handles
+        new_tab = [h for h in all_handles if h not in original_windows][0]
+        self.driver.switch_to.window(new_tab)
+
     def clear_and_type(self, element, text):
         element.click()
         for a in range(10):
@@ -96,9 +101,4 @@ class AccountPage(BasePage):
             print(f"테스트 실패: 오류 발생{e}")
             raise e
     
-    def open_profile_menu(self):
-        try:
-            profile_btn = self.wait_presence(locator.PROFILE_BTN)
-            self.driver.execute_script("arguments[0].click();", profile_btn)
-        except Exception as e:
-            raise Exception(f"버튼 클릭 실패 {e}")
+    

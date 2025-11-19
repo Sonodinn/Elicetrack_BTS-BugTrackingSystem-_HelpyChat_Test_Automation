@@ -7,6 +7,12 @@ pipeline {
     }
 
     stages {
+        stage('Clean Workspace') {
+            steps {
+                // 작업 공간의 모든 파일을 삭제합니다.
+                cleanWs() 
+            }
+        }
         stage('Checkout') {
             steps {
                 echo '코드 가져오는 중...'
@@ -39,7 +45,7 @@ pipeline {
                     sh '''
                     . $VENV_DIR/bin/activate
                     xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
-                        pytest tests/test_agent.py --maxfail=3 --disable-warnings -v --junitxml=test_results.xml
+                        pytest tests/test_chat_plus.py --maxfail=3 --disable-warnings -v --junitxml=test_results.xml
                     '''
                 }
             }

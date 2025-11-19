@@ -20,7 +20,6 @@ SCREENSHOTS_DIR = os.path.join(REPORTS_DIR, "screenshots")
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
-
 @pytest.fixture(scope="class")
 def browser():
     chrome_options = Options()
