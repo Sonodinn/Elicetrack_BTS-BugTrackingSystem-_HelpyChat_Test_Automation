@@ -18,7 +18,7 @@ class TestAgent:
     def base_page_instance(self, driver_browser):
         return BasePage(driver_browser)
 
-# TC_109: 에이전트 버튼 탐색
+# TC_090: 에이전트 버튼 탐색
     def test_agent_find(self, base_page_instance): 
         base_page = base_page_instance
         
@@ -40,7 +40,7 @@ class TestAgent:
         except TimeoutException:
             pytest.fail("URL이 '/ai-helpy-chat/agent'를 포함하지 않습니다. 페이지 전환 실패.")
             
-# TC_110: 에이전트 검색
+# TC_091: 에이전트 검색
     def test_agent_search(self, base_page_instance): 
         base_page = base_page_instance
         
@@ -98,7 +98,7 @@ class TestAgent:
 
         time.sleep(1)
 
-# TC_111: 에이전트 생성 기능 테스트
+# TC_092: 에이전트 생성 기능 테스트
     def test_agent_build(self, base_page_instance):
         
         base_page = base_page_instance
@@ -130,7 +130,7 @@ class TestAgent:
 
         print("✅ 에이전트 생성 완료 및 테스트 종료")
 
-# TC_112: 에이전트 미리보기 기능 테스트
+# TC_093: 에이전트 미리보기 기능 테스트
     def test_agent_preview(self, base_page_instance):
         
         base_page = base_page_instance
@@ -167,7 +167,7 @@ class TestAgent:
         except TimeoutException as e:
             pytest.fail("❌ 테스트 실패: 미리보기에 텍스트가 15초 내에 반영되지 않음")
 
-# TC_113: 에이전트 공개설정 기능 테스트
+# TC_094: 에이전트 공개설정 기능 테스트
     def test_agent_publicsetting(self, base_page_instance):
         
         base_page = base_page_instance
@@ -216,7 +216,7 @@ class TestAgent:
 
         print("✅ 에이전트 생성 완료 및 테스트 종료")
 
-# TC_114: 에이전트 오류 메세지 테스트
+# TC_095: 에이전트 오류 메세지 테스트
     def test_agent_message(self, base_page_instance):
 
         base_page = base_page_instance
@@ -278,7 +278,7 @@ class TestAgent:
         except Exception as e:
             raise e
         
-# TC_115: 에이전트 조회 기능 테스트 
+# TC_096: 에이전트 조회 기능 테스트 
     def test_agent_inquiry(self, base_page_instance):
         
         base_page = base_page_instance
@@ -320,7 +320,7 @@ class TestAgent:
         except Exception:
             pytest.fail("❌ 테스트 실패: '채팅 시작하기' 버튼 클릭 중 오류 발생.")
 
-# TC_116: 에이전트 수정 기능 테스트
+# TC_097: 에이전트 수정 기능 테스트
     def test_agent_modify(self, base_page_instance):
 
         base_page = base_page_instance
@@ -355,7 +355,7 @@ class TestAgent:
         except Exception:
             pytest.fail("❌ 테스트 실패: 수정 버튼을 찾거나 클릭할 수 없습니다.")
         
-#TC-117: 이름 수정 및 업데이트/저장
+#TC-098: 이름 수정 및 업데이트/저장
         
         username_field = base_page.wait_presence(locator.DESCRIPTION_LOCATOR)
         username_field.send_keys(system_key+"a")
@@ -374,7 +374,7 @@ class TestAgent:
         except Exception:
             pytest.fail("❌ 테스트 실패: '저장/게시' 버튼을 못찾음")
 
-# TC_118: 에이전트 삭제 기능 테스트
+# TC_099: 에이전트 삭제 기능 테스트
     def test_agent_delete(self, base_page_instance):
         
         base_page = base_page_instance
@@ -427,7 +427,7 @@ class TestAgent:
         base_page.wait_invisibility_element(locator.CANCEL_BUTTON_LOCATOR)
         print("✅ 테스트 성공: 삭제 모달이 사라져 취소가 성공적으로 완료")
                 
-#TC-119: 에이전트 삭제 완료 테스트
+#TC-100: 에이전트 삭제 완료 테스트
         agent_card_element_reopen = base_page.wait_visibility_element(locator.AGENT_CARD_LOCATOR)
         
         actions.move_to_element(agent_card_element_reopen).perform()
@@ -452,7 +452,7 @@ class TestAgent:
         except Exception:
             pytest.fail("❌ 테스트 실패: 삭제 확인 모달의 최종 '삭제' 버튼을 찾지 못함")
 
-# TC_120: 내 에이전트 기능테스트
+# TC_101: 내 에이전트 기능테스트
     def test_agent_myagent(self, base_page_instance): 
         
         base_page = base_page_instance
@@ -476,7 +476,7 @@ class TestAgent:
         except TimeoutException:
              pytest.fail("❌ 테스트 실패: 목록에 표시할 에이전트 카드가 없음")
 
-#TC-121 : 출력된 에이전트 별 제목, 공개범위, 편집 아이콘, 삭제 아이콘 확인  
+#TC-102 : 출력된 에이전트 별 제목, 공개범위, 편집 아이콘, 삭제 아이콘 확인  
         try:
             first_agent_card.find_element(By.CSS_SELECTOR, "p.MuiTypography-body1") 
             first_agent_card.find_element(By.CSS_SELECTOR, "span.MuiTypography-caption") 
@@ -500,7 +500,7 @@ class TestAgent:
             
         print("✅ TC-121 테스트 성공")
 
-#TC-122 : 편집 아이콘 버튼 클릭
+#TC-103 : 편집 아이콘 버튼 클릭
         try:
             pen_icon_element = first_agent_card.find_element(*locator.PEN_BUTTON_LOCATOR)
             WebDriverWait(base_page.driver, 5).until(EC.element_to_be_clickable(pen_icon_element))
@@ -510,7 +510,7 @@ class TestAgent:
         except (NoSuchElementException, TimeoutException):
             pytest.fail("❌ 테스트 실패: 펜 아이콘이 클릭 되지 않음")
 
-# TC_123: 내 에이전트 삭제테스트
+# TC_104: 내 에이전트 삭제테스트
     def test_agent_myagent_delete(self, base_page_instance): 
         
         base_page = base_page_instance
