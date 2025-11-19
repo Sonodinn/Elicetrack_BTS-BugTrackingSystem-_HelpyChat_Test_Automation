@@ -16,3 +16,13 @@
 251119-15:09:27 | ✅ 성공 | test_history_load
 251119-15:09:41 | ✅ 성공 | test_session_load
 251119-15:10:03 | ❌ 실패 | test_chat_scroll
+251119-15:17:24 | ✅ 성공 | test_session_load
+251119-15:17:55 | ❌ 실패 | test_chat_scroll
+251119-15:23:44 | ✅ 성공 | test_history_create
+251119-15:23:45 | ✅ 성공 | test_history_load
+251119-15:25:20 | ❌ 실패 | test_history_create
+251119-15:25:20 | ✅ 성공 | test_history_load
+251119-15:25:34 | ✅ 성공 | test_history_create
+251119-15:25:34 | ✅ 성공 | test_history_load
+251119-15:25:51 | ✅ 성공 | test_session_load
+251119-15:27:02 | ✅ 성공 | test_chat_scroll
