@@ -68,7 +68,7 @@ class TestPlusFileUpload:
 # TC-085 ~ TC-087
 class TestPlusCreateImage:
     def test_chatplus_click_image(self, chat_plus_page, driver_browser):
-        chat_plus_page.chatplus_plus_menu_click("imageIcon")
+        img_create_btn = chat_plus_page.chatplus_plus_menu_click("imageIcon")
         chat_plus_page.chatplus_send_message("아기 호랑이 그려줘")
 
         chat_plus_page.wait_for_answer(min_length=5, timeout=60)
@@ -115,15 +115,20 @@ class TestPlusCreateImage:
         self.deep_dive(chat_plus_page, driver_browser)
 
     def test_chatplus_deep_cancel(self, chat_plus_page, driver_browser):
-        chat_plus_page.click_stale_safe(locator.CANCEL_BUTTON_LOCATOR)
+        deep_cancel = chat_plus_page.wait_visibility_element(locator.CANCEL_BUTTON_LOCATOR)
+        driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", deep_cancel)
+        deep_cancel.click()
         
         chat_plus_page.wait_invisibility_element(locator.CANCEL_BUTTON_LOCATOR)
         assert not driver_browser.find_elements(By.XPATH, "//button[text()='취소']"), "❌ 취소 버튼 클릭 실패"
     
     def test_chatplus_deep_start(self, chat_plus_page, driver_browser):
+        chat_plus_page.wait_clickable(locator.CHAT_COPY_LOCATOR)
         self.deep_dive(chat_plus_page, driver_browser)
 
-        chat_plus_page.click_stale_safe(locator.CHAT_DEEP_START_BTN)
+        deep_start_btn = chat_plus_page.wait_visibility_element(locator.CHAT_DEEP_START_BTN)
+        driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", deep_start_btn)
+        deep_start_btn.click()
 
         chat_plus_page.wait_invisibility_element(locator.CHAT_DEEP_START_BTN)
         assert not driver_browser.find_elements(By.CLASS_NAME, "bg-primary"), "❌ 시작 버튼 클릭 실패"
@@ -137,7 +142,7 @@ class TestPlusCreateImage:
         google_search_btn = chat_plus_page.wait_clickable((By.XPATH, "//span[text()='구글 검색']"))
         google_search_btn.click()
 
-        chat_plus_page.chatplus_send_message("하코다테 5박 6일 여행 일정 만들어줘 한글로")
+        chat_plus_page.chatplus_send_message("하코다테 1박 2일 여행 일정 간단하게 만들어줘 한글로")
 
         user_msg = chat_plus_page.wait_presence(locator.CHAT_USER_MSG)
         assert user_msg.is_displayed(), "❌ 메시지 전송 실패"
@@ -176,15 +181,20 @@ class TestPlusCreateImage:
         self.ppt(chat_plus_page, driver_browser)
 
     def test_chatplus_ppt_cancel(self, chat_plus_page, driver_browser):
-        chat_plus_page.click_stale_safe(locator.CANCEL_BUTTON_LOCATOR)
+        ppt_cancel = chat_plus_page.wait_visibility_element((locator.CANCEL_BUTTON_LOCATOR))
+        driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", ppt_cancel)
+        ppt_cancel.click()
         
         chat_plus_page.wait_invisibility_element((locator.CANCEL_BUTTON_LOCATOR))
         assert not driver_browser.find_elements(By.XPATH, "//button[text()='취소']"), "❌ 취소 버튼 클릭 실패"
     
     def test_chatplus_ppt_start(self, chat_plus_page, driver_browser):
+        chat_plus_page.wait_clickable(locator.CHAT_COPY_LOCATOR)
         self.ppt(chat_plus_page, driver_browser)
 
-        chat_plus_page.click_stale_safe((By.XPATH, "//button[contains(.,'생성')]"))
+        ppt_start_btn = chat_plus_page.wait_visibility_element((By.XPATH, "//button[contains(text(),'생성')]"))
+        driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", ppt_start_btn)
+        ppt_start_btn.click()
 
         chat_plus_page.wait_invisibility_element((By.XPATH, "//button[contains(text(),'생성')]"))
         assert not driver_browser.find_elements(By.XPATH, "//button[contains(text(),'생성')]"), "❌ 생성 버튼 클릭 실패"
