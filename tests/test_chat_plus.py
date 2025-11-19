@@ -70,7 +70,7 @@ class TestPlusFileUpload:
 class TestPlusMenu:
     def test_chatplus_click_image(self, chat_plus_page, driver_browser):
         chat_plus_page.chatplus_plus_menu_click("imageIcon")
-        chat_plus_page.chatplus_send_message("아기 호랑이 그려줘")
+        chat_plus_page.chatplus_send_message("아기 호랑이 그려줘 부가적인 설명 필요 없이 이미지만 보내줘")
 
         # 이미지가 DOM에 추가될 때까지 기다림
         images = chat_plus_page.wait_all_presence((By.CSS_SELECTOR, "[class*='max-w-[300px]']"))
