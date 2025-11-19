@@ -40,11 +40,19 @@ class BasePage:
     def wait_attrb_include(self, by_locator, attribute: str, timeout=None):
         wait = self._get_wait_object(timeout)
         return wait.until(EC.element_attribute_to_include(by_locator, attribute))
-
+    
+    def wait_text_in_attribute(self, by_locator, attribute1: str, attribute2: str, timeout=None):
+        wait = self._get_wait_object(timeout)
+        return wait.until(EC.text_to_be_present_in_element_attribute(by_locator, attribute1, attribute2))
+    
     def wait_frame_and_switch(self, by_frame, timeout=None):
         wait = self._get_wait_object(timeout)
         return wait.until(EC.frame_to_be_available_and_switch_to_it(by_frame))
 
+    def wait_text_in_element_value(self, by_locator, value_: str, timeout=None):
+        wait = self._get_wait_object(timeout)
+        return wait.until(EC.text_to_be_present_in_element_value(by_locator, value_))
+    
     def wait_new_window_opened(self, originale_handles, timeout=None):
         wait = self._get_wait_object(timeout)
         return wait.until(EC.new_window_is_opened(originale_handles))
