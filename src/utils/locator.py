@@ -134,3 +134,4 @@ EDIT_CONFIRM_BTN = (By.CSS_SELECTOR, "button.confirm-edit")
 
 CHAT_IMAGE_X_BTN = (By.CSS_SELECTOR, "[aria-label*='Close']")
 CHAT_DEEP_START_BTN = (By.CLASS_NAME, "bg-primary")
+CHAT_USER_MSG = (By.CSS_SELECTOR, "[data-step-type='user_message']")

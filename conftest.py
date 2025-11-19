@@ -24,20 +24,20 @@ logger.setLevel(logging.INFO)
 @pytest.fixture(scope="class")
 def browser():
     chrome_options = Options()
-    # is_ci_mode = os.environ.get("CI_MODE") == "true"
+    is_ci_mode = os.environ.get("CI_MODE") == "true"
     
-    # if is_ci_mode:
-    # #     print("CI환경에서 테스트 실행")
-    # chrome_options.add_argument("--headless=new") 
-    # chrome_options.add_argument("--no-sandbox")
-    # chrome_options.add_argument("--disable-dev-shm-usage")
-    # chrome_options.add_argument("--window-size=1920,1080")
-    # chrome_options.add_argument("--disable-gpu")
-    # chrome_options.page_load_strategy = 'eager'
-    # else:
-    #     # 로컬 전체화면
-    #     chrome_options.add_argument("--start-maximized")
-    #     chrome_options.add_argument("--start-fullscreen")
+    if is_ci_mode:
+        print("CI환경에서 테스트 실행")
+        chrome_options.add_argument("--headless=new") 
+        chrome_options.add_argument("--no-sandbox")
+        chrome_options.add_argument("--disable-dev-shm-usage")
+        chrome_options.add_argument("--window-size=1920,1080")
+        chrome_options.add_argument("--disable-gpu")
+        chrome_options.page_load_strategy = 'eager'
+    else:
+        # 로컬 전체화면
+        chrome_options.add_argument("--start-maximized")
+        chrome_options.add_argument("--start-fullscreen")
     
     driver = webdriver.Chrome(options=chrome_options)
 
@@ -50,14 +50,9 @@ def browser():
 @pytest.fixture(scope="class")
 def driver_browser(browser, request):
     if getattr(request.cls, 'skip_test', False):
+        browser.get("https://qaproject.elice.io/ai-helpy-chat")
         print("'skip_test' 플래그 확인: 자동 로그인 픽스쳐를 건너뜁니다.")
-        try:
-            WebDriverWait(browser, 20).until(
-                EC.presence_of_element_located(locator.LOGIN_EMAIL_FORM) 
-            )
-            print("DEBUG: 로그인 페이지 핵심 요소(이메일 폼) 로딩 완료 확인.")
-        except Exception as e:
-            print(f"경고: 로그인 페이지 로딩 대기 중 Timeout 발생: {e}")
+        # 로그인을 건너뛰고 브라우저 드라이버만 반환
         yield browser
         return # 픽스쳐 종료
     
