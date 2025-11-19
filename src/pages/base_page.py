@@ -1,9 +1,9 @@
 import platform
-from selenium import webdriver
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import TimeoutException, StaleElementReferenceException
+from selenium.common.exceptions import StaleElementReferenceException
+from typing import Tuple, List, Any
 
 class BasePage:
 
@@ -45,6 +45,7 @@ class BasePage:
         wait = self._get_wait_object(timeout)
         return wait.until(EC.text_to_be_present_in_element_attribute(by_locator, attribute1, attribute2))
     
+
     def wait_frame_and_switch(self, by_frame, timeout=None):
         wait = self._get_wait_object(timeout)
         return wait.until(EC.frame_to_be_available_and_switch_to_it(by_frame))
@@ -72,6 +73,10 @@ class BasePage:
     def wait_invisibility_element(self, by_locator, timeout=None):
         wait = self._get_wait_object(timeout)
         return wait.until(EC.invisibility_of_element_located(by_locator))
+    
+    def wait_text_in_element_value(self, by_locator, value_: str, timeout=None):
+        wait = self._get_wait_object(timeout)
+        return wait.until(EC.text_to_be_present_in_element_value(by_locator, value_))
     
     def find_element(self, by_locator):
         return self.driver.find_element(*by_locator)
@@ -102,7 +107,7 @@ class BasePage:
         for i in range(attempts):
             try:
                 self.wait_dom_stable()
-                element = self.wait_clickable(by_locator)
+                element = self.wait_visibility_element(by_locator)
                 try:
                     element.click()
                 except:
@@ -112,23 +117,33 @@ class BasePage:
                 if i == attempts - 1:
                     raise
                 continue
-
     
-    def get_stale_safe_texts(driver, wait, locator, attempts=3, timeout=5):
+    def get_stale_safe_texts(driver: Any, locator: Tuple, attempts: int=3, timeout: int=5) -> List[str]:
         for i in range(attempts):
             try:
+                def find_elements_safe(d, loc):
+                    elements = d.find_elements(loc)
+                    return elements if elements else False
+
                 header_elements = WebDriverWait(driver, timeout).until(
-                    EC.presence_of_all_elements_located(locator)
+                    lambda d: find_elements_safe(d, locator)
                 )
+
                 actual_headers = [e.text.strip() for e in header_elements if e.text.strip()]
                 return actual_headers
+            
             except StaleElementReferenceException:
                 if i < attempts - 1:
-                    print(f"⚠️ 텍스트 추출 중 Stale Element 발생! {i + 1}/{attempts} 재시도.")
+                    print(f"텍스트 추출 중 Stale Element 발생 {i + 1}/{attempts} 재시도.")
                     try:
                         WebDriverWait(driver, 0.1).until(lambda d: False)
                     except:
                         pass
                 else:
                     raise
+            except Exception as e:
+                if i == attempts - 1:
+                    raise e
+                continue
+
         return []
