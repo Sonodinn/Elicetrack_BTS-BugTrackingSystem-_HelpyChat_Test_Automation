@@ -156,6 +156,14 @@ class HistoryPage(BasePage):
             lambda d: d.find_elements(By.CSS_SELECTOR, "[data-testid='virtuoso-item-list'] a")
         )
 
+    def wait_response_done(self, timeout=20):
+        wait = WebDriverWait(self.driver, timeout, poll_frequency=0.2)
+
+        # 응답이 끝나면 나타나는 '답변 복사' 아이콘을 기다린다.
+        wait.until(
+            EC.presence_of_element_located(locator.CHAT_COPY_LOCATOR)
+        )
+        
 
 class MenuPage(BasePage):
     def __init__(self, driver):
