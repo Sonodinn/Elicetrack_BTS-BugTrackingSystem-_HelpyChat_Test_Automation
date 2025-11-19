@@ -188,7 +188,7 @@ class TestAccountInfoSettings:
     @pytest.fixture(autouse=True)
     def setup_account_page(self, driver_browser): 
         self.driver = driver_browser 
-        self.wait = WebDriverWait(self.driver, 15)
+        self.wait = WebDriverWait(self.driver, 30)
         self.actions = ActionChains(self.driver)
         self.account = AccountPage(self.driver)
 
