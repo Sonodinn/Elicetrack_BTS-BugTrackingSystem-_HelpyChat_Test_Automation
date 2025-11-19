@@ -1,15 +1,8 @@
 # tests/test_chat.py
 import pytest
 import time
-from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import StaleElementReferenceException, TimeoutException, NoSuchElementException
-from selenium.webdriver.common.keys import Keys
-from src.pages.login_page import LoginPage
-from src.pages.main_page import MainPage
-from src.pages.chat_plus_page import ChatPlusPage
+from selenium.common.exceptions import TimeoutException, NoSuchElementException
 from src.pages.chat_page import ChatPage
 from src.utils import locator
 

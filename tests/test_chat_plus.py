@@ -6,13 +6,10 @@ from selenium.webdriver.support.ui import WebDriverWait
 from src.utils import locator
 # 테스트페이지: https://qaproject.elice.io/ai-helpy-chat
 
-# 병렬 실행 가능 pytest -v -n tests/~ ?
 @pytest.mark.parametrize("menu_text", ["이미지 생성", "심층 조사", "구글 검색", "퀴즈 생성", "PPT 생성"])
 class TestPlusMenuCancel:
     def test_chatplus_menu_cancel(self, chat_plus_page, driver_browser, menu_text):
         chat_plus_page.chatplus_plus_btn_click()
-
-        # menu_names = ["이미지 생성", "심층 조사", "구글 검색", "퀴즈 생성", "PPT 생성"]
 
         menu_item = chat_plus_page.wait_clickable((By.XPATH, f'//span[contains(text(),"{menu_text}")]'))
         driver_browser.execute_script("arguments[0].click();", menu_item)
@@ -26,10 +23,6 @@ class TestPlusMenuCancel:
         chat_plus_page.wait_invisibility_element((By.CLASS_NAME, "css-1b181kx"))
         canceled = driver_browser.find_elements(By.CLASS_NAME, "css-1b181kx")
         assert len(canceled) == 0, f"❌ 메뉴 '{menu_text}' 취소 실패 (아직 화면에 남아 있음)"
-
-        # 마지막 메뉴 아니면 버튼 클릭
-        # if idx < len(menu_names) - 1:
-        #     chat_page.chatplus_plus_btn_click()
 
 # TC-081 ~ TC-084
 @pytest.mark.parametrize("file_name, should_error", [("test_zip.zip", True), ("test_upload_file.txt", False)])
@@ -122,10 +115,7 @@ class TestPlusCreateImage:
         self.deep_dive(chat_plus_page, driver_browser)
 
     def test_chatplus_deep_cancel(self, chat_plus_page, driver_browser):
-        # deep_cancel = chat_plus_page.wait_visibility_element(locator.CANCEL_BUTTON_LOCATOR)
         chat_plus_page.click_stale_safe(locator.CANCEL_BUTTON_LOCATOR)
-        # driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", deep_cancel)
-        # locator.CANCEL_BUTTON_LOCATOR.click()
         
         chat_plus_page.wait_invisibility_element(locator.CANCEL_BUTTON_LOCATOR)
         assert not driver_browser.find_elements(By.XPATH, "//button[text()='취소']"), "❌ 취소 버튼 클릭 실패"
@@ -133,10 +123,7 @@ class TestPlusCreateImage:
     def test_chatplus_deep_start(self, chat_plus_page, driver_browser):
         self.deep_dive(chat_plus_page, driver_browser)
 
-        # deep_start_btn = chat_plus_page.wait_visibility_element(locator.CHAT_DEEP_START_BTN)
         chat_plus_page.click_stale_safe(locator.CHAT_DEEP_START_BTN)
-        # driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", deep_start_btn)
-        # deep_start_btn.click()
 
         chat_plus_page.wait_invisibility_element(locator.CHAT_DEEP_START_BTN)
         assert not driver_browser.find_elements(By.CLASS_NAME, "bg-primary"), "❌ 시작 버튼 클릭 실패"
@@ -189,9 +176,6 @@ class TestPlusCreateImage:
         self.ppt(chat_plus_page, driver_browser)
 
     def test_chatplus_ppt_cancel(self, chat_plus_page, driver_browser):
-        # ppt_cancel = chat_plus_page.wait_visibility_element((locator.CANCEL_BUTTON_LOCATOR))
-        # driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", ppt_cancel)
-        # ppt_cancel.click()
         chat_plus_page.click_stale_safe(locator.CANCEL_BUTTON_LOCATOR)
         
         chat_plus_page.wait_invisibility_element((locator.CANCEL_BUTTON_LOCATOR))
@@ -200,9 +184,6 @@ class TestPlusCreateImage:
     def test_chatplus_ppt_start(self, chat_plus_page, driver_browser):
         self.ppt(chat_plus_page, driver_browser)
 
-        # ppt_start_btn = chat_plus_page.wait_visibility_element((By.XPATH, "//button[contains(text(),'생성')]"))
-        # driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", ppt_start_btn)
-        # ppt_start_btn.click()
         chat_plus_page.click_stale_safe((By.XPATH, "//button[contains(.,'생성')]"))
 
         chat_plus_page.wait_invisibility_element((By.XPATH, "//button[contains(text(),'생성')]"))

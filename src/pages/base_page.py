@@ -109,8 +109,6 @@ class BasePage:
             try:
                 self.wait_dom_stable()
 
-                # clickable → svg 잘못 잡는 문제 해결: element_to_be_clickable은 tag 제한 없음
-                # 따라서 svg 잡히면 부모 button으로 올림
                 element = self.wait_clickable(by_locator)
                 
                 # SVG라면 부모 button 찾기
@@ -145,7 +143,6 @@ class BasePage:
                     raise
                 time.sleep(0.3)
                 continue
-
     
     def get_stale_safe_texts(driver: Any, locator: Tuple, attempts: int=3, timeout: int=5) -> List[str]:
         for i in range(attempts):

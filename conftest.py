@@ -41,8 +41,8 @@ def browser():
     
     driver = webdriver.Chrome(options=chrome_options)
 
-    if is_ci_mode:
-        driver.set_window_size(1920, 1080)
+    # if is_ci_mode:
+    driver.set_window_size(1920, 1080)
 
     yield driver
     driver.quit()
