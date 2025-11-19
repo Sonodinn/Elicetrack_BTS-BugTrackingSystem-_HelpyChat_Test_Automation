@@ -1,9 +1,11 @@
 import os
-from dotenv import load_dotenv
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from src.pages.main_page import MainPage
+from dotenv import load_dotenv
+
+
 
 class LoginPage:
     def __init__(self, driver, url='https://qaproject.elice.io/ai-helpy-chat'):
@@ -18,8 +20,7 @@ class LoginPage:
         self.admin_pw = os.environ.get("admin_pw")
         self.admin_email2 = os.environ.get("admin_email2")
         self.admin_pw2 = os.environ.get("admin_pw2")
-
-    
+        print(f"DEBUG: admin_email (Docker 주입값) 로드 결과: {self.admin_email}")
     def navigate_to_login(self):
         self.driver.get(self.url)
 

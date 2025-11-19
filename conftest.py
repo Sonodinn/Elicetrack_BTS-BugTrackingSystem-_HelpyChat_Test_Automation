@@ -20,14 +20,13 @@ SCREENSHOTS_DIR = os.path.join(REPORTS_DIR, "screenshots")
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.INFO)
 
-
 @pytest.fixture(scope="class")
 def browser():
     chrome_options = Options()
     is_ci_mode = os.environ.get("CI_MODE") == "true"
     
     if is_ci_mode:
-    #     print("CI환경에서 테스트 실행")
+        print("CI환경에서 테스트 실행")
         chrome_options.add_argument("--headless=new") 
         chrome_options.add_argument("--no-sandbox")
         chrome_options.add_argument("--disable-dev-shm-usage")
@@ -42,8 +41,8 @@ def browser():
     
     driver = webdriver.Chrome(options=chrome_options)
 
-    if is_ci_mode:
-        driver.set_window_size(1920, 1080)
+    # if is_ci_mode:
+    # driver.set_window_size(1920, 1080)
 
     yield driver
     driver.quit()
@@ -51,14 +50,9 @@ def browser():
 @pytest.fixture(scope="class")
 def driver_browser(browser, request):
     if getattr(request.cls, 'skip_test', False):
+        browser.get("https://qaproject.elice.io/ai-helpy-chat")
         print("'skip_test' 플래그 확인: 자동 로그인 픽스쳐를 건너뜁니다.")
-        try:
-            WebDriverWait(browser, 20).until(
-                EC.presence_of_element_located(locator.LOGIN_EMAIL_FORM) 
-            )
-            print("DEBUG: 로그인 페이지 핵심 요소(이메일 폼) 로딩 완료 확인.")
-        except Exception as e:
-            print(f"경고: 로그인 페이지 로딩 대기 중 Timeout 발생: {e}")
+        # 로그인을 건너뛰고 브라우저 드라이버만 반환
         yield browser
         return # 픽스쳐 종료
     
@@ -89,23 +83,23 @@ def pytest_runtest_makereport(item, call):
         log_src = os.path.join(LOGS_DIR, log_name)
         log_line = f"{test_time} | {test_status} | {test_name}\n"
         
-        if report.failed:
-            driver = None
-            try:
-                driver = item.funcargs.get('browser') or item.funcargs.get('driver_browser')
-            except Exception:
-                pass
+        # if report.failed:
+        #     driver = None
+        #     try:
+        #         driver = item.funcargs.get('browser') or item.funcargs.get('driver_browser')
+        #     except Exception:
+        #         pass
             
-            if driver:
-                screenshot_name = f"{test_name}_{test_time}.png"
-                screenshot_src = os.path.join(SCREENSHOTS_DIR, screenshot_name)
+        #     if driver:
+        #         screenshot_name = f"{test_name}_{test_time}.png"
+        #         screenshot_src = os.path.join(SCREENSHOTS_DIR, screenshot_name)
                 
-                try:
-                    driver.save_screenshot(screenshot_src)
-                    print(f"\n❌테스트 실패, 스크린샷 저장 : {screenshot_src}")
+        #         try:
+        #             driver.save_screenshot(screenshot_src)
+        #             print(f"\n❌테스트 실패, 스크린샷 저장 : {screenshot_src}")
                 
-                except Exception as e:
-                    print(f"\n오류로 인한 스크린샷 저장 실패:{e}")
+        #         except Exception as e:
+        #             print(f"\n오류로 인한 스크린샷 저장 실패:{e}")
         
         try:
             with open(log_src, "a", encoding="utf-8") as f:
