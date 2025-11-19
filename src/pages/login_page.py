@@ -10,7 +10,7 @@ logger = logging.getLogger('LoginPage')
 logger.setLevel(logging.INFO)
 
 CURRENT_FILE_DIR = os.path.dirname(os.path.abspath(__file__))
-PROJECT_ROOT = os.path.abspath(os.path.join(CURRENT_FILE_DIR, '..', '..', '..'))
+PROJECT_ROOT = os.path.abspath(os.path.join(CURRENT_FILE_DIR, '..', '..'))
 ENV_PATH = os.path.join(PROJECT_ROOT, '.env')
 class LoginPage:
     def __init__(self, driver, url='https://qaproject.elice.io/ai-helpy-chat'):
