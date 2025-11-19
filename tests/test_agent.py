@@ -123,7 +123,6 @@ class TestAgent:
             system_prompt="가사를 입력하면 제목-가수이름을 출력, 정확하지 않은 가사여도 90% 비슷한 노래 가사를 찾아서 출력함",
             start_conversation="가사를 입력하세요"
         )
-        
         try:
             agent_page.save_and_publish_agent()
         except AssertionError as e:
