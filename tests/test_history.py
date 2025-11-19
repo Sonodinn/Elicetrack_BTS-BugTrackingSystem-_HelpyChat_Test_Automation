@@ -20,7 +20,6 @@ class TestHistoryNew:
         page.send_message(msg)
 
         page.wait_message_rendered(msg)
-        driver_browser.refresh()
         page.wait_history_contains(msg)
 
         titles = page.get_titles()
@@ -88,7 +87,6 @@ class TestHistoryList:
         page.send_message(msg)
 
         page.wait_message_rendered(msg)
-        driver_browser.refresh()
         page.wait_history_contains(msg)
 
         titles = page.get_titles()
@@ -121,8 +119,6 @@ class TestHistoryMenu:
         menu.rename(new_title)
         menu.wait_history_stable()
 
-        driver_browser.refresh()
-        
         WebDriverWait(driver_browser, 5).until(
             lambda d: any(
                 new_title in i.text.strip()
