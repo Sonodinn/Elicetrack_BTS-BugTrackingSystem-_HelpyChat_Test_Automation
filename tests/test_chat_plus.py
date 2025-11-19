@@ -144,6 +144,8 @@ class TestPlusCreateImage:
         user_msg = chat_plus_page.wait_presence(locator.CHAT_USER_MSG)
         assert user_msg.is_displayed(), "❌ 메시지 전송 실패"
 
+        chat_plus_page.wait_visibility_element((locator.CHAT_COPY_LOCATOR))
+
         answer = chat_plus_page.wait_for_answer(min_length=10, timeout=30)
         assert len(answer) > 0, "❌ 구글 검색 응답 실패"
         # assert any(keyword in answer for keyword in ["하코다테", "여행", "추천"]), f"❌ 구글 검색 답변 잘못됨 : {answer[:100]}..."
