@@ -20,7 +20,6 @@ class LoginPage:
         self.admin_pw = os.environ.get("admin_pw")
         self.admin_email2 = os.environ.get("admin_email2")
         self.admin_pw2 = os.environ.get("admin_pw2")
-        print(f"DEBUG: admin_email (Docker 주입값) 로드 결과: {self.admin_email}")
     def navigate_to_login(self):
         self.driver.get(self.url)
 
