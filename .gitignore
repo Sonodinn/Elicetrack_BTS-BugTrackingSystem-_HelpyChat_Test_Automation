@@ -1,6 +1,6 @@
-__pycache__/
-*.pyc
-.pytest_cache/
-conftest_temp2.py
+**/__pycache__
+**/*.pyc
+**/.pytest_cache/
+**/conftest_temp2.py
 .env
-*temp
+**/*temp
