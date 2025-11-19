@@ -22,13 +22,6 @@ class ChatPlusPage(BasePage):
     def chatplus_plus_menu_click(self, icon_testid: str):
         self.chatplus_plus_btn_click()
         self.wait_clickable((By.CSS_SELECTOR, f"[data-testid='{icon_testid}']")).click()
-        # by = (By.CSS_SELECTOR, f"[data-testid='{icon_testid}']")
-        # menu_element = self.wait_visibility_element(by)
-
-        # self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", menu_element)
-        
-        # # JS로 클릭 (SVG는 click()이 실패하는 경우 多)
-        # self.driver.execute_script("arguments[0].click();", menu_element)
 
     # 전송 버튼 클릭
     def chatplus_submit_btn_click(self):
@@ -44,10 +37,10 @@ class ChatPlusPage(BasePage):
     def chatplus_x_btn_click(self):
         plusHoverBtn = self.wait_presence((By.CLASS_NAME, "css-1b181kx"))
         ActionChains(self.driver).move_to_element(plusHoverBtn).perform()
-        self.wait_clickable((locator.HIDDEN_X_BTN)).click()
+        self.wait_clickable(locator.HIDDEN_X_BTN).click()
 
     # 답변 수신 대기
-    def wait_for_answer(self, min_length=10, timeout=30):
+    def wait_for_answer(self, min_length=20, timeout=60):
         end_time = time.time() + timeout
         while time.time() < end_time:
             # DOM에서 항상 최신 요소 찾기
