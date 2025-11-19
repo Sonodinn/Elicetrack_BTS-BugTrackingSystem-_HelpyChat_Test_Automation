@@ -117,9 +117,12 @@ class TestAccountFunctions:
         check_profile = self.account.wait_presence(locator.PROFILE_BTN)
         assert check_profile, "❌테스트 실패"
         print("✅테스트 성공!")
+        self.driver.switch_to.default_content()
+        self.driver.find_element(By.TAG_NAME, "body").click()
     
     # TC-003
     def test_profile_dropdown_check(self):
+        self.account.wait_clickable(locator.PROFILE_BTN)
         self.account.click_stale_safe(locator.PROFILE_BTN)
         element_locators = [
             locator.ACCOUNT_MGMT,
@@ -132,18 +135,20 @@ class TestAccountFunctions:
                 print(f"DEBUG: 찾는 요소 로케이터: {elements}")
                 element_objects = self.account.wait_presence(elements)
                 assert element_objects is not None, f"요소가 없습니다.{element_objects}"
-                self.driver.switch_to.default_content()
-                self.driver.find_element(By.TAG_NAME, "body").click()
+                
         except Exception as e:
             print(f"오류 발생{e}")
             raise e
+        finally:
+            self.driver.switch_to.default_content()
+            self.driver.find_element(By.TAG_NAME, "body").click()
 
-    
     # TC-010
     def test_cs_tab_check(self):
         try:
             self.account.click_stale_safe(locator.PROFILE_BTN)
             cs_button = self.account.wait_clickable(locator.CS_BTN)
+            
             try:
                 self.account.click_stale_safe(cs_button)
                 self.account.wait_frame_and_switch(locator.CS_CONTAINER)
@@ -152,21 +157,30 @@ class TestAccountFunctions:
                 m = self.account.wait_visibility_element(locator.CS_MESSAGE_FORM)
                 assert m, "테스트 실패: 메시지창 보이지 않음"
                 self.driver.switch_to.default_content()
-                host_container = self.driver.find_element(locator.CS_CONTAINER)
-                shadow_host = host_container.find_element(By.TAG_NAME, 'div')
+                shadow_host_css = '#ch-plugin-entry > div:first-child' 
+                shadow_host = self.account.wait_presence((By.CSS_SELECTOR, shadow_host_css))
                 shadow_root = self.driver.execute_script('return arguments[0].shadowRoot', shadow_host)
-                x_btn_selector = 'div[data-ch-testid="launcher"] > button'
-                x_btn = WebDriverWait(shadow_root, 10).until(
-                    EC.presence_of_element_located((By.CSS_SELECTOR, x_btn_selector)))
+                if shadow_root is None:
+                    raise Exception(f"Shadow Host '{shadow_host_css}'에 Shadow Root가 연결되어 있지 않습니다.")
+                x_btn_selector = 'div[data-ch-testid="launcher"] button' 
+                x_btn = shadow_root.find_element(By.CSS_SELECTOR, x_btn_selector)
                 x_btn.click()
-            except:
-                self.driver.switch_to.default_content()
-                self.driver.find_element(By.TAG_NAME, "body").click()
+
+            except Exception as e:
+                print(f"내부 로직 실패: {e}")
+                raise 
+
+            finally: 
+                try:
+                    self.driver.switch_to.default_content()
+                    self.driver.find_element(By.TAG_NAME, "body").click()
+                except:
+                    pass 
 
         except Exception as e:
             print("테스트 실패!")
-            raise e
-
+            raise
+    
     # TC-005
     def test_languages_dropdown_check(self):
         self.account.click_stale_safe(locator.PROFILE_BTN)
