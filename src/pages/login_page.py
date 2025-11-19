@@ -1,9 +1,9 @@
 import os
-from dotenv import load_dotenv
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from src.pages.main_page import MainPage
+from dotenv import load_dotenv
 
 class LoginPage:
     def __init__(self, driver, url='https://qaproject.elice.io/ai-helpy-chat'):
