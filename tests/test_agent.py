@@ -44,7 +44,7 @@ class TestAgent:
     def test_agent_search(self, base_page_instance): 
         base_page = base_page_instance
         
-        system_key = Keys.COMMAND if platform.system() == 'Darwin' else Keys.CONTROL
+        select_key = base_page.select_all_key()
         
         SEARCH_TERM_NO_RESULT = "나나"
         EXPECTED_NO_RESULT_TEXT = "검색 결과가 없습니다." 
@@ -67,11 +67,11 @@ class TestAgent:
             pytest.fail("❌ 테스트 실패: 검색 결과 없음 요소를 찾지 못함") 
 
         search_box = base_page.wait_clickable(locator.SEARCH_INPUT_SELECTOR)
-        search_box.send_keys(system_key + "a")
+        search_box.send_keys(select_key + "a")
         search_box.send_keys(Keys.DELETE)
         base_page.wait_text_in_element_value(locator.SEARCH_INPUT_SELECTOR, "")
         print("🗑️ 입력 내용 삭제 완료")
-        
+
         SEARCH_TERM_SUCCESS = "엘리스" 
         search_box.send_keys(SEARCH_TERM_SUCCESS)
         base_page.wait_text_in_element_value(locator.SEARCH_INPUT_SELECTOR, SEARCH_TERM_SUCCESS)
@@ -91,7 +91,7 @@ class TestAgent:
             pytest.fail(f"❌ 테스트 실패: '{SEARCH_TERM_SUCCESS}' 텍스트가 포함된 제목 요소가 15초 내에 표시되지 않음")
 
         search_box = base_page.wait_clickable(locator.SEARCH_INPUT_SELECTOR)
-        search_box.send_keys(system_key + "a")
+        search_box.send_keys(select_key + "a")
         search_box.send_keys(Keys.DELETE)
         base_page.wait_text_in_element_value(locator.SEARCH_INPUT_SELECTOR, "")
         print("🗑️ 입력 내용 삭제 완료")
