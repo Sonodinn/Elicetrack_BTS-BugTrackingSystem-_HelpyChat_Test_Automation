@@ -4,11 +4,6 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, StaleElementReferenceException
-from selenium.common.exceptions import (
-    StaleElementReferenceException,
-    ElementClickInterceptedException,
-    ElementNotInteractableException
-)
 import time
 from typing import Tuple, List, Any
 
@@ -102,50 +97,20 @@ class BasePage:
 
         return True
     
-    def click_stale_safe(self, by_locator, attempts=8, timeout=6):
-        end = time.time() + timeout
-
-        for attempt in range(attempts):
+    def click_stale_safe(self, by_locator, attempts=3):
+        for i in range(attempts):
             try:
                 self.wait_dom_stable()
-
-                # clickable → svg 잘못 잡는 문제 해결: element_to_be_clickable은 tag 제한 없음
-                # 따라서 svg 잡히면 부모 button으로 올림
                 element = self.wait_clickable(by_locator)
-                
-                # SVG라면 부모 button 찾기
-                if element.tag_name.lower() == "svg":
-                    element = element.find_element(By.XPATH, "./ancestor::button[1]")
-
-                # 스크롤 중앙
-                self.driver.execute_script(
-                    "arguments[0].scrollIntoView({block: 'center'});", element
-                )
-
                 try:
                     element.click()
-                    return True
-
-                except ElementClickInterceptedException:
-                    # overlay 가능성 → overlay 사라질 때까지 대기
-                    if time.time() > end:
-                        raise
-                    
-                    time.sleep(0.4)
-                    # 재시도
-                    continue
-
-                except ElementNotInteractableException:
-                    # JS click fallback
+                except:
                     self.driver.execute_script("arguments[0].click();", element)
-                    return True
-
+                return True 
             except StaleElementReferenceException:
-                if attempt == attempts - 1:
+                if i == attempts - 1:
                     raise
-                time.sleep(0.3)
                 continue
-
     
     def get_stale_safe_texts(driver: Any, locator: Tuple, attempts: int=3, timeout: int=5) -> List[str]:
         for i in range(attempts):
@@ -176,5 +141,4 @@ class BasePage:
                 continue
 
         return []
-        
     

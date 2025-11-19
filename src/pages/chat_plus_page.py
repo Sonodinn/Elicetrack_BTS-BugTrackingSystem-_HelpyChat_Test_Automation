@@ -12,24 +12,31 @@ class ChatPlusPage(BasePage):
         self.wait = WebDriverWait(driver_browser, 20)
 
     def new_chat_btn_click(self):
-        self.wait_clickable((locator.NEWCHAT_BTN)).click()
+        self.wait_clickable(locator.NEWCHAT_BTN).click()
 
     # plus 버튼 클릭
     def chatplus_plus_btn_click(self):
-        self.wait_clickable((locator.PLUS_BTN)).click()
+        self.wait_clickable(locator.PLUS_BTN).click()
 
     # plus 버튼 > 하위 메뉴 클릭
     def chatplus_plus_menu_click(self, icon_testid: str):
         self.chatplus_plus_btn_click()
         self.wait_clickable((By.CSS_SELECTOR, f"[data-testid='{icon_testid}']")).click()
+        # by = (By.CSS_SELECTOR, f"[data-testid='{icon_testid}']")
+        # menu_element = self.wait_visibility_element(by)
+
+        # self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", menu_element)
+        
+        # # JS로 클릭 (SVG는 click()이 실패하는 경우 多)
+        # self.driver.execute_script("arguments[0].click();", menu_element)
 
     # 전송 버튼 클릭
     def chatplus_submit_btn_click(self):
-        self.wait_clickable((locator.CHAT_SEND_BTN)).click()
+        self.wait_clickable(locator.CHAT_SEND_BTN).click()
 
     # 메시지 입력 > 전송 버튼 클릭
     def chatplus_send_message(self, text):
-        textarea = self.wait_clickable((locator.CHAT_TEXTAREA))
+        textarea = self.wait_clickable(locator.CHAT_TEXTAREA)
         textarea.send_keys(text)
         self.chatplus_submit_btn_click()
 

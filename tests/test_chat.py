@@ -1,15 +1,8 @@
 # tests/test_chat.py
 import pytest
 import time
-from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import StaleElementReferenceException, TimeoutException, NoSuchElementException
-from selenium.webdriver.common.keys import Keys
-from src.pages.login_page import LoginPage
-from src.pages.main_page import MainPage
-from src.pages.chat_plus_page import ChatPlusPage
+from selenium.common.exceptions import TimeoutException, NoSuchElementException
 from src.pages.chat_page import ChatPage
 from src.utils import locator
 
@@ -196,12 +189,12 @@ class TestChat:
         except Exception:
             assert False, ("❌ 테스트 실패: 싫어요 버튼을 찾을 수 없음")
 
-#TC-079 최근 메시지로 이동하는 테스트
+#TC-079 최근 메시지로 이동
     def test_chat_scroll_and_arrow(self, chat_plus_page, driver_browser):
         chat_plus_page.new_chat_btn_click()
 
         try:
-            chat_plus_page.chatplus_send_message("명언 11개 알려줘")
+            chat_plus_page.chatplus_send_message("명언 20개 알려줘")
             print("✅ 메시지 입력 및 전송 완료")
         except TimeoutException:
             pytest.fail("❌ 채팅 입력 필드를 찾지 못함")
