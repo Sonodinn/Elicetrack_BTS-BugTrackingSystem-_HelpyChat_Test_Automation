@@ -473,7 +473,7 @@ class TestAgent:
         
         base_page = base_page_instance
         base_page.wait_url_contains("/ai-helpy-chat/agent", timeout=15) 
-        time.sleep(2)
+
         try:
             base_page.click_stale_safe(locator.MY_AGENT_LOCATOR, attempts=3)
             print("✅ '내 에이전트' 페이지 이동 완료")
