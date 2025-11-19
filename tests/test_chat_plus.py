@@ -71,7 +71,7 @@ class TestPlusCreateImage:
         img_create_btn = chat_plus_page.chatplus_plus_menu_click("imageIcon")
         chat_plus_page.chatplus_send_message("아기 호랑이 그려줘")
 
-        chat_plus_page.wait_for_answer(min_length=5, timeout=60)
+        chat_plus_page.wait_visibility_element((locator.CHAT_COPY_LOCATOR))
 
         # 이미지가 DOM에 추가될 때까지 기다림
         images = chat_plus_page.wait_all_presence((By.CSS_SELECTOR, "[class*='max-w-[300px]']"))
@@ -85,7 +85,6 @@ class TestPlusCreateImage:
         else:
             raise AssertionError("❌ 이미지 요소가 미표시 (렌더링 지연 가능성)")
 
-        chat_plus_page.wait_visibility_element((locator.CHAT_COPY_LOCATOR))
         driver_browser.execute_script("arguments[0].scrollIntoView({block: 'center'});", last_img)
         assert last_img.is_displayed(), "❌ 생성된 이미지 화면에 미제공"
 
@@ -104,7 +103,7 @@ class TestPlusCreateImage:
 # class TestPlusDeepDive:
     def deep_dive(self, chat_plus_page, driver_browser):
         chat_plus_page.chatplus_plus_menu_click("book-open-coverIcon")
-        chat_plus_page.chatplus_send_message("대한민국의 커피 선호도를 조사해줘")
+        chat_plus_page.chatplus_send_message("대한민국의 아메리카노 vs 라떼 선호도를 조사해줘")
         chat_plus_page.wait_for_answer(min_length=20, timeout=60)
         
         deep_action_btn = chat_plus_page.wait_all_presence((By.XPATH, "//button[text()='취소' or text()='시작']"))
@@ -133,8 +132,6 @@ class TestPlusCreateImage:
         chat_plus_page.wait_invisibility_element(locator.CHAT_DEEP_START_BTN)
         assert not driver_browser.find_elements(By.CLASS_NAME, "bg-primary"), "❌ 시작 버튼 클릭 실패"
 
-        chat_plus_page.new_chat_btn_click()
-
 # TC-092 ~ TC-094
 # class TestPlusGoogleSearch:
     def test_chatplus_googlesearch(self, chat_plus_page, driver_browser):        
@@ -147,7 +144,7 @@ class TestPlusCreateImage:
         user_msg = chat_plus_page.wait_presence(locator.CHAT_USER_MSG)
         assert user_msg.is_displayed(), "❌ 메시지 전송 실패"
 
-        answer = chat_plus_page.wait_for_answer()
+        answer = chat_plus_page.wait_for_answer(min_length=10, timeout=30)
         assert len(answer) > 0, "❌ 구글 검색 응답 실패"
         # assert any(keyword in answer for keyword in ["하코다테", "여행", "추천"]), f"❌ 구글 검색 답변 잘못됨 : {answer[:100]}..."
         chat_plus_page.new_chat_btn_click()
@@ -167,8 +164,9 @@ class TestPlusCreateImage:
         chat_plus_page.new_chat_btn_click()
 
 # TC-098 ~ TC-101
-# class TestPlusPPT:
+class TestPlusPPT:
     def ppt(self, chat_plus_page, driver_browser):
+        
         chat_plus_page.chatplus_plus_menu_click("presentation-screenIcon")
         chat_plus_page.chatplus_send_message("순창 고추장 소개 PPT 만들어줘")
         chat_plus_page.wait_for_answer(min_length=20, timeout=60)
