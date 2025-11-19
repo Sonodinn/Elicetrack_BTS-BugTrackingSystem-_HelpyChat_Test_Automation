@@ -19,7 +19,7 @@
 |CI 툴|![jenkins](https://img.shields.io/badge/jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)|
 
 
-## ⚙️ 주요 기능(생략 또는 요약 가능)
+## ⚙️ 주요 기능
 ### 1. 계정
 - 로그인/로그아웃
 - 마이페이지
