@@ -38,20 +38,108 @@ pipeline {
             }
         }
 
-        stage('Run Tests') {
+        stage('Run Specific Tests (SWJ)') {
+            when {
+                branch 'SWJ'
+            }
             steps {
-                echo "테스트 실행 중..."
+                echo "테스트 실행 중: SWJ 브랜치"
                 withEnv(['CI_MODE=true']) {
                     sh '''
                     . $VENV_DIR/bin/activate
                     xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
-                        python -m pytest -v --maxfail=30 --disable-warnings -v --junitxml=test_results.xml
+                        python -m pytest -v tests/test.account.py \
+                        -v --maxfail=30 --disable-warnings --junitxml=test_results_user_a.xml
+                    '''
+                }
+            post {
+                always {
+                    junit 'test_results_SWJ.xml'
+                }
+            }
+        }
+   
+        stage('Run Specific Tests (LHJ)') {
+            when {
+                branch 'LHJ'
+            }
+            steps {
+                echo "테스트 실행 중: User B의 특정 파일만 실행"
+                withEnv(['CI_MODE=true']) {
+                    sh '''
+                    . $VENV_DIR/bin/activate
+                    xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
+                        python -m pytest -v tests/test_chat_plus.py tests/test_chat.py \
+                        -v --maxfail=30 --disable-warnings --junitxml=test_results_user_b.xml
+                    '''
+                }
+            post {
+                always {
+                    junit 'test_results_LHJ.xml'
+                }
+            }
+        }
+
+        stage('Run Specific Tests (HTG)') {
+            when {
+                branch 'HTG'
+            }
+            steps {
+                echo "테스트 실행 중: User B의 특정 파일만 실행"
+                withEnv(['CI_MODE=true']) {
+                    sh '''
+                    . $VENV_DIR/bin/activate
+                    xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
+                        python -m pytest -v tests/test_agent.py tests/test_chat.py \
+                        -v --maxfail=30 --disable-warnings --junitxml=test_results_user_b.xml
+                    '''
+                }
+            post {
+                always {
+                    junit 'test_results_HTG.xml'
+                }
+            }
+        }
+        
+        stage('Run Specific Tests (KYJ)') {
+            when {
+                branch 'KYJ'
+            }
+            steps {
+                echo "테스트 실행 중: User B의 특정 파일만 실행"
+                withEnv(['CI_MODE=true']) {
+                    sh '''
+                    . $VENV_DIR/bin/activate
+                    xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
+                        python -m pytest -v tests/test_history.py \
+                        -v --maxfail=30 --disable-warnings --junitxml=test_results_user_b.xml
+                    '''
+                }
+            post {
+                always {
+                    junit 'test_results_KYJ.xml'
+                }
+            }
+        }
+        stage('Run Full Regression Tests') {
+            when {
+                anyOf {
+                    branch 'master'
+                }
+            }
+            steps {
+                echo "테스트 실행 중: 전체 테스트 스위트 실행"
+                withEnv(['CI_MODE=true']) {
+                    sh '''
+                    . $VENV_DIR/bin/activate
+                    xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
+                        python -m pytest -v --maxfail=30 --disable-warnings --junitxml=test_results.xml
                     '''
                 }
             }
             post {
                 always {
-                    junit 'test_results.xml'
+                    junit 'test_results_master.xml'
                 }
             }
         }
