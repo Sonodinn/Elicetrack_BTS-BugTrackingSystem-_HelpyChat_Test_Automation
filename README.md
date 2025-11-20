@@ -1,4 +1,4 @@
-# 🐞🔎 BTS(Bug Tracking System)
+# 🔎 BTS(Bug Tracking System)
  __Python + Selenium 기반 웹 UI E2E 테스트 자동화 프로젝트__  
 
 웹 서비스의 품질 향상을 위해 Elice AI Helpy Chat 서비스의 핵심 사용자 플로우를 자동화하여  
