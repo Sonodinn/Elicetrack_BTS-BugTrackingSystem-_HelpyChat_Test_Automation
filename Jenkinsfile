@@ -52,6 +52,7 @@ pipeline {
                         -v --maxfail=30 --disable-warnings --junitxml=test_results_user_a.xml
                     '''
                 }
+            }
             post {
                 always {
                     junit 'test_results_SWJ.xml'
@@ -73,6 +74,7 @@ pipeline {
                         -v --maxfail=30 --disable-warnings --junitxml=test_results_user_b.xml
                     '''
                 }
+            }
             post {
                 always {
                     junit 'test_results_LHJ.xml'
@@ -94,6 +96,7 @@ pipeline {
                         -v --maxfail=30 --disable-warnings --junitxml=test_results_user_b.xml
                     '''
                 }
+            }
             post {
                 always {
                     junit 'test_results_HTG.xml'
@@ -115,6 +118,7 @@ pipeline {
                         -v --maxfail=30 --disable-warnings --junitxml=test_results_user_b.xml
                     '''
                 }
+            }
             post {
                 always {
                     junit 'test_results_KYJ.xml'
