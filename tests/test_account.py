@@ -36,7 +36,7 @@ class TestLoginPageCheck:
             print(f"오류 발생{e}")
             raise e
     
-    # TC - 013
+    # TC-013 : 로그인 페이지 정보 확인
     def test_create_account_page_info(self):
         self.account.wait_clickable(locator. ACCOUNT_SIGNUP_BTN).click()
         element_locator = [
@@ -53,7 +53,7 @@ class TestLoginPageCheck:
             print(f"오류 발생{e}")
             raise e
 
-    # TC-015
+    # TC-015 : 회원가입시 이메일 입력폼 확인
     def test_create_account_with_email_page(self):
         try:
             self.account.wait_clickable(locator.ACCOUNT_SIGNUP_BTN).click()
@@ -76,13 +76,13 @@ class TestAccountFunctions:
         self.actions = ActionChains(self.driver)
         self.account = AccountPage(self.driver)
         
-    # TC-001
+    # TC-001 : 크레딧 버튼 존재 유무 확인
     def test_credit_check(self):
         credit_button = self.account.wait_presence(locator.CREDIT_LINK)
         assert credit_button, "❌테스트 실패"
         print("✅테스트 성공!")
 
-    # TC-002, 
+    # TC-002 : 프로필 존재 유무 확인
     def test_profile_check(self):
         check_profile = self.account.wait_presence(locator.PROFILE_BTN)
         assert check_profile, "❌테스트 실패"
@@ -90,7 +90,7 @@ class TestAccountFunctions:
         self.driver.switch_to.default_content()
         self.driver.find_element(By.TAG_NAME, "body").click()
     
-    # TC-003
+    # TC-003 : 프로필 드롭다운 목록 체크
     def test_profile_dropdown_check(self):
         self.account.wait_clickable(locator.PROFILE_BTN)
         self.account.click_stale_safe(locator.PROFILE_BTN)
@@ -114,7 +114,7 @@ class TestAccountFunctions:
             self.driver.find_element(By.TAG_NAME, "body").click()
             self.account.wait_invisibility_element((By.CSS_SELECTOR, ".MuiBackdrop-root.MuiModal-backdrop"))
 
-    # TC-010
+    # TC-010 : 고객센터 메시지폼 확인
     def test_cs_tab_check(self):
         try:
             self.account.click_stale_safe(locator.PROFILE_BTN)
@@ -153,7 +153,7 @@ class TestAccountFunctions:
             print("테스트 실패!")
             raise
     
-    # TC-005
+    # TC-005 : 언어설정 드롭다운 확인
     def test_languages_dropdown_check(self):
         self.account.click_stale_safe(locator.PROFILE_BTN)
         self.account.click_stale_safe(locator.LANGUAGES_BTN)
@@ -174,7 +174,7 @@ class TestAccountFunctions:
             print(f"오류 발생{e}")
             raise e
     
-    # TC-006
+    # TC-006 : 언어설정 영어로 전환 후 확인
     def test_language_change_eng(self):
         try:
             self.account.start_lang_test_set(locator.LANGUAGES_ENG, locator.CREDIT_BTN_ENG, "Credit")
@@ -183,7 +183,7 @@ class TestAccountFunctions:
             print(f"❌테스트 실패: 오류 발생{e}")
             raise AssertionError
     
-    # TC-007
+    # TC-007 : 언어설정 한국어로 전환 후 확인
     def test_language_change_kr(self):
         try:
             self.account.start_lang_test_set(locator.LANGUAGES_KR, locator.CREDIT_BTN_KR, "크레딧")
@@ -191,7 +191,7 @@ class TestAccountFunctions:
             print(f"❌테스트 실패: 오류 발생{e}")
             raise AssertionError
     
-    # TC-008
+    # TC-008 : 언어설정 태국어 전환 후 확인
     def test_language_change_th(self):
         try:
             self.account.start_lang_test_set(locator.LANGUAGES_TH, locator.CREDIT_BTN_TH, "ครดิต")
@@ -200,7 +200,7 @@ class TestAccountFunctions:
             print(f"❌테스트 실패: 오류 발생{e}")
             raise AssertionError
 
-    # TC-009
+    # TC-009 : 언어설정 일본어로 전환 후 확인
     def test_language_change_jp(self):
         try:
             self.account.start_lang_test_set(locator.LANGUAGES_JP, locator.CREDIT_BTN_JP, "クレジット")
@@ -248,7 +248,7 @@ class TestAccountInfoSettings:
         except Exception as e:
             print(f"Teardown 과정에서 오류 발생: {e}")
 
-    # TC-004
+    # TC-004 : 계정 관리 이동 확인
     def test_account_mgmt_page(self):
         test_url = "https://accounts.elice.io/"
         
@@ -265,7 +265,7 @@ class TestAccountInfoSettings:
                 pass
             pytest.fail(f"❌테스트 실패:{e}")
     
-    # TC-018
+    # TC-018 : 내 정보창 요소 확인
     def test_account_info_section_check(self):
         EXPECTED_LIST = [
             "기본 정보",
@@ -289,7 +289,7 @@ class TestAccountInfoSettings:
             self.driver.switch_to.window(self.original_window)
             self.driver.find_element(By.TAG_NAME, "body").click()
    
-    # TC-017
+    # TC-017 : 내 기관창 요소 확인
     def test_account_mgmt_page_org(self):
         self.account.wait_presence(locator.ACCOUNT_ORG_BTN).click()
         EXPECTED_LIST = [
@@ -311,7 +311,7 @@ class TestAccountInfoSettings:
             self.driver.switch_to.window(self.original_window)
             self.driver.find_element(By.TAG_NAME, "body").click()
     
-    # TC-20
+    # TC-20 : 기본 정보 확인
     def test_verify_all_basic_info_texts(self):
         EXPECTED_BASIC_INFO = [
             "기본 정보", 
@@ -344,7 +344,7 @@ class TestAccountInfoSettings:
             self.driver.switch_to.window(self.original_window)
             self.driver.find_element(By.TAG_NAME, "body").click()
     
-    # TC-021
+    # TC-021 : 이름 수정
     def test_name_info_edit_to_other_name(self):
         all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
@@ -367,7 +367,7 @@ class TestAccountInfoSettings:
             print(f"❌테스트 실패: {e}")
             pytest.fail("이름 수정 테스트 중 예외 발생")
     
-    # TC-022
+    # TC-022 : 이름 수정 버튼 클릭
     def test_name_info_edit_cancel(self):
         all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
@@ -385,7 +385,7 @@ class TestAccountInfoSettings:
         except Exception as e:
             pytest.fail(f"동작을 정상적으로 실행하지 않음 {e}")
     
-    # TC-023
+    # TC-023 : 이메일 수정 버튼 클릭
     def test_email_info_edit_cancel(self):
         all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
@@ -403,7 +403,7 @@ class TestAccountInfoSettings:
         except Exception as e:
             pytest.fail(f"동작을 정상적으로 실행하지 않음 {e}")
     
-    # TC-024
+    # TC-024 : 휴대폰 번호 수정 클릭
     def test_phone_number_info_edit_cancel(self):
         all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
@@ -421,7 +421,7 @@ class TestAccountInfoSettings:
         except Exception as e:
             pytest.fail(f"동작을 정상적으로 실행하지 않음 {e}")
 
-    # TC-024
+    # TC-024 : 비밀번호 수정 클릭
     def test_pw_info_edit_cancel(self):
         all_btn = self.account.wait_visibility_all_element(locator.AC_EDIT_BTN)
         try:
@@ -439,7 +439,7 @@ class TestAccountInfoSettings:
         except Exception as e:
             pytest.fail(f"동작을 정상적으로 실행하지 않음")
     
-    # TC-026
+    # TC-026 : 휴대폰 인증 창 확인
     def test_phone_verification_modal(self):
         btn = self.account.wait_visibility_element((By.XPATH, "//button[text()='휴대폰 인증']"))
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", btn)
@@ -463,7 +463,7 @@ class TestAccountInfoSettings:
         finally:
             pass
     
-    # TC-027
+    # TC-027 : 공인인증서 인증 창 확인
     def test_digital_certificate_pop_up(self):
         main_window_handle = self.driver.window_handles
         btn = self.account.wait_visibility_element((By.XPATH, "//button[text()='공동인증서 인증']"))
@@ -484,7 +484,7 @@ class TestAccountInfoSettings:
         except Exception as e:
             print(f"테스트 실패: 오류발생{e}")
         
-    # TC-033
+    # TC-033 : 앱 연동 리스트 확인
     def test_account_link_other_apps_list(self):
         APP_LIST_LOCATOR = (By.CSS_SELECTOR, ".MuiBox-root li[class*='css-']")
         elements = self.account.wait_all_presence(APP_LIST_LOCATOR)
@@ -520,6 +520,8 @@ class TestAccountInfoSettings:
             assert False, f"❌테스트 실패"
 
 
+
+    # TC-023~034 : 앱 연동 페이지 클릭 후 확인
     @pytest.mark.parametrize("app_name",[
         "카카오",
         "네이버",
@@ -547,38 +549,7 @@ class TestAccountInfoSettings:
             self.driver.switch_to.window(original_window_handles[0])
             self.wait.until(EC.number_of_windows_to_be(len(original_window_handles)))
     
-    
-    # TC-041
-    def test_org_qa_page_open(self):
-        original_window_handles = self.driver.window_handles
-        try:
-            self.account.wait_presence(locator.ACCOUNT_ORG_BTN).click()
-            self.account.wait_clickable((By.CSS_SELECTOR, "a[href*='qaproject']")).click()
-            self._switch_to_new_tab_and_verify(
-                original_window_handles,
-                "qaproject",
-                "테스트 실패: 사이트 정보가 다릅니다."
-            )
-        except Exception as e:
-            print(f"테스트 실패: 오류 발생{e}")
-            raise e
-    
-    # TC-042
-    def test_org_help_center_page_open(self):
-        original_window_handles = self.driver.window_handles
-        try:
-            self.account.wait_presence(locator.ACCOUNT_ORG_BTN).click()
-            self.account.wait_clickable((By.CSS_SELECTOR, "a[href*='helpcenter']")).click()
-            self._switch_to_new_tab_and_verify(
-                original_window_handles,
-                "helpcenter",
-                "❌테스트 실패: 사이트 정보가 다릅니다."
-            )
-        except Exception as e:
-            print(f"❌테스트 실패: 오류 발생{e}")
-            raise e
-    
-   # TC-035
+    # TC-035 : 프로모션 토글 확인
     def test_promotion_toggle(self):
         try:
             off = self.account.wait_presence(locator.PROMOTION_BTN_OFF)
@@ -593,8 +564,8 @@ class TestAccountInfoSettings:
         except Exception as e:
             print(f"❌테스트 실패: 오류 발생{e}")
             raise e
-        
-    def select_language_preference(self, language):
+    
+    def _select_language_preference(self, language):
         try:
             lang_prefer = self.account.wait_presence(locator.LANGUAGE_PREFERENCE_BTN)
             self.driver.execute_script("arguments[0].scrollIntoView(true);", lang_prefer)
@@ -607,23 +578,23 @@ class TestAccountInfoSettings:
         except Exception as e:
             print(f"❌테스트 실패: 오류 발생{e}")
             raise e
-    # TC-036
+    # TC-036 : 선호언어 설정 - 한국어
     def test_set_language_preference_to_kr(self):
-            self.select_language_preference(locator.LANGUAGE_PREFERENCE_KR)
+            self._select_language_preference(locator.LANGUAGE_PREFERENCE_KR)
 
-    # TC-037
+    # TC-037 : 선호언어 설정 - 영어
     def test_set_language_preference_to_eng(self):
-            self.select_language_preference(locator.LANGUAGE_PREFERENCE_ENG)
+            self._select_language_preference(locator.LANGUAGE_PREFERENCE_ENG)
     
-    # TC-038
+    # TC-038 : 선호언어 설정 - 태국어
     def test_set_language_preference_to_th(self):
-            self.select_language_preference(locator.LANGUAGE_PREFERENCE_TH)
+            self._select_language_preference(locator.LANGUAGE_PREFERENCE_TH)
 
-    # TC-039
+    # TC-039 : 선호언어 설정 - 일본어
     def test_set_language_preference_to_jp(self):
-            self.select_language_preference(locator.LANGUAGE_PREFERENCE_JP)
+            self._select_language_preference(locator.LANGUAGE_PREFERENCE_JP)
     
-    # TC-040
+    # TC-040 : 회원탈퇴 입력폼 확인
     def test_withdraw_btn(self):
         withdraw_form = self.account.wait_clickable(locator.WITHDRAW_BUTTON)
         self.driver.execute_script("arguments[0].scrollIntoView(true);", withdraw_form)
@@ -631,6 +602,40 @@ class TestAccountInfoSettings:
         withdraw = self.account.wait_clickable((By.NAME, "email"))
         assert withdraw is not None, "❌테스트 실패: 입력 폼 나타나지 않음"
         self.account.wait_clickable((By.XPATH, "//button[text()='취소']")).click()
+
+    # TC-041 : 내 기관 페이지 창 이동 확인
+    def test_org_qa_page_open(self):
+        original_window_handles = self.driver.window_handles
+        try:
+            self.account.wait_presence(locator.ACCOUNT_ORG_BTN).click()
+            self.account.wait_clickable((By.CSS_SELECTOR, "a[href*='qaproject']")).click()
+            self._switch_to_new_tab_and_verify(
+                original_window_handles,
+                "qaproject",
+                "테스트 실패: 사이트 정보가 다릅니다."
+            )
+        except Exception as e:
+            print(f"테스트 실패: 오류 발생{e}")
+            raise e
+    
+    # TC-042 : 헬프 센터 페이지 이동 확인
+    def test_org_help_center_page_open(self):
+        original_window_handles = self.driver.window_handles
+        try:
+            self.account.wait_presence(locator.ACCOUNT_ORG_BTN).click()
+            self.account.wait_clickable((By.CSS_SELECTOR, "a[href*='helpcenter']")).click()
+            self._switch_to_new_tab_and_verify(
+                original_window_handles,
+                "helpcenter",
+                "❌테스트 실패: 사이트 정보가 다릅니다."
+            )
+        except Exception as e:
+            print(f"❌테스트 실패: 오류 발생{e}")
+            raise e
+    
+   
+        
+    
 
 class TestAccountLogOut:
     @pytest.fixture(autouse=True) 
