@@ -74,7 +74,7 @@ def pytest_runtest_makereport(item, call):
 
         test_status = "✅ 성공" if report.passed else "❌ 실패"
         test_name = item.name
-        test_time = datetime.now().strftime("%y%m%d-%H:%M:%S")
+        test_time = datetime.now().strftime("%y%m%d-%H-%M-%S")
         log_name = f"test_result.log"
         log_src = os.path.join(LOGS_DIR, log_name)
         log_line = f"{test_time} | {test_status} | {test_name}\n"
