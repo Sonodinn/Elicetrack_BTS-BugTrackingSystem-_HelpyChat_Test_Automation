@@ -49,7 +49,7 @@ pipeline {
                     . $VENV_DIR/bin/activate
                     xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
                         python -m pytest -v tests/test.account.py \
-                        -v --maxfail=30 --disable-warnings --junitxml=test_results_user_a.xml
+                        -v --maxfail=30 --disable-warnings --junitxml=test_results_SWJ.xml
                     '''
                 }
             }
@@ -71,7 +71,7 @@ pipeline {
                     . $VENV_DIR/bin/activate
                     xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
                         python -m pytest -v tests/test_chat_plus.py tests/test_chat.py \
-                        -v --maxfail=30 --disable-warnings --junitxml=test_results_user_b.xml
+                        -v --maxfail=30 --disable-warnings --junitxml=test_results_LHJ.xml
                     '''
                 }
             }
@@ -93,7 +93,7 @@ pipeline {
                     . $VENV_DIR/bin/activate
                     xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
                         python -m pytest -v tests/test_agent.py tests/test_chat.py \
-                        -v --maxfail=30 --disable-warnings --junitxml=test_results_user_b.xml
+                        -v --maxfail=30 --disable-warnings --junitxml=test_results_HTG.xml
                     '''
                 }
             }
@@ -115,7 +115,7 @@ pipeline {
                     . $VENV_DIR/bin/activate
                     xvfb-run --auto-servernum --server-args="$VIRTUAL_DISPLAY_ARGS" \
                         python -m pytest -v tests/test_history.py \
-                        -v --maxfail=30 --disable-warnings --junitxml=test_results_user_b.xml
+                        -v --maxfail=30 --disable-warnings --junitxml=test_results_KYJ.xml
                     '''
                 }
             }

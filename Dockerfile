@@ -49,8 +49,6 @@ RUN jenkins-plugin-cli --plugins \
     credentials-binding \
     junit 
 
-CMD ["pytest", "tests/"]
-
 USER jenkins
 
 ### Chrome 드라이버 설치 (위치 이동 및 정리)
@@ -71,9 +69,3 @@ USER jenkins
 
 #----------------컨테DDI 컨테이너 다시 시작하기----------------------
 # docker start qa1_team-jenkins
-
-# 크롬 특정 버전 명시후 진행
-# 크롬드라이버 구문 넣기
-# 이미지레이어 다운로드를 받아 쌓아 올려가는 방식임
-# 도커파일 작성할 때
-# 앞으로 바뀌지 않을 것들을 선행시켜서

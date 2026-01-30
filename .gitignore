@@ -5,3 +5,5 @@ __pytest_cache__/
 **/conftest_temp2.py
 .env
 **/*temp
+.venv/
+venv/

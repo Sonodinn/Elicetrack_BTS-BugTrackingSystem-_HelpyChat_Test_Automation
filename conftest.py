@@ -30,13 +30,8 @@ def browser():
         chrome_options.add_argument("--disable-gpu")
         chrome_options.add_argument("--disable-extensions")
         chrome_options.add_argument("--disable-site-isolation-trials")
-    else:
-        # 로컬 전체화면
-        chrome_options.add_argument("--start-maximized")
-        chrome_options.add_argument("--start-fullscreen")
   
     driver = webdriver.Chrome(options=chrome_options)
-
     # if is_ci_mode:
     # driver.set_window_size(1920, 1080)
 
